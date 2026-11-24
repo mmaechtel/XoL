@@ -35,6 +35,10 @@ This documentation is an open project. Improvements or additions can be contribu
 
 ## Recent Changes
 
+### 2026-11-24
+
+- New page: [WXPlane](addon/tools/wxplane.md) replaces X-Plane 12's weather with live METARs, GFS winds aloft, radar thunderstorm cells, and turbulence forecasts — free, no API key, with a native Linux build
+
 ### 2026-11-23
 
 - New page: [XP SnowState](addon/scenery_addons/xp_snowstate.md) corrects X-Plane's snow with real snow depths from measuring stations and weather models — a native plugin with a Linux build, currently in beta
@@ -47,7 +51,3 @@ This documentation is an open project. Improvements or additions can be contribu
 - [X-ProTurb](addon/flylua_scripts/xproturb.md) updated: one-time calibration per aircraft, real-world weather data via LiveCAT, separate atmosphere and aircraft scales, and a revised installation section
 - [SimLoad Manager](addon/traffic/simloadmanager.md) opens and closes aircraft doors automatically as ground vehicles arrive; [XP CabinState](addon/cockpit/xp_cabinstate.md) adds new service trolleys and updates inside the program
 - [XEarthLayer](scenery/ortho_streaming/xearthlayer.md): the regional packages are built at ZL16, with ZL17 around ICAO airports
-
-### 2026-11-02
-
-- [XEarthLayer](scenery/ortho_streaming/xearthlayer.md) updated for version 0.5.0: macOS support, generated night lighting for ortho scenery, the rebuilt 17-region package library with its new package manager, a separate prefetch lane that never delays X-Plane's tile requests, and XDG paths under `~/.config` and `~/.cache`. A warning box covers the switch from the old package generation

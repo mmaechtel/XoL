@@ -179,13 +179,14 @@
 
 ### Tools
 
-- [X-Plane Utility Plugins for Linux](https://xol.emvisio.de/en/addon/tools/index.html): Seven X-Plane utilities for Linux: DataRefTool, Little XpConnect, SkunkCrafts Updater, XGS landing rate, XLinSpeak TTS, WINCTRL, and XOrganizer.
+- [X-Plane Utility Plugins for Linux](https://xol.emvisio.de/en/addon/tools/index.html): Eight X-Plane utilities for Linux: DataRefTool, Little XpConnect, SkunkCrafts Updater, XGS, XLinSpeak, WINCTRL, WXPlane live weather, and XOrganizer.
 - [DataRefTool](https://xol.emvisio.de/en/addon/tools/datareftool.html): DataRefTool (DRT) for X-Plane 12: browse, search, watch, and edit datarefs in real time. Essential for plugin development and debugging on Linux.
 - [Little XpConnect](https://xol.emvisio.de/en/addon/tools/littlexpconnect.html): Little XpConnect bridges X-Plane to Little Navmap on Linux: real-time position, weather, and AI traffic data via shared memory or network forwarding.
 - [SkunkCrafts Updater](https://xol.emvisio.de/en/addon/tools/skunkcrafts_updater.html): SkunkCrafts Updater keeps X-Plane addons current on Linux: automatic discovery, differential downloads, and glibc compatibility notes for Debian.
 - [XGS](https://xol.emvisio.de/en/addon/tools/xgs.html): XGS displays landing quality data in X-Plane — sink rate, G-forces, centerline deviation, and touchdown distance with configurable rating scales.
 - [XLinSpeak](https://xol.emvisio.de/en/addon/tools/xlinspeak.html): XLinSpeak adds text-to-speech for X-Plane plugins on Linux via speech-dispatcher. Plus Piper TTS Manager for high-quality neural speech synthesis.
 - [WINCTRL Plugin](https://xol.emvisio.de/en/addon/tools/winctrl.html): The X-Plane WINCTRL plugin drives WINCTRL cockpit panels on Linux and macOS via USB HID — LCD, LED, and button support without SimAppPro.
+- [WXPlane](https://xol.emvisio.de/en/addon/tools/wxplane.html): WXPlane replaces X-Plane 12's weather with live METAR, GFS winds aloft, radar cells, and turbulence data — free, no API keys, native Linux build.
 - [XOrganizer](https://xol.emvisio.de/en/addon/tools/xorganizer.html): XOrganizer manages X-Plane scenery, plugins, and profiles — with conflict analysis, drag-and-drop ordering, and flight-plan-based profile creation.
 
 ### Scenery Plugins

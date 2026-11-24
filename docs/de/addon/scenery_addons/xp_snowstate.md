@@ -38,7 +38,7 @@ Der Modus bestimmt, wie weit das Plugin eingreift. Voreingestellt ist AUTO.
 | BEOBACHTEN | Schreibt nichts, vergleicht nur |
 | AUS | Plugin inaktiv |
 
-In AUTO, ECHT und MANUELL gilt der Schneewert für die gesamte sichtbare Szene. REGIONAL wirkt nur mit X-Planes Real Weather: In einem Umkreis um das Flugzeug (voreingestellt 1°) erhalten die Gitterpunkte über Land in X-Planes Schneedatei die Schneehöhe, die zu ihrer Geländehöhe passt, und am Boden sowie im Anflug stimmt der Wert an der Flugzeugposition genau. Das Raster bleibt bei 0,25°, der Schnee unterscheidet sich also von Region zu Region, nicht aber zwischen einem Tal und dem Gipfel direkt darüber.
+In AUTO, ECHT und MANUELL gilt der Schneewert für die gesamte sichtbare Szene. REGIONAL wirkt nur mit X-Planes Real Weather: In einem Umkreis um das Flugzeug (voreingestellt 1°) erhalten die Gitterpunkte über Land in X-Planes Schneedatei die Schneehöhe, die zu ihrer Geländehöhe passt, und am Boden sowie im Anflug stimmt der Wert an der Flugzeugposition genau. Das Raster bleibt bei 0,25°, der Schnee unterscheidet sich also von Region zu Region, nicht aber zwischen einem Tal und dem Gipfel direkt darüber. [WXPlane](../tools/wxplane.md) verlangt abgeschaltetes Real Weather; XP SnowState erkennt das Plugin und liefert die Schneehöhe dann selbst.
 
 ## Mehrwert in der Flugsimulation
 

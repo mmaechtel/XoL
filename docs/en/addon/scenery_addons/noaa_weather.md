@@ -48,7 +48,7 @@ The plugin applies one snow value to the whole visible scene, taken from the GFS
 
 ## Value in Flight Simulation
 
-X-Plane's own snow depiction is not yet reliable. NOAA Weather applies the Real Weather snow depth as snow cover around the aircraft, reduces runway slipperiness in icing conditions, and adds a METAR comparison. Commercial weather engines such as Active Sky and xEnviro do not run on Linux; NOAA Weather does not replace them. A related addon is [AutoHaze](../flylua_scripts/autohaze.md), which recomputes the atmospheric haze from measured aerosol data.
+X-Plane's own snow depiction is not yet reliable. NOAA Weather applies the Real Weather snow depth as snow cover around the aircraft, reduces runway slipperiness in icing conditions, and adds a METAR comparison. Commercial weather engines such as Active Sky and xEnviro do not run on Linux; NOAA Weather does not replace them. A free live-weather engine that does is [WXPlane](../tools/wxplane.md) — it needs Real Weather switched off, which leaves NOAA Weather without snow data. A related addon is [AutoHaze](../flylua_scripts/autohaze.md), which recomputes the atmospheric haze from measured aerosol data.
 
 ## Installation
 

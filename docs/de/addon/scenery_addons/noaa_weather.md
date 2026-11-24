@@ -48,7 +48,7 @@ Das Plugin setzt einen einzigen Schneewert für die gesamte sichtbare Szene, ent
 
 ## Mehrwert in der Flugsimulation
 
-X-Planes eigene Schneedarstellung ist noch nicht verlässlich. NOAA Weather setzt die Schneehöhe aus Real Weather als Schneedecke um das Flugzeug, verringert die Pistenglätte bei Vereisung und ergänzt einen METAR-Vergleich. Kommerzielle Wetter-Engines wie Active Sky oder xEnviro laufen nicht unter Linux; NOAA Weather ersetzt sie nicht. Thematisch verwandt ist [AutoHaze](../flylua_scripts/autohaze.md), das den atmosphärischen Dunst aus gemessenen Aerosoldaten neu berechnet.
+X-Planes eigene Schneedarstellung ist noch nicht verlässlich. NOAA Weather setzt die Schneehöhe aus Real Weather als Schneedecke um das Flugzeug, verringert die Pistenglätte bei Vereisung und ergänzt einen METAR-Vergleich. Kommerzielle Wetter-Engines wie Active Sky oder xEnviro laufen nicht unter Linux; NOAA Weather ersetzt sie nicht. Eine kostenlose Live-Wetter-Engine, die das leistet, ist [WXPlane](../tools/wxplane.md) — sie verlangt abgeschaltetes Real Weather, wodurch NOAA Weather keine Schneedaten mehr erhält. Thematisch verwandt ist [AutoHaze](../flylua_scripts/autohaze.md), das den atmosphärischen Dunst aus gemessenen Aerosoldaten neu berechnet.
 
 ## Installation
 

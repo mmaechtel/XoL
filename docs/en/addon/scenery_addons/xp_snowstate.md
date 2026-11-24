@@ -38,7 +38,7 @@ The mode decides how far the plugin intervenes. The default is AUTO.
 | WATCH | Writes nothing, only compares |
 | OFF | Plugin inactive |
 
-In AUTO, REAL, and MANUAL the snow value applies to the whole visible scene. REGIONAL works only with X-Plane's Real Weather: within a radius around the aircraft (1° by default) it gives the grid points over land in X-Plane's snow file the depth that fits their terrain height and, on the ground and on approach, sets the exact value at the aircraft position. The grid stays at 0.25°, so the snow differs from region to region, but not between a valley and the summit right above it.
+In AUTO, REAL, and MANUAL the snow value applies to the whole visible scene. REGIONAL works only with X-Plane's Real Weather: within a radius around the aircraft (1° by default) it gives the grid points over land in X-Plane's snow file the depth that fits their terrain height and, on the ground and on approach, sets the exact value at the aircraft position. The grid stays at 0.25°, so the snow differs from region to region, but not between a valley and the summit right above it. [WXPlane](../tools/wxplane.md) requires Real Weather to be off; XP SnowState detects the plugin and then supplies the snow depth itself.
 
 ## Value in Flight Simulation
 
