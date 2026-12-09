@@ -31,7 +31,7 @@ How bright, how saturated, and how warm the image should look is a matter of tas
 
 ## Installation
 
-**Download:** [forums.x-plane.org](https://forums.x-plane.org/index.php?/files/file/40960-blu-fx/) or the [GitHub releases](https://github.com/slgoldberg/BLU-fx/releases)
+**Download:** [forums.x-plane.org](https://forums.x-plane.org/files/file/96492-blu-fx-a-simple-cross-platform-alternative-to-reshade-for-x-plane/) or the [GitHub releases](https://github.com/slgoldberg/BLU-fx/releases)
 
 Extract the archive and move the folder `blu_fx` to `Resources/plugins/`. The Linux binary is `blu_fx/lin_x64/blu_fx.xpl`. Open the settings via **Plugins → BLU-fx → Settings window**.
 
@@ -48,5 +48,5 @@ The Linux binary needs libGL, libstdc++, and glibc 2.29 or newer; Debian 12 and 
 ## Sources
 
 - [BLU-fx — GitHub repository](https://github.com/slgoldberg/BLU-fx)
-- [BLU-fx — forums.x-plane.org](https://forums.x-plane.org/index.php?/files/file/40960-blu-fx/)
+- [BLU-fx — forums.x-plane.org](https://forums.x-plane.org/files/file/96492-blu-fx-a-simple-cross-platform-alternative-to-reshade-for-x-plane/)
 - User guide and release notes in the BLU-fx package
