@@ -38,6 +38,7 @@ Diese Dokumentation ist ein offenes Projekt. Verbesserungen oder Ergänzungen k�
 ### 2026-12-09
 
 - Neue Seite: [Navigraph Simlink](addon/tools/navigraph_simlink.md) schickt die Flugzeugposition aus X-Plane an Navigraph Charts — Desktop-App mit deb-Paket, Erkennung von X-Plane, geöffnete Ports und Fehlersuche
+- Neue Seite: [BLU-fx](addon/tools/blu_fx.md) korrigiert die Farben des gerenderten Bildes — die Fortführung des alten Plugins Blu-FX, mit Presets, Profilen und nativem Linux-Build
 - [XP SnowState](addon/scenery_addons/xp_snowstate.md) hat die Beta verlassen: alle sechs Modi, darunter EINFRIEREN, das echte Schneehöhen hält, während das Wetter weiterläuft; dazu das Zusammenspiel mit [WXPlane](addon/tools/wxplane.md)
 - [XEarthLayer](scenery/ortho_streaming/xearthlayer.md): nur noch BC1-Texturen, neue Einstellung `network.connections`, Straßenlampen entlang der Hauptstraßen, Bilddaten je Anbieter getrennt im Cache
 - [LiveTraffic](addon/traffic/livetraffic.md): neuer Kanal PlaneTrack, Airplanes.live nur noch für Feeder; [AviTab](addon/cockpit/avitab.md): Karte im Heading-up-Modus, RNP-/GLS-Overlays, Nachtmodus

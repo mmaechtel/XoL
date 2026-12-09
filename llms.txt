@@ -180,6 +180,7 @@
 ### Tools
 
 - [X-Plane Utility Plugins for Linux](https://xol.emvisio.de/en/addon/tools/index.html): Nine X-Plane utilities for Linux: DataRefTool, Little XpConnect, Navigraph Simlink, SkunkCrafts Updater, XGS, XLinSpeak, WINCTRL, WXPlane live weather, and XOrganizer.
+- [BLU-fx](https://xol.emvisio.de/en/addon/tools/blu_fx.html): BLU-fx for X-Plane 12 on Linux: color grading with brightness, contrast, color balance and presets. Native Linux build, profiles, SkunkCrafts Updater channels.
 - [DataRefTool](https://xol.emvisio.de/en/addon/tools/datareftool.html): DataRefTool (DRT) for X-Plane 12: browse, search, watch, and edit datarefs in real time. Essential for plugin development and debugging on Linux.
 - [Little XpConnect](https://xol.emvisio.de/en/addon/tools/littlexpconnect.html): Little XpConnect bridges X-Plane to Little Navmap on Linux: real-time position, weather, and AI traffic data via shared memory or network forwarding.
 - [Navigraph Simlink](https://xol.emvisio.de/en/addon/tools/navigraph_simlink.html): Navigraph Simlink sends X-Plane's aircraft position to Navigraph Charts for the Moving Map. Native deb package for Linux, how it finds X-Plane, and troubleshooting.

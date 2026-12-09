@@ -219,6 +219,7 @@ plugins:
                     - XPAIS Marine Traffic: de/addon/traffic/xpais_marine_traffic.md
                 - Werkzeuge:
                     - de/addon/tools/index.md
+                    - BLU-fx: de/addon/tools/blu_fx.md
                     - DataRefTool: de/addon/tools/datareftool.md
                     - Little XpConnect: de/addon/tools/littlexpconnect.md
                     - Navigraph Simlink: de/addon/tools/navigraph_simlink.md
@@ -393,6 +394,7 @@ plugins:
                     - XPAIS Marine Traffic: en/addon/traffic/xpais_marine_traffic.md
                 - Tools:
                     - en/addon/tools/index.md
+                    - BLU-fx: en/addon/tools/blu_fx.md
                     - DataRefTool: en/addon/tools/datareftool.md
                     - Little XpConnect: en/addon/tools/littlexpconnect.md
                     - Navigraph Simlink: en/addon/tools/navigraph_simlink.md
