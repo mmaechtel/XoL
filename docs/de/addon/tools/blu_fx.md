@@ -31,7 +31,7 @@ Wie hell, wie gesättigt und wie warm das Bild wirken soll, ist Geschmackssache 
 
 ## Installation
 
-**Download:** [forums.x-plane.org](https://forums.x-plane.org/index.php?/files/file/40960-blu-fx/) oder die [GitHub-Releases](https://github.com/slgoldberg/BLU-fx/releases)
+**Download:** [forums.x-plane.org](https://forums.x-plane.org/files/file/96492-blu-fx-a-simple-cross-platform-alternative-to-reshade-for-x-plane/) oder die [GitHub-Releases](https://github.com/slgoldberg/BLU-fx/releases)
 
 Das Archiv entpacken und den Ordner `blu_fx` nach `Resources/plugins/` verschieben. Die Linux-Binary liegt unter `blu_fx/lin_x64/blu_fx.xpl`. Die Einstellungen sind über **Plugins → BLU-fx → Settings window** erreichbar.
 
@@ -48,5 +48,5 @@ Die Linux-Binary benötigt libGL, libstdc++ und glibc 2.29 oder neuer; Debian 12
 ## Quellen
 
 - [BLU-fx — GitHub-Repository](https://github.com/slgoldberg/BLU-fx)
-- [BLU-fx — forums.x-plane.org](https://forums.x-plane.org/index.php?/files/file/40960-blu-fx/)
+- [BLU-fx — forums.x-plane.org](https://forums.x-plane.org/files/file/96492-blu-fx-a-simple-cross-platform-alternative-to-reshade-for-x-plane/)
 - Handbuch und Release Notes im BLU-fx-Paket
