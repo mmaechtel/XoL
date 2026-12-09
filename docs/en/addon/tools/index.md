@@ -1,6 +1,6 @@
 ---
 title: X-Plane Utility Plugins for Linux
-description: "Nine X-Plane utilities for Linux: DataRefTool, Little XpConnect, Navigraph Simlink, SkunkCrafts Updater, XGS, XLinSpeak, WINCTRL, WXPlane live weather, and XOrganizer."
+description: "Ten X-Plane utilities for Linux: BLU-fx, DataRefTool, Little XpConnect, Navigraph Simlink, SkunkCrafts Updater, XGS, XLinSpeak, WINCTRL, WXPlane live weather, and XOrganizer."
 ---
 # Tools
 

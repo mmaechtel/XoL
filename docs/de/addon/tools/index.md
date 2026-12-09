@@ -1,6 +1,6 @@
 ---
 title: X-Plane-Hilfsprogramme für Linux
-description: "Neun X-Plane-Werkzeuge für Linux: DataRefTool, Little XpConnect, Navigraph Simlink, SkunkCrafts Updater, XGS, XLinSpeak, WINCTRL, WXPlane-Live-Wetter und XOrganizer."
+description: "Zehn X-Plane-Werkzeuge für Linux: BLU-fx, DataRefTool, Little XpConnect, Navigraph Simlink, SkunkCrafts Updater, XGS, XLinSpeak, WINCTRL, WXPlane-Live-Wetter und XOrganizer."
 ---
 # Werkzeuge
 
