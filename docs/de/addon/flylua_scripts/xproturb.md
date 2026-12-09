@@ -11,7 +11,7 @@ X-ProTurb ist ein [FlyWithLua](../scripting/flywithlua.md)-Skript, das das simpl
 - **Download:** [forums.x-plane.org](https://forums.x-plane.org/files/file/100195-x-proturb-professional-turbulence-engine/)
 - **Plattformen:** Windows, macOS (Intel und Apple Silicon), Linux — native Bibliotheken, mit automatischem Fallback auf eine gleichwertige Lua-Implementierung
 - **Kompatibilität:** X-Plane 12
-- **Abhängigkeit:** [FlyWithLua NG+](../scripting/flywithlua.md) 2.8.13 oder neuer; unter Linux und macOS Python 3 für den optionalen LiveCAT-Helfer
+- **Abhängigkeit:** [FlyWithLua NG+](../scripting/flywithlua.md) 2.8.13 oder neuer; unter Linux und macOS Python 3 für den optionalen LiveCAT-Helfer. Das Skript bevorzugt den Interpreter, den [XPPython3](../scripting/xppython3.md) mitbringt, wenn es ihn findet; sonst sucht es nach einem auf dem System installierten Python 3
 - **Lizenz:** Kostenlos für den privaten Gebrauch
 
 ## Die Grundidee — zwei getrennte Systeme
@@ -40,12 +40,16 @@ Turbulenz wird aus anerkannten Luftfahrtnormen abgeleitet statt aus abgestimmten
 - **CAT:** Clear Air Turbulence mit Richardson-Zahl-Modell, tropopausen-fixiertem CAT-Profil und Kelvin-Helmholtz-Billows — die heimtückische Turbulenz, die ohne sichtbare Vorwarnung auftritt
 - **Mountain-Wave-Suite:** Queney-Leewellen, Rotorzonen, Wave-Breaking, hydraulischer Sprung (Boulder/Bora-Fallwinde) und der Scorer-Parameter für gefangene vs. propagierende Wellen
 - **CB-/Sturmmodellierung:** Cumulonimbus-Kerne, Hagel- und Starkregen-Turbulenz nach den offiziellen FAA-Schweregraden (leicht → extrem), mit Turbulenz-Vorwarnung
-- **Wetter-Integration:** Die Engine liest X-Planes eigenes 3D-Wettergitter, misst im Flug, wie viel Turbulenz X-Planes Wetter tatsächlich auf das Flugzeug bringt, und ergänzt nur die Energie darüber — nichts wird doppelt gezählt
+- **Wolken:** Die Positionen der Wolken, die Turbulenz erzeugen können, liest das Skript aus X-Planes Wolkenkarte. Die Turbulenz in der Wolke richtet sich nach Wolkentyp und Mächtigkeit, und sie wirkt auch im Umfeld eines CB
+- **Wetter-Integration:** Solange X-ProTurb die Turbulenz übernimmt, schaltet es die Turbulenz aus X-Planes Wetterraster an der Quelle stumm und liefert sie selbst; Böen, Thermik und Wirbelschleppen von X-Plane bleiben unverändert. Der Turbulenzwert aus dem Wetterraster wird weiter angezeigt, wirkt aber nicht mehr
 - **Oberflächenrauigkeit:** Die bodennahe Turbulenz folgt dem Gelände in Luv, entnommen aus der ESA-WorldCover-Karte mit 10 m Auflösung (Wald, Stadt, Ackerland, Wasser); Pisten und Vorfelder zählen als offenes Gelände
 - **LiveCAT:** Optionaler Helfer für reale Daten (GFS-Grenzschicht, Bodenwärmefluss, CAT-/SIGMET-/PIREP-Hinweise); ohne Internet läuft die Engine vollständig weiter
 - **Zwei Skalen:** ATMOSPHERE bewertet die Turbulenz in der Luft auf der ICAO-EDR-Skala, AIRCRAFT zeigt, was am Pilotensitz ankommt — ein Großraumflugzeug erlebt die atmosphärische Stufe „moderate“ als leichtes Rütteln
 - **Fly-by-Wire-tauglich:** Die Engine greift nie in Steuerung, Autopilot, Fly-by-Wire-Gesetze oder Gierdämpfer ein
 - **Panel:** Fünf Tabs (Status, Weather, Phenomena, Aircraft, Settings) mit einem Balken je Turbulenzquelle, EDR-Anzeigen, einem PIREP im AIM-Format und einer Vorhersage rund 25 nm voraus
+
+!!! note "Wolkenkarte unter Linux"
+    Der Autor schreibt, er habe das Lesen der Wolkenkarte unter Linux und macOS nicht selbst getestet. Die `Log.txt` zeigt, wie es gelaufen ist: `CLOUD MAP asked` steht für die Anfrage, `CLOUD MAP off` für einen Ausfall. Ohne Wolkenkarte platziert das Skript die Wolkenzellen allein aus den Wetterdaten.
 
 ## Mehrwert in der Flugsimulation
 

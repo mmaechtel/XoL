@@ -10,7 +10,7 @@ description: "XEarthLayer — Rust-basiertes Ortho-Streaming für X-Plane 12 unt
 
 ## Funktionsweise
 
-XEarthLayer nutzt ein **[FUSE](../../glossary.md#fuse-filesystem-in-userspace)-basiertes virtuelles Dateisystem** (siehe [Wie Ortho-Streaming funktioniert](how_streaming_works.md)), um Orthofoto-Texturen on demand bereitzustellen. Alle installierten Ortho-Pakete werden zu einem einzigen Mount, `zzXEL_ortho`, im Custom-Scenery-Ordner zusammengefasst; Overlay-Pakete werden in `yzXEL_overlay` verlinkt. Beim Zugriff auf eine Kachel durch X-Plane wird das Satellitenbild vom konfigurierten Kartenanbieter heruntergeladen, in das [DDS](../../glossary.md#dds-directdraw-surface)-Format (BC1/BC3) komprimiert und über das VFS an den Simulator ausgeliefert. Alle anderen Dateien (DSF, TER) werden unverändert aus dem Paket durchgereicht.
+XEarthLayer nutzt ein **[FUSE](../../glossary.md#fuse-filesystem-in-userspace)-basiertes virtuelles Dateisystem** (siehe [Wie Ortho-Streaming funktioniert](how_streaming_works.md)), um Orthofoto-Texturen on demand bereitzustellen. Alle installierten Ortho-Pakete werden zu einem einzigen Mount, `zzXEL_ortho`, im Custom-Scenery-Ordner zusammengefasst; Overlay-Pakete werden in `yzXEL_overlay` verlinkt. Beim Zugriff auf eine Kachel durch X-Plane wird das Satellitenbild vom konfigurierten Kartenanbieter heruntergeladen, in das [DDS](../../glossary.md#dds-directdraw-surface)-Format (BC1) komprimiert und über das VFS an den Simulator ausgeliefert. Alle anderen Dateien (DSF, TER) werden unverändert aus dem Paket durchgereicht.
 
 ### DDS-Komprimierungs-Backends
 
@@ -22,7 +22,7 @@ XEarthLayer bietet drei Backends für die DDS-Texturkomprimierung, konfigurierba
 | **GPU** | GPU-beschleunigte Komprimierung über wgpu/WGSL Compute Shaders (zur Laufzeit wählbar via `texture.compressor = gpu`) |
 | **Software** | Pure-Rust-Fallback, keine externen Abhängigkeiten |
 
-Das GPU-Backend lagert die BC1/BC3-Komprimierung über Compute Shaders auf die Grafikkarte aus und entlastet so die CPU für X-Plane. Lohnend ist das auf Systemen mit integrierter und dedizierter GPU — etwa eine AMD-Radeon-iGPU auf einem Ryzen-Prozessor neben einer dedizierten NVIDIA-Karte —, auf denen die integrierte GPU die DDS-Komprimierung übernimmt, während die dedizierte GPU X-Plane rendert. Auf Systemen mit nur einer GPU konkurriert GPU-Encoding mit dem Simulator um dieselbe Karte; XEarthLayer protokolliert dann eine Warnung, und der Setup-Wizard bleibt bei ISPC. Die Auswahl des Adapters erfolgt über `gpu_device` in der `[texture]`-Sektion von `config.ini`:
+Das GPU-Backend lagert die BC1-Komprimierung über Compute Shaders auf die Grafikkarte aus und entlastet so die CPU für X-Plane. Lohnend ist das auf Systemen mit integrierter und dedizierter GPU — etwa eine AMD-Radeon-iGPU auf einem Ryzen-Prozessor neben einer dedizierten NVIDIA-Karte —, auf denen die integrierte GPU die DDS-Komprimierung übernimmt, während die dedizierte GPU X-Plane rendert. Auf Systemen mit nur einer GPU konkurriert GPU-Encoding mit dem Simulator um dieselbe Karte; XEarthLayer protokolliert dann eine Warnung, und der Setup-Wizard bleibt bei ISPC. Fällt die GPU im Flug aus oder hängt sie, übernimmt für den Rest der Session der CPU-Encoder. Die Auswahl des Adapters erfolgt über `gpu_device` in der `[texture]`-Sektion von `config.ini`:
 
 | Wert | Wirkung |
 |---|---|
@@ -40,7 +40,7 @@ XEarthLayer verwendet eine dreistufige Cache-Hierarchie:
 - **DDS-Disk-Cache**: Kodierte DDS-Kacheln werden persistent auf Disk gespeichert und bilden die eigentliche Vorhalteschicht, sodass bei erneutem Besuch kein Re-Encoding nötig ist. Budget-Aufteilung konfigurierbar über `cache.dds_disk_ratio` (Standard 60:40 DDS zu Chunks; bei aktiver Nachtbeleuchtung bezogen auf die nach deren 5% verbleibenden 95%)
 - **Chunk-Disk-Cache**: Rohe heruntergeladene Bild-Chunks
 
-Wird die konfigurierte Cache-Größe erreicht, werden ältere Kacheln automatisch entfernt, um Platz für neue zu schaffen. Der Setup-Wizard dimensioniert den Disk-Cache dynamisch (Standard 25% des freien Speichers, Untergrenze 10 GB) und leitet das Memory-Cache-Budget aus dem verfügbaren RAM ab. Der Cache liegt standardmäßig in `~/.cache/xearthlayer/`; empfohlen ist über `cache.directory` eine schnelle NVMe oder SSD, die nicht das Systemlaufwerk ist. Kacheln mit fehlgeschlagenen Chunk-Downloads werden an X-Plane ausgeliefert, aber nicht gecacht.
+Wird die konfigurierte Cache-Größe erreicht, werden ältere Kacheln automatisch entfernt, um Platz für neue zu schaffen. Der Setup-Wizard dimensioniert den Disk-Cache dynamisch (Standard 25% des freien Speichers, Untergrenze 10 GB) und leitet das Memory-Cache-Budget aus dem verfügbaren RAM ab. Der Cache liegt standardmäßig in `~/.cache/xearthlayer/`; empfohlen ist über `cache.directory` eine schnelle NVMe oder SSD, die nicht das Systemlaufwerk ist. Kacheln mit fehlgeschlagenen Chunk-Downloads werden an X-Plane ausgeliefert, aber nicht gecacht. Die Bilddaten liegen je Kartenquelle getrennt im Cache, beim Wechsel des Anbieters vermischen sich also keine Bilder verschiedener Quellen. `xearthlayer cache clear` löscht nur den Cache, keine Pakete und keine Konfiguration.
 
 ### Adaptives Prefetch
 
@@ -48,7 +48,7 @@ XEarthLayers **adaptives Prefetching** stellt Szenerie vor dem Flugzeug in die W
 
 ### Nachtbeleuchtung
 
-Die regionalen Pakete enthalten Nacht-Rezepte, aus denen XEarthLayer die beleuchteten Texturen (`*_LIT.dds`) erzeugt, die X-Plane nachts anfordert — so bleiben Städte auf Ortho-Szenerie auch dort beleuchtet, wo X-Planes Autogen-Lichter nicht hinreichen. Die Texturen entstehen aus den Lit-Grafiken der lokalen X-Plane-Installation und NASA-VIIRS-Nachtlichtdaten; in der Nähe des Flugzeugs schaltet sich die Lichtschicht ab, dort übernehmen X-Planes eigene 3D-Lichter. Die Nachtbeleuchtung ist standardmäßig aktiv (`night.enabled`) und beansprucht 5% des Disk-Caches.
+Die regionalen Pakete enthalten Nacht-Rezepte, aus denen XEarthLayer die beleuchteten Texturen (`*_LIT.dds`) erzeugt, die X-Plane nachts anfordert — so bleiben Städte auf Ortho-Szenerie auch dort beleuchtet, wo X-Planes Autogen-Lichter nicht hinreichen. Die Texturen entstehen aus den Lit-Grafiken der lokalen X-Plane-Installation und NASA-VIIRS-Nachtlichtdaten; in der Nähe des Flugzeugs schaltet sich die Lichtschicht ab, dort übernehmen X-Planes eigene 3D-Lichter. Entlang von Autobahnen und Hauptstraßen setzt XEarthLayer Ketten von Straßenlampen. Den Straßenverlauf liest es aus den Straßen-Overlays und Airport-Paketen, die X-Plane lädt (in der Reihenfolge der `scenery_packs.ini`, X-World Pro eingeschlossen). Die Straßen der Global Scenery werden nicht genutzt, in einem Gebiet ohne Straßen-Overlay gibt es also keine Straßenlampen. Die Nachtbeleuchtung ist standardmäßig aktiv (`night.enabled`) und beansprucht 5% des Disk-Caches.
 
 ## Kartenquellen
 
@@ -78,11 +78,14 @@ XEarthLayer unterstützt folgende Kartenanbieter (Auswahl über `provider.type` 
 
 ## Installation
 
-Release-Builds stehen auf der [GitHub Releases-Seite](https://github.com/samsoir/xearthlayer/releases) als `.deb` (Debian/Ubuntu), `.rpm` (Fedora/RHEL) und `x86_64-linux.tar.gz`-Tarball bereit; unter Arch wird aus dem AUR gebaut. Pre-Releases erscheinen für Linux nur als Tarball.
+Release-Builds stehen auf der [GitHub Releases-Seite](https://github.com/samsoir/xearthlayer/releases) als `.deb` (Debian/Ubuntu), `.rpm` (Fedora 44 oder neuer) und `x86_64-linux.tar.gz`-Tarball bereit; unter Arch wird aus dem AUR gebaut. Pre-Releases erscheinen für Linux nur als Tarball.
 
 ```bash
 # Im Download-Verzeichnis ausführen. Debian/Ubuntu: .deb von der Releases-Seite installieren
-sudo dpkg -i xearthlayer_*_amd64.deb
+sudo apt install ./xearthlayer_*_amd64.deb
+
+# Fedora: .rpm installieren
+sudo dnf install ./xearthlayer-*.rpm
 
 # Andere Distributionen: Tarball nach ~/.local/bin entpacken
 tar xzf xearthlayer-v*-x86_64-linux.tar.gz
@@ -114,7 +117,7 @@ Anschließend den Setup-Wizard starten:
 xearthlayer setup
 ```
 
-Der Setup-Wizard führt durch den [Custom Scenery](../../glossary.md#custom-scenery)-Ordner von X-Plane, den Paket-Speicherort, den Bildanbieter, die Cache-Dimensionierung und das Encoding-Backend (inklusive GPU-Adapter-Auswahl), erkennt SimHeaven X-World Pro und bietet zum Schluss an, den Paketmanager zu öffnen.
+Der Setup-Wizard führt durch den [Custom Scenery](../../glossary.md#custom-scenery)-Ordner von X-Plane, den Paket-Speicherort, den Bildanbieter, die Netzwerkstufe (`network.connections`), die Cache-Dimensionierung und das Encoding-Backend (inklusive GPU-Adapter-Auswahl), erkennt SimHeaven X-World Pro und bietet zum Schluss an, den Paketmanager zu öffnen.
 
 XEarthLayer folgt den XDG-Konventionen:
 
@@ -158,11 +161,21 @@ xearthlayer packages install eu-west na-canada
 xearthlayer packages update --all
 ```
 
-Regionscodes sind hierarchisch aufgebaut (`EU-WEST`, `NA-CANADA-EAST`, `AS-CHINA-MONGOLIA` …); ein Präfix wählt alle darunterliegenden Pakete aus, `na-canada` installiert also beide Hälften Kanadas. Passende Overlay-Pakete (Straßen, Gebäude) werden nur dann zusammen mit den Ortho-Paketen installiert, wenn `packages.auto_install_overlays = true` gesetzt ist (Standard `false`). Downloads laufen parallel (`packages.concurrent_downloads`, 1–10, Standard 5), und das nächste Paket wird bereits heruntergeladen, während das vorherige installiert wird. Neue Pakete lassen sich bei laufendem XEarthLayer installieren und werden beim nächsten Start genutzt; Aktualisieren und Entfernen werden währenddessen abgelehnt.
+Regionscodes sind hierarchisch aufgebaut (`EU-WEST`, `NA-CANADA-EAST`, `AS-CHINA-MONGOLIA` …); ein Präfix wählt alle darunterliegenden Pakete aus, `na-canada` installiert also beide Hälften Kanadas. Passende Overlay-Pakete (Straßen, Gebäude) werden nur dann zusammen mit den Ortho-Paketen installiert, wenn `packages.auto_install_overlays = true` gesetzt ist (Standard `false`). Die Teile eines Pakets werden parallel heruntergeladen (`packages.concurrent_downloads`, 1–10, Standard 5, abhängig von `network.connections`), und das nächste Paket wird bereits heruntergeladen, während das vorherige installiert wird. Neue Pakete lassen sich bei laufendem XEarthLayer installieren und werden beim nächsten Start genutzt; Aktualisieren und Entfernen werden währenddessen abgelehnt.
 
 Bei Nutzung von SimHeaven X-World Pro wird `packages.xworld_pro = true` gesetzt: XEarthLayer lässt dann auf den von X-World Pro abgedeckten Kontinenten die eigenen Overlays weg und prüft beim Start die Reihenfolge in `scenery_packs.ini`. `packages.disable_overlays = true` unterdrückt alle XEarthLayer-Overlays, ohne sie zu löschen.
 
 Die Pakete stammen aus dem [XEarthLayer Regional Scenery Repository](https://github.com/samsoir/xearthlayer-regional-scenery) und werden mit OXO (Ortho4 XEarthLayer Orchestrator) erzeugt, einer Ortho4XP-basierten Build-Pipeline.
+
+## Netzwerk
+
+Die Einstellung `network.connections` in der `[network]`-Sektion von `config.ini` legt fest, wie viele Verbindungen XEarthLayer für Szenerie, Prefetch und Paket-Downloads öffnet:
+
+| Wert | Einsatz |
+|---|---|
+| `low` | Router, die unter Last abstürzen oder Verbindungen verlieren |
+| `high` (Standard) | Normalbetrieb |
+| `max` | Prosumer- oder Enterprise-Netzwerkhardware |
 
 ## CPU-Tuning
 

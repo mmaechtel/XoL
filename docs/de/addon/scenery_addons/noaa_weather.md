@@ -11,7 +11,7 @@ NOAA Weather ist ein Python-basiertes [Plugin](../../glossary.md#plugin), das X-
 - **Repository:** [github.com/biuti/XplaneNoaaWeather](https://github.com/biuti/XplaneNoaaWeather) (Open Source, GPLv2 oder später)
 - **Plattformen:** Windows, macOS, Linux
 - **Kompatibilität:** X-Plane 12.4.4 oder neuer (aktuelle Vorabversionen); für X-Plane 12.4.0–12.4.3 das Release NOAA Weather 12.4 verwenden
-- **Voraussetzung:** [XPPython3](../scripting/xppython3.md) 4.8.0+ ab NOAA Weather 12.4.4-beta.4, 4.6.0+ für die früheren 12.4.4-Betas und NOAA Weather 12.4
+- **Voraussetzung:** [XPPython3](../scripting/xppython3.md) 4.8.0+ für die aktuellen Vorabversionen (X-Plane 12.4.4 oder neuer); 4.6.0+ für NOAA Weather 12.4 (X-Plane 12.4.0–12.4.3)
 
 X-Plane 12 baut seine Wetter-Engine bereits auf NOAA-GFS-Daten auf, das Plugin erzeugt deshalb kein eigenes Wetter; nach Angabe des Entwicklers beobachtet es vor allem, was Real Weather tut. Seit X-Plane 12.4.4 enthalten die Real-Weather-Dateien die Schneehöhe, und das Plugin lädt keine GFS-Daten mehr selbst herunter.
 
@@ -40,7 +40,7 @@ Die Einstellungen liegen im Menü **Plugins → XP NOAA Weather → Configuratio
 
 ## Grenzen der Schneedecke
 
-Das Plugin setzt einen einzigen Schneewert für die gesamte sichtbare Szene, entnommen aus der GFS-Gitterzelle an der Flugzeugposition. Diese Zelle ist rund 28 km breit und mittelt Tal und Gipfel. Berge und Täler zeigen deshalb gleich viel Schnee, und im Gebirge passt der Wert zu keinem von beiden. [XP SnowState](xp_snowstate.md) (Beta) korrigiert den Schnee mit Daten, die die Geländehöhe berücksichtigen.
+Das Plugin setzt einen einzigen Schneewert für die gesamte sichtbare Szene, entnommen aus der GFS-Gitterzelle an der Flugzeugposition. Diese Zelle ist rund 28 km breit und mittelt Tal und Gipfel. Berge und Täler zeigen deshalb gleich viel Schnee, und im Gebirge passt der Wert zu keinem von beiden. [XP SnowState](xp_snowstate.md) korrigiert den Schnee mit Daten, die die Geländehöhe berücksichtigen.
 
 !!! warning "Nur ein Plugin darf den Schnee setzen"
 
@@ -48,7 +48,7 @@ Das Plugin setzt einen einzigen Schneewert für die gesamte sichtbare Szene, ent
 
 ## Mehrwert in der Flugsimulation
 
-X-Planes eigene Schneedarstellung ist noch nicht verlässlich. NOAA Weather setzt die Schneehöhe aus Real Weather als Schneedecke um das Flugzeug, verringert die Pistenglätte bei Vereisung und ergänzt einen METAR-Vergleich. Kommerzielle Wetter-Engines wie Active Sky oder xEnviro laufen nicht unter Linux; NOAA Weather ersetzt sie nicht. Thematisch verwandt ist [AutoHaze](../flylua_scripts/autohaze.md), das den atmosphärischen Dunst aus gemessenen Aerosoldaten neu berechnet.
+X-Planes eigene Schneedarstellung ist noch nicht verlässlich. NOAA Weather setzt die Schneehöhe aus Real Weather als Schneedecke um das Flugzeug, verringert die Pistenglätte bei Vereisung und ergänzt einen METAR-Vergleich. Kommerzielle Wetter-Engines wie Active Sky oder xEnviro laufen nicht unter Linux; NOAA Weather ersetzt sie nicht. Eine kostenlose Live-Wetter-Engine, die das leistet, ist [WXPlane](../tools/wxplane.md) — sie verlangt abgeschaltetes Real Weather, wodurch NOAA Weather keine Schneedaten mehr erhält. Thematisch verwandt ist [AutoHaze](../flylua_scripts/autohaze.md), das den atmosphärischen Dunst aus gemessenen Aerosoldaten neu berechnet.
 
 ## Installation
 
@@ -66,6 +66,8 @@ Resources/plugins/PythonPlugins/
 ```
 
 Vor der Installation eine eventuell vorhandene ältere Version vollständig löschen (nicht überschreiben) — insbesondere den alten Aufbau des Release NOAA Weather 12.4 mit `PI_noaaWeather.py` und dem Ordner `noaaweather/`. [XOrganizer](../tools/xorganizer.md) listet nur `PI_*.py`-Dateien direkt in `PythonPlugins/` und zeigt das Plugin nicht an; es wird trotzdem geladen.
+
+Das Plugin bringt eine Konfiguration für den [SkunkCrafts Updater](../tools/skunkcrafts_updater.md) mit und lässt sich damit aktuell halten. Der Entwickler gibt den Standalone-Client ab Version 4.2 an; das X-Plane-Plugin des Updaters hat er nicht getestet.
 
 ### Linux-Hinweise
 

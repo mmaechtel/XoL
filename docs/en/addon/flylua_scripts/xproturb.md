@@ -11,7 +11,7 @@ X-ProTurb is a [FlyWithLua](../scripting/flywithlua.md) script that replaces the
 - **Download:** [forums.x-plane.org](https://forums.x-plane.org/files/file/100195-x-proturb-professional-turbulence-engine/)
 - **Platforms:** Windows, macOS (Intel and Apple Silicon), Linux — native libraries, falling back automatically to an equivalent Lua implementation
 - **Compatibility:** X-Plane 12
-- **Dependency:** [FlyWithLua NG+](../scripting/flywithlua.md) 2.8.13 or newer; on Linux and macOS, Python 3 for the optional LiveCAT helper
+- **Dependency:** [FlyWithLua NG+](../scripting/flywithlua.md) 2.8.13 or newer; on Linux and macOS, Python 3 for the optional LiveCAT helper. The script prefers the interpreter bundled with [XPPython3](../scripting/xppython3.md) if it finds it, otherwise it looks for a Python 3 installed on the system
 - **License:** Free for personal use
 
 ## The Core Idea — Two Separate Systems
@@ -40,12 +40,16 @@ Turbulence is derived from recognised aviation norms rather than tuned curves:
 - **CAT:** Clear Air Turbulence using a Richardson-number model, a tropopause-locked CAT profile and Kelvin–Helmholtz billows — the insidious turbulence that strikes without visual warning
 - **Mountain-Wave suite:** Queney lee waves, rotor zones, wave breaking, hydraulic jump (Boulder/Bora downslope windstorms) and the Scorer parameter for trapped vs. propagating waves
 - **CB / storm modelling:** Cumulonimbus cores, hail and heavy-rain turbulence scaled to the official FAA severity bands (light → extreme), with a turbulence-ahead warning
-- **Weather integration:** The engine reads X-Plane's own 3D weather grid, measures in flight how much turbulence X-Plane's weather actually puts on the aircraft, and adds only the energy above it — nothing is counted twice
+- **Clouds:** The script reads the positions of clouds that can produce turbulence from X-Plane's cloud map. Turbulence inside a cloud depends on its type and depth, and it also acts in the surroundings of a CB
+- **Weather integration:** While X-ProTurb owns the turbulence, it mutes the turbulence from X-Plane's weather grid at the source and supplies it itself; X-Plane's gusts, thermals, and wake turbulence stay as they are. The turbulence value from X-Plane's weather grid is still displayed, but it no longer has any effect
 - **Surface roughness:** Low-level turbulence follows the terrain upwind, taken from the ESA WorldCover 10 m map (forest, city, cropland, water); runways and aprons count as open ground
 - **LiveCAT:** Optional helper for real-world data (GFS boundary layer, surface heat flux, CAT/SIGMET/PIREP advisories); without internet, the engine runs in full
 - **Two scales:** ATMOSPHERE grades the turbulence in the air on the ICAO EDR scale, AIRCRAFT shows what is felt at the pilot's seat — a widebody rides atmospheric "moderate" as light chop
 - **Fly-by-wire friendly:** The engine never touches controls, autopilot, fly-by-wire laws or yaw damper
 - **Panel:** Five tabs (Status, Weather, Phenomena, Aircraft, Settings) with a bar per turbulence source, EDR readouts, a PIREP in AIM format and a nowcast about 25 nm ahead
+
+!!! note "Cloud map on Linux"
+    The author states that he has not tested reading the cloud map on Linux and macOS himself. `Log.txt` shows how it went: `CLOUD MAP asked` marks the request, `CLOUD MAP off` a failure. Without the cloud map, the script places the cloud cells from the weather data alone.
 
 ## Value in Flight Simulation
 

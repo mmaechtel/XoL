@@ -18,10 +18,11 @@ The original [fpw/avitab](https://github.com/fpw/avitab) repository is archived 
 ## Features
 
 - **PDF viewer:** Displays PDF charts and checklists from the `charts/` subdirectory
-- **Moving map:** Online maps (OpenTopoMap, OpenStreetMap) and offline maps with configurable tile servers
+- **Moving map:** Online maps (OpenTopoMap, OpenStreetMap) and offline maps with configurable tile servers and an optional heading-up mode. RNP and GLS approaches can be overlaid on maps and georeferenced charts
+- **Night mode:** Global setting for all apps
 - **Navigraph integration:** IFR/VFR charts in the cockpit (requires Navigraph subscription, not available in self-compiled builds)
-- **ChartFox integration:** Free charts via Vatsim login
-- **Airport app:** Airport information, runway data, local charts
+- **ChartFox integration:** Free charts via Vatsim login (self-compiled builds need their own API key)
+- **Airport app:** Airport information, runway data, local charts, METAR (X-Plane 12 only)
 - **Route overlay:** FMS files as overlay on the moving map
 - **Aircraft integration:** Some aircraft (e.g., Zibo 737) have a 3D tablet model with AviTab integration; panel integration for X-Plane 12 requires the aircraft to opt into the current integration mode
 - **Standalone mode:** Can also run as a standalone application outside of X-Plane
@@ -90,6 +91,8 @@ Custom map sources are defined in the `online-maps/mapconfig.json` file in the p
     }
 ]
 ```
+
+On first start AviTab creates a default list that includes Esri World Topo. An update does not overwrite an existing `mapconfig.json`, so Esri World Topo is missing there until the entry is added by hand.
 
 ## Sources
 

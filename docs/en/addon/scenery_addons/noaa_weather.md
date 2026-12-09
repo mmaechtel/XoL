@@ -11,7 +11,7 @@ NOAA Weather is a Python-based [plugin](../../glossary.md#plugin) that adds snow
 - **Repository:** [github.com/biuti/XplaneNoaaWeather](https://github.com/biuti/XplaneNoaaWeather) (open source, GPLv2 or later)
 - **Platforms:** Windows, macOS, Linux
 - **Compatibility:** X-Plane 12.4.4 or newer (current pre-releases); for X-Plane 12.4.0–12.4.3 use the release NOAA Weather 12.4
-- **Prerequisite:** [XPPython3](../scripting/xppython3.md) 4.8.0+ for NOAA Weather 12.4.4-beta.4 and later, 4.6.0+ for the earlier 12.4.4 betas and NOAA Weather 12.4
+- **Prerequisite:** [XPPython3](../scripting/xppython3.md) 4.8.0+ for the current pre-releases (X-Plane 12.4.4 or newer); 4.6.0+ for NOAA Weather 12.4 (X-Plane 12.4.0–12.4.3)
 
 X-Plane 12 already builds its weather on NOAA GFS data, so the plugin does not generate weather of its own; according to the developer it mostly monitors what Real Weather is doing. From X-Plane 12.4.4 on, the Real Weather files contain snow depth, and the plugin no longer downloads GFS data itself.
 
@@ -40,7 +40,7 @@ The settings are in the menu **Plugins → XP NOAA Weather → Configuration**. 
 
 ## Limits of the Snow Cover
 
-The plugin applies one snow value to the whole visible scene, taken from the GFS grid cell at the aircraft position. That cell is roughly 28 km wide and averages valley and summit. Mountains and valleys therefore show the same snow, and in mountainous terrain the value fits neither. [XP SnowState](xp_snowstate.md) (beta) corrects the snow with data that takes the terrain height into account.
+The plugin applies one snow value to the whole visible scene, taken from the GFS grid cell at the aircraft position. That cell is roughly 28 km wide and averages valley and summit. Mountains and valleys therefore show the same snow, and in mountainous terrain the value fits neither. [XP SnowState](xp_snowstate.md) corrects the snow with data that takes the terrain height into account.
 
 !!! warning "Only one plugin may set the snow"
 
@@ -48,7 +48,7 @@ The plugin applies one snow value to the whole visible scene, taken from the GFS
 
 ## Value in Flight Simulation
 
-X-Plane's own snow depiction is not yet reliable. NOAA Weather applies the Real Weather snow depth as snow cover around the aircraft, reduces runway slipperiness in icing conditions, and adds a METAR comparison. Commercial weather engines such as Active Sky and xEnviro do not run on Linux; NOAA Weather does not replace them. A related addon is [AutoHaze](../flylua_scripts/autohaze.md), which recomputes the atmospheric haze from measured aerosol data.
+X-Plane's own snow depiction is not yet reliable. NOAA Weather applies the Real Weather snow depth as snow cover around the aircraft, reduces runway slipperiness in icing conditions, and adds a METAR comparison. Commercial weather engines such as Active Sky and xEnviro do not run on Linux; NOAA Weather does not replace them. A free live-weather engine that does is [WXPlane](../tools/wxplane.md) — it needs Real Weather switched off, which leaves NOAA Weather without snow data. A related addon is [AutoHaze](../flylua_scripts/autohaze.md), which recomputes the atmospheric haze from measured aerosol data.
 
 ## Installation
 
@@ -66,6 +66,8 @@ Resources/plugins/PythonPlugins/
 ```
 
 Before installing, completely remove any previous version (do not overwrite) — in particular the old layout of the release NOAA Weather 12.4, with `PI_noaaWeather.py` and the folder `noaaweather/`. [XOrganizer](../tools/xorganizer.md) lists only `PI_*.py` files directly in `PythonPlugins/` and does not show the plugin; it still loads.
+
+The plugin includes a configuration for the [SkunkCrafts Updater](../tools/skunkcrafts_updater.md) and can be kept current with it. The developer specifies the standalone client 4.2 or newer and has not tested the updater's X-Plane plugin.
 
 ### Linux Notes
 
