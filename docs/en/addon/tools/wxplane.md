@@ -28,13 +28,13 @@ WXPlane combines several free services. Which source applies depends on the regi
 | Thunderstorm cells | NOAA MRMS radar / EUMETNET OPERA radar | USA / Europe |
 | Turbulence | NOAA GTGN / estimate from ECMWF Open Data, plus PIREPs | USA / elsewhere |
 
-METARs are reloaded every five minutes or after 40 nm of flight. Only stations whose report has changed are sent again, and stations out of range are removed. Winds aloft are refreshed every 45 minutes. The runway is set to dry when it has not rained at the airport for 45 minutes. This is always active and has no menu item; snow and ice are never touched. From the radar data the plugin builds clouds, precipitation, and thunderstorm towers with echo tops; gust fronts and microbursts add wind shear.
+METARs are reloaded every five minutes or after 40 nm of flight. Only stations whose report has changed are sent again, and stations out of range are removed. Winds aloft are refreshed every 45 minutes. From the radar data the plugin builds clouds, precipitation, and thunderstorm towers with echo tops; gust fronts and microbursts add wind shear. When the weather is loaded, and again after a jump of more than 50 nm, WXPlane sets the ground at the nearby airport to dry if there has been no precipitation for 45 minutes (`dry_runway_min`). This is always active and has no menu item; snow and ice on the runway are left untouched, and so is the ground after snow or freezing precipitation in the last hour.
 
 !!! warning "Turn off X-Plane's Real Weather"
 
     X-Plane's own Real Weather must be off, otherwise the simulator mixes both sources. WXPlane checks the weather source every ten seconds; if Real Weather is active, it writes a warning to the log and to the menu, and a red banner blocks its window.
 
-Turning off Real Weather has a side effect on snow: without it, X-Plane writes no snow-depth file. X-Plane's own snow cover is then gone, and [NOAA Weather](../scenery_addons/noaa_weather.md) has no snow data to read. [XP SnowState](../scenery_addons/xp_snowstate.md) detects WXPlane: its FROZEN mode needs Real Weather and stays idle, while AUTO sets a snow value for the area.
+Turning off Real Weather has a side effect on snow: without it, X-Plane writes no snow-depth file. X-Plane's own snow cover is then gone, and [NOAA Weather](../scenery_addons/noaa_weather.md) has no snow data to read. [XP SnowState](../scenery_addons/xp_snowstate.md) detects WXPlane; its AUTO mode then sets one snow value for the whole visible scene, while its FROZEN mode needs Real Weather and stays idle.
 
 ## Value in Flight Simulation
 
@@ -94,7 +94,7 @@ Settings are stored in `Output/preferences/WXPlane.cfg`; `1` means on, `0` off. 
 | `realistic_turbulence` | 1 | Turbulence from forecast data |
 | `max_turbulence` | 1 | Turbulence cap (0–1) |
 | `clear_vis_m` | 40000 | Visibility in meters for reports of 10 SM / 9999 / CAVOK or more |
-| `dry_runway_min` | 45 | Minutes without rain at the airport before the runway is set to dry |
+| `dry_runway_min` | 45 | Minutes without precipitation at the airport before the runway is set to dry |
 | `xp_metar_file` | 1 | Writes the world's current METARs every 10 minutes into `Output/real weather` as X-Plane's own METAR file, for addons that read it (for example Little Navmap) |
 
 The full list is in the [README](https://github.com/domvid2005/WXPlane#config-keys-wxplanecfg).

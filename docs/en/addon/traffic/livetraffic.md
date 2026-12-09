@@ -37,7 +37,7 @@ These channels work immediately without registration:
 | SayIntentions | Free | Anonymous, virtual traffic |
 | AutoATC | Free | Anonymous, virtual traffic |
 
-Additional channels (registration or subscription required):
+Additional channels (registration, subscription, or own feeder required):
 
 | Channel | Cost | Notes |
 |---------|------|-------|
@@ -46,8 +46,8 @@ Additional channels (registration or subscription required):
 | ADS-B Exchange | Paid | API key required |
 | Navigraph | Paid | Requires Navigraph Unlimited subscription; 20 second / 80 nm update limits |
 | FSCharter | Free (account required) | Virtual traffic network, requires a registered FSCharter account |
-| Airplanes.live | Free for ADS-B feeders | Feeders only, not enabled by default. Access is tied to the IP address, so X-Plane must run in the same home network as the feeding receiver |
-| PlaneTrack | Free trial, free for active data feeders, otherwise paid | Provider PlaneTrack.ai. Account and API key required; the trial covers 2 hours per day. The key goes into *Settings > Input Channels > PlaneTrack* |
+| Airplanes.live | ADS-B feeders only | Not enabled by default. Access is tied to the feeder's IP address, so X-Plane normally runs in the same home network as the feeding receiver |
+| PlaneTrack | Paid; free plan with 2 hours per day, free for active data feeders | Account and API key required. Enter the key under **Settings → Input Channels → PlaneTrack** |
 
 ## Value in Flight Simulation
 

@@ -127,7 +127,7 @@ X-Plane loads DSF tile
             → L3 Network: download from map provider
               → Download JPEG/PNG tiles
                 → Stitch tiles together
-                  → DDS compression (BC1) with mipmaps
+                  → DDS compression with mipmaps
                     → Store in L1 + L2 cache
                       → Return DDS bytes via FUSE read()
                         → Kernel delivers data to X-Plane
@@ -151,7 +151,7 @@ A warm cache (filled after the first visit to a region) makes subsequent flights
 The DDS format uses GPU-native block compression:
 
 - **BC1 (DXT1)**: 4 bits/pixel, RGB only. Standard compression for ortho textures. 8:1 compression ratio.
-- **BC3 (DXT5)**: 8 bits/pixel, RGBA with alpha channel. Used for textures with transparency (water edges, terrain transitions). XEarthLayer does not write BC3, only BC1.
+- **BC3 (DXT5)**: 8 bits/pixel, RGBA with alpha channel. Used for textures with transparency (water edges, terrain transitions). XEarthLayer produces BC1 only.
 
 Both formats include **mipmaps** — progressively halved copies of the same texture (4096 → 2048 → 1024 → 512 → ...). X-Plane's `LOAD_CENTER` mechanism requests only the mipmap level matching the aircraft's distance. AutoOrtho exploits this by downloading and storing **only the actually requested mipmap levels** — dramatically reducing both download volume and storage compared to pre-generated approaches.
 

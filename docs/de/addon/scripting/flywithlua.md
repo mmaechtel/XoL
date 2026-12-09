@@ -24,7 +24,8 @@ Das [Plugin](../../glossary.md#plugin) wird seit X-Plane 9 entwickelt und ist ei
 - **Script-Quarantine:** Fehlerhafte Skripte werden automatisch in den Ordner `Scripts (Quarantine)/` verschoben und können nach Korrektur über das Plugins-Menü neu geladen werden
 - **Scripts (disabled):** Skripte in diesem Ordner werden beim Start übersprungen, ohne sie löschen zu müssen
 - **Skript-Unterordner:** Skriptpakete können in einem Unterordner von `Scripts/` liegen und sich mit dem [SkunkCrafts Updater](../tools/skunkcrafts_updater.md) aktuell halten lassen (siehe [Skript-Installation](#skript-installation))
-- **Developer Console und Macros Browser:** Log mit Filter, Lua-Eingabezeile und Rückholen von Skripten aus der Quarantäne; durchsuchbare Liste aller registrierten Macros
+- **Developer Console:** Log mit Filter, Lua-Eingabezeile, Skripte aus der Quarantäne zurückholen
+- **Macros Browser:** Durchsuchbare Liste der Macros
 
 ## Mehrwert in der Flugsimulation
 
@@ -56,16 +57,15 @@ sudo apt install libopenal1
 
 ### libglut
 
-FlyWithLua lädt FreeGLUT zur Laufzeit und hängt nicht davon ab. Fehlt `libglut.so.3`, schreibt das Plugin einen Hinweis in die `Log.txt` und nutzt für alte GLUT-Texte die Schriftausgabe von X-Plane. Das Plugin lädt also auch ohne das Paket. Auf Debian 12 wurde das nicht getestet.
+FlyWithLua lädt FreeGLUT erst zur Laufzeit nach und startet auch ohne. Findet sich keine FreeGLUT-Bibliothek, schreibt das Plugin einen Hinweis in die `Log.txt` und gibt Text, den Skripte über die alten GLUT-Schriftfunktionen zeichnen, mit der Schriftausgabe von X-Plane aus. Dieser Ausweichweg wurde für diese Seite nicht getestet.
 
-Die echte Bibliothek ist nur für Skripte nötig, die alte GLUT-Texte zeichnen. Auf Debian Bookworm (oldstable) enthält das Paket `libglut3.12` keinen `libglut.so.3`-Symlink; er lässt sich von Hand anlegen:
+Die Bibliothek selbst brauchen nur Skripte, die auf GLUT-Schrift angewiesen sind:
 
 ```bash
 sudo apt install libglut3.12
-sudo ln -s /usr/lib/x86_64-linux-gnu/libglut.so.3.12 /usr/lib/x86_64-linux-gnu/libglut.so.3
 ```
 
-Auf Debian Trixie (Stable) und Ubuntu 24.04+ ist der Symlink bereits im Paket enthalten.
+Das Plugin sucht nach `libglut.so.3` und auch direkt nach `libglut.so.3.12`. Der Symlink, der unter Debian 12 (Bookworm) fehlt, muss also nicht mehr von Hand angelegt werden.
 
 ### FMOD-Fehler bei bestimmten Flugzeugen
 
@@ -81,7 +81,7 @@ Das Plugin lädt und funktioniert trotz der Meldung weiterhin. [Issue #126](http
 
 FlyWithLua-Skripte (`.lua`-Dateien) werden nach `Resources/plugins/FlyWithLua/Scripts/` kopiert. Lua-Bibliotheken, die von mehreren Skripten gemeinsam genutzt werden, gehören in `Modules/` — nicht in `Scripts/`.
 
-FlyWithLua lädt Skriptpakete auch aus einer Ebene von Unterordnern unter `Scripts/`. Ein Ordner `Scripts/<Name>/` führt `<Name>.lua` aus. Liegt im Ordner eine `skunkcrafts_updater.cfg`, werden alle `.lua`-Dateien direkt darin ausgeführt. Tiefere Ebenen werden nie geladen. So lässt sich ein Skriptpaket mit dem [SkunkCrafts Updater](../tools/skunkcrafts_updater.md) aktuell halten. Ein solcher Ordner bleibt als Ganzes erhalten; einzelne `.lua`-Dateien nicht herausziehen.
+FlyWithLua lädt Skriptpakete auch aus Unterordnern von `Scripts/`, aber nur eine Ebene tief. Aus einem Ordner `Scripts/<Name>/` lädt es nur `<Name>.lua`, sofern nicht schon ein gleichnamiges Skript direkt in `Scripts/` liegt. Liegt im Ordner eine `skunkcrafts_updater.cfg` — über sie hält der [SkunkCrafts Updater](../tools/skunkcrafts_updater.md) das Paket aktuell —, lädt FlyWithLua stattdessen alle `.lua`-Dateien direkt in diesem Ordner. Dateien auf tieferen Ebenen werden nicht automatisch geladen; ein Skript kann sie selbst einbinden. Einen solchen Ordner als Ganzes lassen und keine einzelnen `.lua`-Dateien herausziehen. `EnableScriptSubfolders = 0` in der `fwl_prefs.ini` schaltet die Suche in Unterordnern ab.
 
 Viele Skripte liefern Sound-Ordner oder Konfigurationsdateien mit. Diese müssen im selben Verzeichnis wie das Skript liegen, damit sie gefunden werden.
 
@@ -92,6 +92,8 @@ Resources/plugins/FlyWithLua/
     Scripts/
         MyScript.lua
         MyScript_Sounds/
+        MyPackage/
+            MyPackage.lua
 ```
 
 Reine Lua-Skripte sind plattformunabhängig und laufen unter Linux identisch wie unter Windows und macOS. Linux-spezifische Probleme treten nur auf, wenn ein Skript externe Binaries oder Betriebssystem-Funktionen aufruft.

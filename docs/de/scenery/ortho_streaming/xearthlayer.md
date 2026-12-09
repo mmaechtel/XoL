@@ -40,7 +40,7 @@ XEarthLayer verwendet eine dreistufige Cache-Hierarchie:
 - **DDS-Disk-Cache**: Kodierte DDS-Kacheln werden persistent auf Disk gespeichert und bilden die eigentliche Vorhalteschicht, sodass bei erneutem Besuch kein Re-Encoding nötig ist. Budget-Aufteilung konfigurierbar über `cache.dds_disk_ratio` (Standard 60:40 DDS zu Chunks; bei aktiver Nachtbeleuchtung bezogen auf die nach deren 5% verbleibenden 95%)
 - **Chunk-Disk-Cache**: Rohe heruntergeladene Bild-Chunks
 
-Wird die konfigurierte Cache-Größe erreicht, werden ältere Kacheln automatisch entfernt, um Platz für neue zu schaffen. Der Setup-Wizard dimensioniert den Disk-Cache dynamisch (Standard 25% des freien Speichers, Untergrenze 10 GB) und leitet das Memory-Cache-Budget aus dem verfügbaren RAM ab. Der Cache liegt standardmäßig in `~/.cache/xearthlayer/`; empfohlen ist über `cache.directory` eine schnelle NVMe oder SSD, die nicht das Systemlaufwerk ist. Kacheln mit fehlgeschlagenen Chunk-Downloads werden an X-Plane ausgeliefert, aber nicht gecacht. Die Bilddaten liegen je Kartenquelle getrennt im Cache, ein Wechsel des Anbieters mischt also nichts. `xearthlayer cache clear` löscht nur den Cache und verweigert den Dienst, solange XEarthLayer läuft.
+Wird die konfigurierte Cache-Größe erreicht, werden ältere Kacheln automatisch entfernt, um Platz für neue zu schaffen. Der Setup-Wizard dimensioniert den Disk-Cache dynamisch (Standard 25% des freien Speichers, Untergrenze 10 GB) und leitet das Memory-Cache-Budget aus dem verfügbaren RAM ab. Der Cache liegt standardmäßig in `~/.cache/xearthlayer/`; empfohlen ist über `cache.directory` eine schnelle NVMe oder SSD, die nicht das Systemlaufwerk ist. Kacheln mit fehlgeschlagenen Chunk-Downloads werden an X-Plane ausgeliefert, aber nicht gecacht. Die Bilddaten liegen je Kartenquelle getrennt im Cache, beim Wechsel des Anbieters vermischen sich also keine Bilder verschiedener Quellen. `xearthlayer cache clear` löscht nur den Cache, keine Pakete und keine Konfiguration.
 
 ### Adaptives Prefetch
 
@@ -48,7 +48,7 @@ XEarthLayers **adaptives Prefetching** stellt Szenerie vor dem Flugzeug in die W
 
 ### Nachtbeleuchtung
 
-Die regionalen Pakete enthalten Nacht-Rezepte, aus denen XEarthLayer die beleuchteten Texturen (`*_LIT.dds`) erzeugt, die X-Plane nachts anfordert — so bleiben Städte auf Ortho-Szenerie auch dort beleuchtet, wo X-Planes Autogen-Lichter nicht hinreichen. Die Texturen entstehen aus den Lit-Grafiken der lokalen X-Plane-Installation und NASA-VIIRS-Nachtlichtdaten; in der Nähe des Flugzeugs schaltet sich die Lichtschicht ab, dort übernehmen X-Planes eigene 3D-Lichter. Autobahnen und Hauptstraßen tragen Ketten von Straßenlampen, die aus den Straßen-Overlays und Airport-Paketen gelesen werden, die X-Plane lädt (in der Reihenfolge der `scenery_packs.ini`, X-World Pro eingeschlossen). Die Straßen der Global Scenery werden nicht genutzt, in einem Gebiet ohne Straßen-Overlay gibt es also keine Straßenlampen. Die Nachtbeleuchtung ist standardmäßig aktiv (`night.enabled`) und beansprucht 5% des Disk-Caches.
+Die regionalen Pakete enthalten Nacht-Rezepte, aus denen XEarthLayer die beleuchteten Texturen (`*_LIT.dds`) erzeugt, die X-Plane nachts anfordert — so bleiben Städte auf Ortho-Szenerie auch dort beleuchtet, wo X-Planes Autogen-Lichter nicht hinreichen. Die Texturen entstehen aus den Lit-Grafiken der lokalen X-Plane-Installation und NASA-VIIRS-Nachtlichtdaten; in der Nähe des Flugzeugs schaltet sich die Lichtschicht ab, dort übernehmen X-Planes eigene 3D-Lichter. Entlang von Autobahnen und Hauptstraßen setzt XEarthLayer Ketten von Straßenlampen. Den Straßenverlauf liest es aus den Straßen-Overlays und Airport-Paketen, die X-Plane lädt (in der Reihenfolge der `scenery_packs.ini`, X-World Pro eingeschlossen). Die Straßen der Global Scenery werden nicht genutzt, in einem Gebiet ohne Straßen-Overlay gibt es also keine Straßenlampen. Die Nachtbeleuchtung ist standardmäßig aktiv (`night.enabled`) und beansprucht 5% des Disk-Caches.
 
 ## Kartenquellen
 
@@ -161,7 +161,7 @@ xearthlayer packages install eu-west na-canada
 xearthlayer packages update --all
 ```
 
-Regionscodes sind hierarchisch aufgebaut (`EU-WEST`, `NA-CANADA-EAST`, `AS-CHINA-MONGOLIA` …); ein Präfix wählt alle darunterliegenden Pakete aus, `na-canada` installiert also beide Hälften Kanadas. Passende Overlay-Pakete (Straßen, Gebäude) werden nur dann zusammen mit den Ortho-Paketen installiert, wenn `packages.auto_install_overlays = true` gesetzt ist (Standard `false`). Downloads laufen parallel (`packages.concurrent_downloads`, 1–10, Standard 5; skaliert mit `network.connections`), und das nächste Paket wird bereits heruntergeladen, während das vorherige installiert wird. Neue Pakete lassen sich bei laufendem XEarthLayer installieren und werden beim nächsten Start genutzt; Aktualisieren und Entfernen werden währenddessen abgelehnt.
+Regionscodes sind hierarchisch aufgebaut (`EU-WEST`, `NA-CANADA-EAST`, `AS-CHINA-MONGOLIA` …); ein Präfix wählt alle darunterliegenden Pakete aus, `na-canada` installiert also beide Hälften Kanadas. Passende Overlay-Pakete (Straßen, Gebäude) werden nur dann zusammen mit den Ortho-Paketen installiert, wenn `packages.auto_install_overlays = true` gesetzt ist (Standard `false`). Die Teile eines Pakets werden parallel heruntergeladen (`packages.concurrent_downloads`, 1–10, Standard 5, abhängig von `network.connections`), und das nächste Paket wird bereits heruntergeladen, während das vorherige installiert wird. Neue Pakete lassen sich bei laufendem XEarthLayer installieren und werden beim nächsten Start genutzt; Aktualisieren und Entfernen werden währenddessen abgelehnt.
 
 Bei Nutzung von SimHeaven X-World Pro wird `packages.xworld_pro = true` gesetzt: XEarthLayer lässt dann auf den von X-World Pro abgedeckten Kontinenten die eigenen Overlays weg und prüft beim Start die Reihenfolge in `scenery_packs.ini`. `packages.disable_overlays = true` unterdrückt alle XEarthLayer-Overlays, ohne sie zu löschen.
 
@@ -173,11 +173,9 @@ Die Einstellung `network.connections` in der `[network]`-Sektion von `config.ini
 
 | Wert | Einsatz |
 |---|---|
-| `low` | Router, die unter Last aussteigen |
+| `low` | Router, die unter Last abstürzen oder Verbindungen verlieren |
 | `high` (Standard) | Normalbetrieb |
 | `max` | Prosumer- oder Enterprise-Netzwerkhardware |
-
-Der Setup-Wizard fragt diesen Wert ab.
 
 ## CPU-Tuning
 

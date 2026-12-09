@@ -112,7 +112,7 @@
 ### Scripting
 
 - [X-Plane Scripting: FlyWithLua, XPPython3](https://xol.emvisio.de/en/addon/scripting/index.html): FlyWithLua and XPPython3: the two scripting frameworks for X-Plane 12 on Linux. Lua for lightweight scripts, Python 3 for complex plugins.
-- [FlyWithLua](https://xol.emvisio.de/en/addon/scripting/flywithlua.html): FlyWithLua NG+ Lua scripting engine for X-Plane 12 on Linux: installation, libglut symlink fix on Debian, FMOD error workaround, and script setup.
+- [FlyWithLua](https://xol.emvisio.de/en/addon/scripting/flywithlua.html): FlyWithLua NG+ Lua scripting engine for X-Plane 12 on Linux: installation, optional libglut, FMOD error workaround, script folders, and script packages for the SkunkCrafts Updater.
 - [XPPython3](https://xol.emvisio.de/en/addon/scripting/xppython3.html): XPPython3 Python 3 plugin framework for X-Plane 12 on Linux: full SDK access, built-in pip, Dear ImGui UI, and Debian dependency setup.
 
 ### FlyWithLua Scripts
@@ -179,9 +179,10 @@
 
 ### Tools
 
-- [X-Plane Utility Plugins for Linux](https://xol.emvisio.de/en/addon/tools/index.html): Eight X-Plane utilities for Linux: DataRefTool, Little XpConnect, SkunkCrafts Updater, XGS, XLinSpeak, WINCTRL, WXPlane live weather, and XOrganizer.
+- [X-Plane Utility Plugins for Linux](https://xol.emvisio.de/en/addon/tools/index.html): Nine X-Plane utilities for Linux: DataRefTool, Little XpConnect, Navigraph Simlink, SkunkCrafts Updater, XGS, XLinSpeak, WINCTRL, WXPlane live weather, and XOrganizer.
 - [DataRefTool](https://xol.emvisio.de/en/addon/tools/datareftool.html): DataRefTool (DRT) for X-Plane 12: browse, search, watch, and edit datarefs in real time. Essential for plugin development and debugging on Linux.
 - [Little XpConnect](https://xol.emvisio.de/en/addon/tools/littlexpconnect.html): Little XpConnect bridges X-Plane to Little Navmap on Linux: real-time position, weather, and AI traffic data via shared memory or network forwarding.
+- [Navigraph Simlink](https://xol.emvisio.de/en/addon/tools/navigraph_simlink.html): Navigraph Simlink sends X-Plane's aircraft position to Navigraph Charts for the Moving Map. Native deb package for Linux, how it finds X-Plane, and troubleshooting.
 - [SkunkCrafts Updater](https://xol.emvisio.de/en/addon/tools/skunkcrafts_updater.html): SkunkCrafts Updater keeps X-Plane addons current on Linux: automatic discovery, differential downloads, and glibc compatibility notes for Debian.
 - [XGS](https://xol.emvisio.de/en/addon/tools/xgs.html): XGS displays landing quality data in X-Plane — sink rate, G-forces, centerline deviation, and touchdown distance with configurable rating scales.
 - [XLinSpeak](https://xol.emvisio.de/en/addon/tools/xlinspeak.html): XLinSpeak adds text-to-speech for X-Plane plugins on Linux via speech-dispatcher. Plus Piper TTS Manager for high-quality neural speech synthesis.
@@ -196,7 +197,7 @@
 - [AEP](https://xol.emvisio.de/en/addon/scenery_addons/aep.html): Airport Enhancement Package (AEP) for X-Plane 12: upgraded airport buildings, ground markings, vegetation, and PBR textures for default airports.
 - [xa-snow](https://xol.emvisio.de/en/addon/scenery_addons/xa-snow.html): xa-snow overlays real-world NOAA snow depth data on X-Plane 12 scenery — discontinued since X-Plane 12.4.4 draws accumulated snow itself; native Linux build.
 - [NOAA Weather](https://xol.emvisio.de/en/addon/scenery_addons/noaa_weather.html): NOAA Weather adds snow cover, treated-runway friction and a METAR window (NOAA, IVAO, VATSIM) to X-Plane 12 on Linux. Requires XPPython3.
-- [XP SnowState](https://xol.emvisio.de/en/addon/scenery_addons/xp_snowstate.html): XP SnowState for X-Plane 12 — native plugin that corrects X-Plane's snow with real snow depths from measuring stations and weather models; beta with a Linux build.
+- [XP SnowState](https://xol.emvisio.de/en/addon/scenery_addons/xp_snowstate.html): XP SnowState for X-Plane 12 — native plugin with a Linux build that corrects X-Plane's snow with real snow depths from measuring stations and weather models.
 - [LST](https://xol.emvisio.de/en/addon/scenery_addons/lst.html): LST (Living Scenery Technology) brings animated ground traffic to X-Plane 12 airports: vehicles, pedestrians, and ground equipment on defined routes.
 - [Bay's Lighting Mod](https://xol.emvisio.de/en/addon/scenery_addons/bays_lighting_mod.html): Bay's Lighting Mod is a lighting overhaul for X-Plane 12 — reworked airport, beacon, night and cockpit lighting, cloud scattering and visibility.
 - [XP BirdState](https://xol.emvisio.de/en/addon/scenery_addons/xp_birdstate.html): XP BirdState for X-Plane 12 — native plugin with 120 bird species by region, season and weather, birds at runways and bird-strike log; Linux supported.

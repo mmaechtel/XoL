@@ -35,19 +35,20 @@ This documentation is an open project. Improvements or additions can be contribu
 
 ## Recent Changes
 
+### 2026-12-09
+
+- New page: [Navigraph Simlink](addon/tools/navigraph_simlink.md) sends X-Plane's aircraft position to Navigraph Charts — a desktop app with a deb package, how it finds X-Plane, which ports it opens, and troubleshooting
+- [XP SnowState](addon/scenery_addons/xp_snowstate.md) is out of beta: all six modes, including FROZEN, which holds real snow depths while the weather keeps updating; how it works together with [WXPlane](addon/tools/wxplane.md)
+- [XEarthLayer](scenery/ortho_streaming/xearthlayer.md): BC1 textures only, new `network.connections` setting, street lights along main roads, imagery cached per provider
+- [LiveTraffic](addon/traffic/livetraffic.md): new PlaneTrack channel, Airplanes.live for feeders only; [AviTab](addon/cockpit/avitab.md): heading-up map, RNP/GLS overlays, night mode
+- [FlyWithLua](addon/scripting/flywithlua.md): libglut is optional, script packages in subfolders; [X-ProTurb](addon/flylua_scripts/xproturb.md) mutes X-Plane's grid turbulence and reads the cloud map
+
 ### 2026-11-24
 
 - New page: [WXPlane](addon/tools/wxplane.md) replaces X-Plane 12's weather with live METARs, GFS winds aloft, radar thunderstorm cells, and turbulence forecasts — free, no API key, with a native Linux build
 
 ### 2026-11-23
 
-- New page: [XP SnowState](addon/scenery_addons/xp_snowstate.md) corrects X-Plane's snow with real snow depths from measuring stations and weather models — a native plugin with a Linux build, currently in beta
+- New page: [XP SnowState](addon/scenery_addons/xp_snowstate.md) corrects X-Plane's snow with real snow depths from measuring stations and weather models — a native plugin with a Linux build
 - [NOAA Weather](addon/scenery_addons/noaa_weather.md) revised for X-Plane 12.4.4: snow from X-Plane's own weather files, new folder layout, a settings table with the recommendation for online flying, and the limits of a single snow value in the mountains
 - [xa-snow](addon/scenery_addons/xa-snow.md) has been discontinued by its developer because X-Plane 12.4.4 draws accumulated snow itself
-
-### 2026-11-22
-
-- [SGES](addon/flylua_scripts/sges.md): development of the FlyWithLua script has ended; the page now covers its native successor SGES NG, currently in testing (X-Plane 12.4 or newer, no FlyWithLua needed)
-- [X-ProTurb](addon/flylua_scripts/xproturb.md) updated: one-time calibration per aircraft, real-world weather data via LiveCAT, separate atmosphere and aircraft scales, and a revised installation section
-- [SimLoad Manager](addon/traffic/simloadmanager.md) opens and closes aircraft doors automatically as ground vehicles arrive; [XP CabinState](addon/cockpit/xp_cabinstate.md) adds new service trolleys and updates inside the program
-- [XEarthLayer](scenery/ortho_streaming/xearthlayer.md): the regional packages are built at ZL16, with ZL17 around ICAO airports

@@ -20,7 +20,7 @@ XP CabinState simulates cabin, crew, and passengers alongside [X-Plane](../../gl
 
 - **Complete flight flow:** Boarding, safety demonstration, trolley service, landing, deboarding, and cleaning; the crew answers call buttons
 - **Service trolleys:** Beverage, meal, duty-free, and waste trolleys plus sealed catering trolleys, with pots, cups, cans, bottles, meal boxes, and duty-free goods — in the 3D cabin and, with XP CabinState Link, in X-Plane
-- **Announcements:** Crew announcements in German and English, gate announcements with terminal sound, boarding music and chime
+- **Announcements:** Crew announcements in German and English (Pro: four more languages), gate announcements with terminal sound, boarding music and chime
 - **In-flight screen:** Safety video and cabin map with route and position
 - **3D cabin:** Cabin view with crew and seat occupancy in the WebUI
 - **Flight setup:** From SimBrief or driven by SimLoad Manager
@@ -66,7 +66,7 @@ WINEPREFIX="$HOME/.wine-xpcabinstate" wine XPCabinState.exe --headless --run-sec
 - **WebUI:** Port 8130 on all interfaces by default; if it is taken, the program uses the next free port (the address is logged in `XP CabinState.log`, found both next to `XPCabinState.exe` and in `Documents/XP-CabinState/` inside the Wine prefix). Open `http://127.0.0.1:8130/?k=<key>` once with the access key from `Documents/XP-CabinState/Spielstand/ui_key.txt`, adjusting the port if necessary — the browser remembers access via cookie
 - **Sound:** Comes from the browser (toggle in the WebUI); enable it in one browser only, otherwise announcements play twice
 - **IFE screen:** Available at `/?ife=1`, for example in the [AviTab](avitab.md) browser
-- **Updates:** The built-in updater ran through under Wine in testing; as a fallback, replace the whole program folder manually — save data in `Documents/XP-CabinState/` inside the Wine prefix is kept
+- **Updates:** The built-in updater worked under Wine in testing; as a fallback, replace the whole program folder manually — save data in `Documents/XP-CabinState/` inside the Wine prefix is kept
 
 Since XP CabinState Link has no Linux build, the figures in the X-Plane cabin, sound inside the sim, the X-Plane menu, and the cabin camera are missing. Everything else runs in the WebUI.
 

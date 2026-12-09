@@ -11,7 +11,7 @@ NOAA Weather ist ein Python-basiertes [Plugin](../../glossary.md#plugin), das X-
 - **Repository:** [github.com/biuti/XplaneNoaaWeather](https://github.com/biuti/XplaneNoaaWeather) (Open Source, GPLv2 oder später)
 - **Plattformen:** Windows, macOS, Linux
 - **Kompatibilität:** X-Plane 12.4.4 oder neuer (aktuelle Vorabversionen); für X-Plane 12.4.0–12.4.3 das Release NOAA Weather 12.4 verwenden
-- **Voraussetzung:** [XPPython3](../scripting/xppython3.md) 4.8.0+ für die Builds für X-Plane 12.4.4, 4.6.0+ für NOAA Weather 12.4 unter X-Plane 12.4.0–12.4.3
+- **Voraussetzung:** [XPPython3](../scripting/xppython3.md) 4.8.0+ für die aktuellen Vorabversionen (X-Plane 12.4.4 oder neuer); 4.6.0+ für NOAA Weather 12.4 (X-Plane 12.4.0–12.4.3)
 
 X-Plane 12 baut seine Wetter-Engine bereits auf NOAA-GFS-Daten auf, das Plugin erzeugt deshalb kein eigenes Wetter; nach Angabe des Entwicklers beobachtet es vor allem, was Real Weather tut. Seit X-Plane 12.4.4 enthalten die Real-Weather-Dateien die Schneehöhe, und das Plugin lädt keine GFS-Daten mehr selbst herunter.
 
@@ -54,7 +54,7 @@ X-Planes eigene Schneedarstellung ist noch nicht verlässlich. NOAA Weather setz
 
 **Download:** [GitHub Releases](https://github.com/biuti/XplaneNoaaWeather/releases)
 
-[XPPython3](../scripting/xppython3.md) muss bereits installiert sein. Unter X-Plane 12.4.4 oder neuer das neueste als *Pre-release* markierte Release wählen. Es besteht aus einem einzigen Ordner, der nach `Resources/plugins/PythonPlugins/` kopiert wird. Das Plugin bringt eine Konfiguration für den [SkunkCrafts Updater](../tools/skunkcrafts_updater.md) mit und lässt sich damit aktuell halten; der Entwickler nennt den Standalone-Client ab Version 4.2 und hat das X-Plane-Plugin des Updaters nicht getestet.
+[XPPython3](../scripting/xppython3.md) muss bereits installiert sein. Unter X-Plane 12.4.4 oder neuer das neueste als *Pre-release* markierte Release wählen. Es besteht aus einem einzigen Ordner, der nach `Resources/plugins/PythonPlugins/` kopiert wird:
 
 ```
 Resources/plugins/PythonPlugins/
@@ -66,6 +66,8 @@ Resources/plugins/PythonPlugins/
 ```
 
 Vor der Installation eine eventuell vorhandene ältere Version vollständig löschen (nicht überschreiben) — insbesondere den alten Aufbau des Release NOAA Weather 12.4 mit `PI_noaaWeather.py` und dem Ordner `noaaweather/`. [XOrganizer](../tools/xorganizer.md) listet nur `PI_*.py`-Dateien direkt in `PythonPlugins/` und zeigt das Plugin nicht an; es wird trotzdem geladen.
+
+Das Plugin bringt eine Konfiguration für den [SkunkCrafts Updater](../tools/skunkcrafts_updater.md) mit und lässt sich damit aktuell halten. Der Entwickler gibt den Standalone-Client ab Version 4.2 an; das X-Plane-Plugin des Updaters hat er nicht getestet.
 
 ### Linux-Hinweise
 

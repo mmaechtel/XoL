@@ -20,7 +20,7 @@ XP CabinState simuliert Kabine, Crew und Passagiere neben [X-Plane](../../glossa
 
 - **Kompletter Flugablauf:** Boarding, Sicherheitsvorführung, Trolley-Service, Landung, Aussteigen und Reinigung; die Crew reagiert auf Rufknöpfe
 - **Servicewagen:** Getränke-, Essens-, Duty-free- und Abfall-Trolleys sowie verplombte Catering-Trolleys mit Töpfen, Bechern, Dosen, Flaschen, Menüboxen und Duty-free-Waren — in der 3D-Kabine und mit XP CabinState Link auch in X-Plane
-- **Durchsagen:** Crew-Durchsagen auf Deutsch und Englisch, Gate-Durchsagen mit Terminal-Sound, Boarding-Musik und Gong
+- **Durchsagen:** Crew-Durchsagen auf Deutsch und Englisch (Pro: vier weitere Sprachen), Gate-Durchsagen mit Terminal-Sound, Boarding-Musik und Gong
 - **Bordbildschirm:** Sicherheitsvideo und Kabinenkarte mit Route und Position
 - **3D-Kabine:** Kabinenansicht mit Crew und Sitzbelegung in der WebUI
 - **Flug anlegen:** Aus SimBrief oder gesteuert von SimLoad Manager
@@ -38,7 +38,7 @@ XP CabinState simuliert Kabine, Crew und Passagiere neben [X-Plane](../../glossa
 | Ansagesprachen | Deutsch, Englisch | Deutsch, Englisch, dazu Französisch, Spanisch, Italienisch, Niederländisch |
 | Bewegte Passagiere und Crew in der X-Plane-Kabine der DeltaWing ATR 72-600 (benötigt XP CabinState Link) | — | Ja |
 
-Pro lässt sich einmal pro PC 14 Tage kostenlos testen. Während des Tests braucht das Programm eine Internetverbindung.
+Pro lässt sich einmal pro PC 14 Tage kostenlos testen; in dieser Testphase braucht das Programm eine Internetverbindung.
 
 ## Mehrwert in der Flugsimulation
 
@@ -66,7 +66,7 @@ WINEPREFIX="$HOME/.wine-xpcabinstate" wine XPCabinState.exe --headless --run-sec
 - **WebUI:** Standardmäßig Port 8130 auf allen Interfaces; ist er belegt, nimmt das Programm den nächsten freien Port (die Adresse steht in `XP CabinState.log`, das sowohl neben `XPCabinState.exe` als auch in `Documents/XP-CabinState/` im Wine-Prefix liegt). Einmal `http://127.0.0.1:8130/?k=<schlüssel>` mit dem Zugangsschlüssel aus `Documents/XP-CabinState/Spielstand/ui_key.txt` aufrufen, den Port bei Bedarf anpassen — der Browser merkt sich den Zugang per Cookie
 - **Ton:** Kommt aus dem Browser (Schalter in der WebUI); nur in einem Browser einschalten, sonst laufen Durchsagen doppelt
 - **Bordbildschirm:** Unter `/?ife=1` erreichbar, etwa im [AviTab](avitab.md)-Browser
-- **Updates:** Der integrierte Updater lief im Test unter Wine durch; als Ausweichweg den ganzen Programmordner manuell ersetzen — die Spielstände in `Documents/XP-CabinState/` im Wine-Prefix bleiben erhalten
+- **Updates:** Der integrierte Updater funktionierte im Test unter Wine; als Ausweichweg den ganzen Programmordner manuell ersetzen — die Spielstände in `Documents/XP-CabinState/` im Wine-Prefix bleiben erhalten
 
 Da XP CabinState Link keinen Linux-Build hat, fehlen die Figuren in der X-Plane-Kabine, der Ton im Sim, das X-Plane-Menü und die Kabinenkamera. Alles andere läuft in der WebUI.
 

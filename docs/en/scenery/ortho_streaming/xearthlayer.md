@@ -40,7 +40,7 @@ XEarthLayer uses a three-tier cache hierarchy:
 - **DDS disk cache**: Encoded DDS tiles persist to disk and are the actual retention layer, avoiding re-encoding on revisits. Budget split configurable via `cache.dds_disk_ratio` (default 60:40 DDS to chunks; with night lighting enabled, applied to the 95% left after its 5% share)
 - **Chunk disk cache**: Raw downloaded imagery chunks
 
-When the configured cache size is reached, older tiles are automatically removed to make room for new ones. The setup wizard sizes the disk cache dynamically (default 25% of free space, floored to 10 GB) and derives the memory-cache budget from available RAM. The cache lives in `~/.cache/xearthlayer/` by default; a fast NVMe or SSD that is not the system volume is recommended via `cache.directory`. Tiles with failed chunk downloads are served to X-Plane but not cached. Imagery is cached separately per map source, so switching the provider mixes nothing. `xearthlayer cache clear` deletes only the cache and refuses to run while XEarthLayer is running.
+When the configured cache size is reached, older tiles are automatically removed to make room for new ones. The setup wizard sizes the disk cache dynamically (default 25% of free space, floored to 10 GB) and derives the memory-cache budget from available RAM. The cache lives in `~/.cache/xearthlayer/` by default; a fast NVMe or SSD that is not the system volume is recommended via `cache.directory`. Tiles with failed chunk downloads are served to X-Plane but not cached. Imagery is cached separately per map source, so switching providers never mixes imagery from different sources. `xearthlayer cache clear` deletes only the cache, not packages or configuration.
 
 ### Adaptive Prefetch
 
@@ -48,7 +48,7 @@ XEarthLayer's **adaptive prefetching** queues scenery ahead of the aircraft befo
 
 ### Night Lighting
 
-The regional packages carry night recipes, from which XEarthLayer generates the lit textures (`*_LIT.dds`) X-Plane requests at night — so cities on ortho scenery stay lit even where X-Plane's autogen lights do not reach. The textures are built from the lit art of the local X-Plane installation and NASA VIIRS night-light data; the lit layer switches off close to the aircraft, where X-Plane's own 3D lights take over. Highways and main roads carry chains of street lights, read from the road overlays and airport packages X-Plane loads (in `scenery_packs.ini` order, X-World Pro included). The roads of the global scenery are not used, so an area without a road overlay has no street lights. Night lighting is enabled by default (`night.enabled`) and takes 5% of the disk cache.
+The regional packages carry night recipes, from which XEarthLayer generates the lit textures (`*_LIT.dds`) X-Plane requests at night — so cities on ortho scenery stay lit even where X-Plane's autogen lights do not reach. The textures are built from the lit art of the local X-Plane installation and NASA VIIRS night-light data; the lit layer switches off close to the aircraft, where X-Plane's own 3D lights take over. Along motorways and main roads XEarthLayer places chains of street lights; it reads the road layout from the road overlays and airport packages X-Plane loads (in `scenery_packs.ini` order, X-World Pro included). The roads of the Global Scenery are not used, so an area without a road overlay has no street lights. Night lighting is enabled by default (`night.enabled`) and takes 5% of the disk cache.
 
 ## Map Sources
 
@@ -161,7 +161,7 @@ xearthlayer packages install eu-west na-canada
 xearthlayer packages update --all
 ```
 
-Region codes are hierarchical (`EU-WEST`, `NA-CANADA-EAST`, `AS-CHINA-MONGOLIA` …); a prefix selects every package beneath it, so `na-canada` installs both halves of Canada. Matching overlay packages (roads, buildings) are only installed along with ortho packages if `packages.auto_install_overlays = true` is set (default `false`). Downloads run in parallel (`packages.concurrent_downloads`, 1–10, default 5; scaled by `network.connections`), and the next package downloads while the previous one installs. New packages can be installed while XEarthLayer is running and are used on the next start; updates and removals are refused while it runs.
+Region codes are hierarchical (`EU-WEST`, `NA-CANADA-EAST`, `AS-CHINA-MONGOLIA` …); a prefix selects every package beneath it, so `na-canada` installs both halves of Canada. Matching overlay packages (roads, buildings) are only installed along with ortho packages if `packages.auto_install_overlays = true` is set (default `false`). Package parts download in parallel (`packages.concurrent_downloads`, 1–10, default 5, depending on `network.connections`), and the next package downloads while the previous one installs. New packages can be installed while XEarthLayer is running and are used on the next start; updates and removals are refused while it runs.
 
 Users of SimHeaven X-World Pro set `packages.xworld_pro = true`: XEarthLayer then leaves out its own overlays on the continents X-World Pro covers and checks the `scenery_packs.ini` order at startup. `packages.disable_overlays = true` suppresses all XEarthLayer overlays without deleting them.
 
@@ -173,11 +173,9 @@ The `network.connections` setting in the `[network]` section of `config.ini` set
 
 | Value | Use |
 |---|---|
-| `low` | Routers that give out under load |
+| `low` | Routers that crash or drop connections under load |
 | `high` (default) | Normal operation |
 | `max` | Prosumer or enterprise network hardware |
-
-The setup wizard asks for this value.
 
 ## CPU Tuning
 
