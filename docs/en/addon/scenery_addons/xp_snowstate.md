@@ -58,7 +58,7 @@ XP SnowState is a native plugin: the folder `XPSnowState` is copied to `Resource
 
 ### Linux Notes
 
-The Linux binary needs glibc 2.38 or newer — available in Ubuntu 24.04 and Debian 13, but not in Ubuntu 22.04 or Debian 12. It also needs libcurl and libGL from the system. The plugin has not been tested in the simulator for this page; the description follows the README of the release package, the library requirements were read from the binary.
+The Linux binary needs glibc 2.38 or newer — available in Ubuntu 24.04 and Debian 13, but not in Ubuntu 22.04 or Debian 12. It also needs libcurl and libGL from the system. The plugin runs on the Debian-based test system; the description of the modes follows the README of the release package, the library requirements were read from the binary.
 
 ## Sources
 
