@@ -27,11 +27,10 @@ LiveTraffic wird aktiv gepflegt und nutzt die [XPMP2](https://github.com/TwinFan
 
 ### Datenquellen
 
-Mehrere Kanäle funktionieren sofort ohne Registrierung:
+Diese Kanäle funktionieren sofort ohne Registrierung:
 
 | Kanal | Kosten | Hinweise |
 |-------|--------|----------|
-| Airplanes.live | Kostenlos | Anonym, standardmäßig aktiviert |
 | adsb.fi | Kostenlos | Funktioniert sofort, anonym, standardmäßig aktiviert |
 | OpenSky Network | Kostenlos | Anonym oder registriert, Abfragelimits gelten |
 | Open Glider Network | Kostenlos | Anonym, unbegrenzt |
@@ -45,8 +44,10 @@ Weitere Kanäle (Registrierung oder Abo erforderlich):
 | RealTraffic | Kostenpflichtig | Umfassendste Quelle mit geparkten Flugzeugen und Wetterdaten |
 | ADSBHub | Kostenlos für aktive Daten-Feeder | Erfordert einen aktiven ADSBHub-Feed |
 | ADS-B Exchange | Kostenpflichtig | API-Key erforderlich |
-| Navigraph/FR24 | Kostenpflichtig | Erfordert Navigraph Unlimited Abo; 20-Sekunden- / 80-nm-Update-Limits |
+| Navigraph | Kostenpflichtig | Erfordert Navigraph Unlimited Abo; 20-Sekunden- / 80-nm-Update-Limits |
 | FSCharter | Kostenlos (Konto erforderlich) | Virtuelles Verkehrsnetzwerk, erfordert ein registriertes FSCharter-Konto |
+| Airplanes.live | Kostenlos für ADS-B-Feeder | Nur für Feeder, nicht standardmäßig aktiviert. Die Freigabe läuft über die IP-Adresse, daher muss X-Plane im selben Heimnetz laufen wie der einspeisende Empfänger |
+| PlaneTrack | Testzugang kostenlos, kostenlos für aktive Daten-Feeder, sonst kostenpflichtig | Anbieter PlaneTrack.ai. Konto und API-Key erforderlich; der Testzugang umfasst 2 Stunden pro Tag. Der Key wird unter *Settings > Input Channels > PlaneTrack* eingetragen |
 
 ## Mehrwert in der Flugsimulation
 

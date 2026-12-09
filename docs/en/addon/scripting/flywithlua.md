@@ -1,6 +1,6 @@
 ---
-title: "FlyWithLua NG+ on Linux: Install & libglut Fix"
-description: "FlyWithLua NG+ Lua scripting engine for X-Plane 12 on Linux: installation, libglut symlink fix on Debian, FMOD error workaround, and script setup."
+title: "FlyWithLua NG+ on Linux: Installation and Script Folders"
+description: "FlyWithLua NG+ Lua scripting engine for X-Plane 12 on Linux: installation, optional libglut, FMOD error workaround, script folders and SkunkCrafts Updater packages."
 ---
 # FlyWithLua
 
@@ -23,6 +23,8 @@ The [plugin](../../glossary.md#plugin) has been in development since X-Plane 9 a
 - **HID device access:** Direct USB HID communication for custom controllers
 - **Script quarantine:** Faulty scripts are automatically moved to the `Scripts (Quarantine)/` folder and can be reloaded via the Plugins menu after fixing
 - **Scripts (disabled):** Scripts in this folder are skipped at startup without needing to delete them
+- **Script subfolders:** Script packages can live in a subfolder of `Scripts/` and be kept up to date with the [SkunkCrafts Updater](../tools/skunkcrafts_updater.md) (see [Script Installation](#script-installation))
+- **Developer Console and Macros Browser:** Log with filter, Lua input line and a way to return scripts from quarantine; searchable list of all registered macros
 
 ## Value in Flight Simulation
 
@@ -47,16 +49,19 @@ Resources/plugins/FlyWithLua/
 **Dependencies on Debian/Ubuntu:**
 
 ```bash
-sudo apt install libglut3.12 libopenal1
+sudo apt install libopenal1
 ```
 
-### Missing libglut Symlink on Debian Bookworm
+`libglut3.12` is optional (see [libglut](#libglut)).
 
-On Debian Bookworm (oldstable), the `libglut3.12` package does not include a `libglut.so.3` symlink. FlyWithLua links against `libglut.so.3` and silently fails to load without it — no error message appears in `Log.txt`.
+### libglut
 
-**Workaround:**
+FlyWithLua loads FreeGLUT at runtime and does not depend on it. If `libglut.so.3` is missing, the plugin writes a note to `Log.txt` and uses X-Plane's font output for legacy GLUT text. The plugin therefore loads without the package. This was not tested on Debian 12.
+
+The real library is only needed for scripts that draw old GLUT text. On Debian Bookworm (oldstable), the `libglut3.12` package does not include a `libglut.so.3` symlink; it can be added by hand:
 
 ```bash
+sudo apt install libglut3.12
 sudo ln -s /usr/lib/x86_64-linux-gnu/libglut.so.3.12 /usr/lib/x86_64-linux-gnu/libglut.so.3
 ```
 
@@ -75,6 +80,8 @@ The plugin continues to load and function despite the message. [Issue #126](http
 ## Script Installation
 
 FlyWithLua scripts (`.lua` files) go into `Resources/plugins/FlyWithLua/Scripts/`. Lua libraries shared by multiple scripts belong in `Modules/` — not in `Scripts/`.
+
+FlyWithLua also loads script packages from one level of subfolders below `Scripts/`. A folder `Scripts/<Name>/` runs `<Name>.lua`. If the folder contains a `skunkcrafts_updater.cfg`, every `.lua` file directly inside it runs. Deeper levels are never loaded. This way the [SkunkCrafts Updater](../tools/skunkcrafts_updater.md) can keep a script package up to date. Keep such a folder intact and do not move individual `.lua` files out of it.
 
 Many scripts ship with sound folders or configuration files. These must reside in the same directory as the script so they can be found.
 

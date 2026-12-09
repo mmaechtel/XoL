@@ -1,6 +1,6 @@
 ---
-title: "FlyWithLua NG+ unter Linux: Installation & libglut-Fix"
-description: "FlyWithLua NG+ Lua-Scripting-Engine für X-Plane 12 unter Linux: Installation, libglut-Symlink-Fix auf Debian, FMOD-Fehler-Workaround und Skript-Setup."
+title: "FlyWithLua NG+ unter Linux: Installation und Skript-Ordner"
+description: "FlyWithLua NG+ Lua-Scripting-Engine für X-Plane 12 unter Linux: Installation, optionales libglut, FMOD-Fehler-Workaround, Skript-Ordner und Pakete für den SkunkCrafts Updater."
 ---
 # FlyWithLua
 
@@ -23,6 +23,8 @@ Das [Plugin](../../glossary.md#plugin) wird seit X-Plane 9 entwickelt und ist ei
 - **HID-Gerätezugriff:** Direkte USB-HID-Kommunikation für Custom-Controller
 - **Script-Quarantine:** Fehlerhafte Skripte werden automatisch in den Ordner `Scripts (Quarantine)/` verschoben und können nach Korrektur über das Plugins-Menü neu geladen werden
 - **Scripts (disabled):** Skripte in diesem Ordner werden beim Start übersprungen, ohne sie löschen zu müssen
+- **Skript-Unterordner:** Skriptpakete können in einem Unterordner von `Scripts/` liegen und sich mit dem [SkunkCrafts Updater](../tools/skunkcrafts_updater.md) aktuell halten lassen (siehe [Skript-Installation](#skript-installation))
+- **Developer Console und Macros Browser:** Log mit Filter, Lua-Eingabezeile und Rückholen von Skripten aus der Quarantäne; durchsuchbare Liste aller registrierten Macros
 
 ## Mehrwert in der Flugsimulation
 
@@ -47,16 +49,19 @@ Resources/plugins/FlyWithLua/
 **Abhängigkeiten auf Debian/Ubuntu:**
 
 ```bash
-sudo apt install libglut3.12 libopenal1
+sudo apt install libopenal1
 ```
 
-### Fehlender libglut-Symlink auf Debian Bookworm
+`libglut3.12` ist optional (siehe [libglut](#libglut)).
 
-Auf Debian Bookworm (oldstable) enthält das Paket `libglut3.12` keinen `libglut.so.3`-Symlink. FlyWithLua linkt gegen `libglut.so.3` und lädt ohne diesen Symlink nicht — ohne Fehlermeldung im `Log.txt`.
+### libglut
 
-**Workaround:**
+FlyWithLua lädt FreeGLUT zur Laufzeit und hängt nicht davon ab. Fehlt `libglut.so.3`, schreibt das Plugin einen Hinweis in die `Log.txt` und nutzt für alte GLUT-Texte die Schriftausgabe von X-Plane. Das Plugin lädt also auch ohne das Paket. Auf Debian 12 wurde das nicht getestet.
+
+Die echte Bibliothek ist nur für Skripte nötig, die alte GLUT-Texte zeichnen. Auf Debian Bookworm (oldstable) enthält das Paket `libglut3.12` keinen `libglut.so.3`-Symlink; er lässt sich von Hand anlegen:
 
 ```bash
+sudo apt install libglut3.12
 sudo ln -s /usr/lib/x86_64-linux-gnu/libglut.so.3.12 /usr/lib/x86_64-linux-gnu/libglut.so.3
 ```
 
@@ -75,6 +80,8 @@ Das Plugin lädt und funktioniert trotz der Meldung weiterhin. [Issue #126](http
 ## Skript-Installation
 
 FlyWithLua-Skripte (`.lua`-Dateien) werden nach `Resources/plugins/FlyWithLua/Scripts/` kopiert. Lua-Bibliotheken, die von mehreren Skripten gemeinsam genutzt werden, gehören in `Modules/` — nicht in `Scripts/`.
+
+FlyWithLua lädt Skriptpakete auch aus einer Ebene von Unterordnern unter `Scripts/`. Ein Ordner `Scripts/<Name>/` führt `<Name>.lua` aus. Liegt im Ordner eine `skunkcrafts_updater.cfg`, werden alle `.lua`-Dateien direkt darin ausgeführt. Tiefere Ebenen werden nie geladen. So lässt sich ein Skriptpaket mit dem [SkunkCrafts Updater](../tools/skunkcrafts_updater.md) aktuell halten. Ein solcher Ordner bleibt als Ganzes erhalten; einzelne `.lua`-Dateien nicht herausziehen.
 
 Viele Skripte liefern Sound-Ordner oder Konfigurationsdateien mit. Diese müssen im selben Verzeichnis wie das Skript liegen, damit sie gefunden werden.
 

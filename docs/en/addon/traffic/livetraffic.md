@@ -27,11 +27,10 @@ LiveTraffic is actively maintained and uses the [XPMP2](https://github.com/TwinF
 
 ### Data Sources
 
-Several channels work immediately without registration:
+These channels work immediately without registration:
 
 | Channel | Cost | Notes |
 |---------|------|-------|
-| Airplanes.live | Free | Anonymous, enabled by default |
 | adsb.fi | Free | Works out of the box, anonymous, enabled by default |
 | OpenSky Network | Free | Anonymous or registered, request limits apply |
 | Open Glider Network | Free | Anonymous, unlimited |
@@ -45,8 +44,10 @@ Additional channels (registration or subscription required):
 | RealTraffic | Paid | Most comprehensive source with parked aircraft and weather data |
 | ADSBHub | Free for active data feeders | Requires an active ADSBHub feed |
 | ADS-B Exchange | Paid | API key required |
-| Navigraph/FR24 | Paid | Requires Navigraph Unlimited subscription; 20 second / 80 nm update limits |
+| Navigraph | Paid | Requires Navigraph Unlimited subscription; 20 second / 80 nm update limits |
 | FSCharter | Free (account required) | Virtual traffic network, requires a registered FSCharter account |
+| Airplanes.live | Free for ADS-B feeders | Feeders only, not enabled by default. Access is tied to the IP address, so X-Plane must run in the same home network as the feeding receiver |
+| PlaneTrack | Free trial, free for active data feeders, otherwise paid | Provider PlaneTrack.ai. Account and API key required; the trial covers 2 hours per day. The key goes into *Settings > Input Channels > PlaneTrack* |
 
 ## Value in Flight Simulation
 

@@ -18,10 +18,10 @@ The original [fpw/avitab](https://github.com/fpw/avitab) repository is archived 
 ## Features
 
 - **PDF viewer:** Displays PDF charts and checklists from the `charts/` subdirectory
-- **Moving map:** Online maps (OpenTopoMap, OpenStreetMap) and offline maps with configurable tile servers
+- **Moving map:** Online maps (OpenTopoMap, OpenStreetMap) and offline maps with configurable tile servers; north-up or heading-up; RNP/GLS approaches as overlay on maps and georeferenced charts; night mode as a global setting
 - **Navigraph integration:** IFR/VFR charts in the cockpit (requires Navigraph subscription, not available in self-compiled builds)
-- **ChartFox integration:** Free charts via Vatsim login
-- **Airport app:** Airport information, runway data, local charts
+- **ChartFox integration:** Free charts via Vatsim login (not available in self-compiled builds)
+- **Airport app:** Airport information, runway data, local charts, METAR (X-Plane 12 only)
 - **Route overlay:** FMS files as overlay on the moving map
 - **Aircraft integration:** Some aircraft (e.g., Zibo 737) have a 3D tablet model with AviTab integration; panel integration for X-Plane 12 requires the aircraft to opt into the current integration mode
 - **Standalone mode:** Can also run as a standalone application outside of X-Plane
@@ -73,7 +73,7 @@ Subdirectories are supported and displayed as a folder structure in the plugin.
 
 ### Configuring Custom Maps
 
-Custom map sources are defined in the `online-maps/mapconfig.json` file in the plugin directory:
+Custom map sources are defined in the `online-maps/mapconfig.json` file in the plugin directory. The default list that AviTab creates on first start includes Esri World Topo; existing installations keep their `mapconfig.json`:
 
 ```json
 [

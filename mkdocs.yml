@@ -221,6 +221,7 @@ plugins:
                     - de/addon/tools/index.md
                     - DataRefTool: de/addon/tools/datareftool.md
                     - Little XpConnect: de/addon/tools/littlexpconnect.md
+                    - Navigraph Simlink: de/addon/tools/navigraph_simlink.md
                     - SkunkCrafts Updater: de/addon/tools/skunkcrafts_updater.md
                     - XGS: de/addon/tools/xgs.md
                     - XLinSpeak: de/addon/tools/xlinspeak.md
@@ -394,6 +395,7 @@ plugins:
                     - en/addon/tools/index.md
                     - DataRefTool: en/addon/tools/datareftool.md
                     - Little XpConnect: en/addon/tools/littlexpconnect.md
+                    - Navigraph Simlink: en/addon/tools/navigraph_simlink.md
                     - SkunkCrafts Updater: en/addon/tools/skunkcrafts_updater.md
                     - XGS: en/addon/tools/xgs.md
                     - XLinSpeak: en/addon/tools/xlinspeak.md

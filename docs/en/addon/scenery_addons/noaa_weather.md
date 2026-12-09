@@ -11,7 +11,7 @@ NOAA Weather is a Python-based [plugin](../../glossary.md#plugin) that adds snow
 - **Repository:** [github.com/biuti/XplaneNoaaWeather](https://github.com/biuti/XplaneNoaaWeather) (open source, GPLv2 or later)
 - **Platforms:** Windows, macOS, Linux
 - **Compatibility:** X-Plane 12.4.4 or newer (current pre-releases); for X-Plane 12.4.0–12.4.3 use the release NOAA Weather 12.4
-- **Prerequisite:** [XPPython3](../scripting/xppython3.md) 4.8.0+ for NOAA Weather 12.4.4-beta.4 and later, 4.6.0+ for the earlier 12.4.4 betas and NOAA Weather 12.4
+- **Prerequisite:** [XPPython3](../scripting/xppython3.md) 4.8.0+ for the builds for X-Plane 12.4.4, 4.6.0+ for NOAA Weather 12.4 on X-Plane 12.4.0–12.4.3
 
 X-Plane 12 already builds its weather on NOAA GFS data, so the plugin does not generate weather of its own; according to the developer it mostly monitors what Real Weather is doing. From X-Plane 12.4.4 on, the Real Weather files contain snow depth, and the plugin no longer downloads GFS data itself.
 
@@ -40,7 +40,7 @@ The settings are in the menu **Plugins → XP NOAA Weather → Configuration**. 
 
 ## Limits of the Snow Cover
 
-The plugin applies one snow value to the whole visible scene, taken from the GFS grid cell at the aircraft position. That cell is roughly 28 km wide and averages valley and summit. Mountains and valleys therefore show the same snow, and in mountainous terrain the value fits neither. [XP SnowState](xp_snowstate.md) (beta) corrects the snow with data that takes the terrain height into account.
+The plugin applies one snow value to the whole visible scene, taken from the GFS grid cell at the aircraft position. That cell is roughly 28 km wide and averages valley and summit. Mountains and valleys therefore show the same snow, and in mountainous terrain the value fits neither. [XP SnowState](xp_snowstate.md) corrects the snow with data that takes the terrain height into account.
 
 !!! warning "Only one plugin may set the snow"
 
@@ -54,7 +54,7 @@ X-Plane's own snow depiction is not yet reliable. NOAA Weather applies the Real 
 
 **Download:** [GitHub Releases](https://github.com/biuti/XplaneNoaaWeather/releases)
 
-[XPPython3](../scripting/xppython3.md) must already be installed. On X-Plane 12.4.4 or newer, pick the latest release marked *Pre-release*. It comes as a single folder that is copied to `Resources/plugins/PythonPlugins/`:
+[XPPython3](../scripting/xppython3.md) must already be installed. On X-Plane 12.4.4 or newer, pick the latest release marked *Pre-release*. It comes as a single folder that is copied to `Resources/plugins/PythonPlugins/`. The plugin includes a configuration for the [SkunkCrafts Updater](../tools/skunkcrafts_updater.md) and can be kept current with it; the developer names the standalone client from version 4.2 and has not tested the updater's X-Plane plugin.
 
 ```
 Resources/plugins/PythonPlugins/
