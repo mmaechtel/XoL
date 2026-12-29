@@ -38,7 +38,7 @@ This documentation is an open project. Improvements or additions can be contribu
 ### 2026-12-29
 
 - [ToLiss Mods](addon/toliss/mods/index.md): the downloads of [RealWings](addon/toliss/mods/realwings.md) and the [Durantula mod](addon/toliss/mods/durantula_wing_mod.md) are no longer available, and [ToLiss Photon](addon/toliss/mods/toliss_photon.md) is now only available on GitHub; the [Carda engines](addon/toliss/mods/carda_engines.md) are explicitly approved by ToLiss
-- [ToLiss Ecosystem](addon/toliss/toliss_ecosystem.md): new entry for the official Terrain Data Package; X-Airbus 1.17 or later is required after the December ToLiss updates
+- [ToLiss Ecosystem](addon/toliss/toliss_ecosystem.md): new entry for the official [Terrain Data Package](addon/toliss/toliss_ecosystem.md#toliss-terrain-data-package); X-Airbus 1.17 or later is required after the December ToLiss updates
 
 ### 2026-12-09
 
