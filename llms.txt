@@ -166,7 +166,7 @@
 
 ### Traffic & Ground Ops
 
-- [Traffic & Ground Ops Plugins for X-Plane](https://xol.emvisio.de/en/addon/traffic/index.html): Eight X-Plane plugins for air and marine traffic and ground ops — LiveTraffic, Better Pushback, SimLoad Manager, openSAM, AutoGate, and more.
+- [Traffic & Ground Ops Plugins for X-Plane](https://xol.emvisio.de/en/addon/traffic/index.html): Seven X-Plane plugins for air traffic and ground ops — LiveTraffic, Better Pushback, SimLoad Manager, openSAM, AutoGate, and more.
 - [LiveTraffic](https://xol.emvisio.de/en/addon/traffic/livetraffic.html): LiveTraffic renders real-world ADS-B air traffic in X-Plane with TCAS integration, 3D sound, and multiple free and paid data sources.
 - [Better Pushback](https://xol.emvisio.de/en/addon/traffic/betterpushback.html): Better Pushback replaces X-Plane's default pushback with a route planner, 3D tug vehicle, manual mode, and multilingual ground crew voice output.
 - [SimLoad Manager](https://xol.emvisio.de/en/addon/traffic/simloadmanager.html): SimLoad Manager for X-Plane 12 — native plugin for boarding, cargo, fuel and animated ground ops with Ground Planner; runs on Linux without SGES.
@@ -174,7 +174,6 @@
 - [openSAM](https://xol.emvisio.de/en/addon/traffic/opensam.html): openSAM is a free open-source replacement for the SAM plugin — controlling animated jetways, VDGS, and marshallers in X-Plane custom sceneries.
 - [AutoGate](https://xol.emvisio.de/en/addon/traffic/autogate.html): AutoGate provides animated jetways and docking guidance for older X-Plane sceneries built with the AutoGate toolkit. Legacy plugin, maintained for XP12.
 - [Follow the Greens](https://xol.emvisio.de/en/addon/traffic/followthegreens.html): Follow the Greens adds real-world A-SMGCS taxiway guidance to X-Plane — green centerline lights, red stop bars, and 4D speed management at airports.
-- [XPAIS Marine Traffic](https://xol.emvisio.de/en/addon/traffic/xpais_marine_traffic.html): XPAIS Marine Traffic renders live AIS ship traffic in X-Plane 12 from the AISStream feed — a native Linux plugin, open source but archived since July 2026.
 
 ### Tools
 
