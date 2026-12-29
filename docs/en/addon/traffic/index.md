@@ -1,12 +1,14 @@
 ---
 title: "Traffic & Ground Ops Plugins for X-Plane"
-description: "Seven X-Plane plugins for air traffic and ground ops — LiveTraffic, Better Pushback, SimLoad Manager, openSAM, AutoGate, and more."
+description: "Eight X-Plane plugins for air and ship traffic and ground ops — LiveTraffic, Better Pushback, SimLoad Manager, openSAM, AutoGate, and more."
 ---
 # Traffic & Ground Ops
 
-Seven plugins for traffic and ground operations. In the air, [LiveTraffic](livetraffic.md) renders real-world ADS-B traffic with TCAS integration. On the ground, [Better Pushback](betterpushback.md) replaces the default pushback with a route planner and a 3D tug, and [Follow the Greens](followthegreens.md) adds A-SMGCS taxiway guidance with green centerline lights and stop bars. [SimLoad Manager](simloadmanager.md) simulates the turnaround itself — boarding, cargo, and fuel with its own animated ground vehicles, passengers, and crew, no SGES required. Three plugins handle gates: on X-Plane 12, [openSAM](opensam.md) is the one to install — the free replacement for the SAM plugin, which since v5 also includes the docking guidance for over 5,000 Gateway airports formerly provided by [AutoDGS](autodgs.md); the standalone AutoDGS is deprecated and only relevant on X-Plane 11. [AutoGate](autogate.md) is the legacy plugin for sceneries built with the AutoGate toolkit, maintained for XP12.
+Eight plugins for traffic and ground operations. In the air, [LiveTraffic](livetraffic.md) renders real-world ADS-B traffic with TCAS integration. On the ground, [Better Pushback](betterpushback.md) replaces the default pushback with a route planner and a 3D tug, and [Follow the Greens](followthegreens.md) adds A-SMGCS taxiway guidance with green centerline lights and stop bars. [SimLoad Manager](simloadmanager.md) simulates the turnaround itself — boarding, cargo, and fuel with its own animated ground vehicles, passengers, and crew, no SGES required. Three plugins handle gates: on X-Plane 12, [openSAM](opensam.md) is the one to install — the free replacement for the SAM plugin, which since v5 also includes the docking guidance for over 5,000 Gateway airports formerly provided by [AutoDGS](autodgs.md); the standalone AutoDGS is deprecated and only relevant on X-Plane 11. [AutoGate](autogate.md) is the legacy plugin for sceneries built with the AutoGate toolkit, maintained for XP12.
 
-All seven run on Linux: six with native binaries, Follow the Greens via XPPython3 (see [Scripting](../scripting/index.md)).
+[XPAIS-Traffic](xpais_traffic.md) puts real ship traffic on the water.
+
+Seven run on Linux: six with native binaries, Follow the Greens via XPPython3 (see [Scripting](../scripting/index.md)). XPAIS-Traffic has a Linux build that is still untested.
 
 - **[LiveTraffic](livetraffic.md)** — Real-time air traffic in the simulator
 - **[Better Pushback](betterpushback.md)** — Realistic pushback
@@ -15,3 +17,4 @@ All seven run on Linux: six with native binaries, Follow the Greens via XPPython
 - **[openSAM](opensam.md)** — Jetways and airport animations
 - **[AutoGate](autogate.md)** — Jetway control
 - **[Follow the Greens](followthegreens.md)** — Airport taxi guidance
+- **[XPAIS-Traffic](xpais_traffic.md)** — Real ship traffic (untested on Linux)

@@ -37,6 +37,7 @@ Diese Dokumentation ist ein offenes Projekt. Verbesserungen oder Ergänzungen k�
 
 ### 2026-12-29
 
+- Neue Seite: [XPAIS-Traffic](addon/traffic/xpais_traffic.md) zeigt echten Schiffsverkehr; die Seite zu XPAIS Marine Traffic entfällt, weil es das Plugin nicht mehr gibt
 - Neue Seite: [Ortho-Streaming unter Linux](scenery/ortho_streaming/index.md) hilft bei der Wahl des Streamers, mit Schnellauswahl und Vergleichstabelle
 - Neue Seite: [OrthoStudio XP](scenery/ortho_streaming/orthostudio_xp.md) streamt Orthofotos ohne FUSE und kann auch feste Kacheln bauen
 - [AutoOrtho](scenery/ortho_streaming/autoortho.md): für die aktuelle Version neu geschrieben, mit neuer Linux-Installation und Szenerie-Kacheln statt Regionspaketen
