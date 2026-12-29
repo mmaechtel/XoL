@@ -3,11 +3,11 @@ description: "Der Durantula Wing Enhancement MOD überarbeitet Klappen, Klappens
 ---
 # Durantula Wing Enhancement MOD
 
+Der Durantula Wing Enhancement MOD überarbeitet Teile des ToLiss-Flügels bei A319, A320 und A321: neue Geometrie für Klappen und Klappenschienen-Verkleidungen sowie einen Wingflex, der auf der eigenen Flügeldurchbiegung von [X-Plane](../../../glossary.md#x-plane) aufsetzt statt auf der Animation, die ToLiss mitbringt. Beide Teile sind unabhängig und lassen sich einzeln oder gemeinsam installieren.
+
 !!! warning "Download nicht mehr verfügbar"
 
-    Die Downloadseite des Mods auf forums.x-plane.org existiert nicht mehr (Stand Dezember 2026); ein Grund wurde nicht veröffentlicht. Verfügbar ist nur noch der Installer, der den Mod selbst nicht enthält. Eine neue Downloadquelle ist nicht bekannt. Wer die Archive noch hat, sollte sie aufbewahren: Nach einem ToLiss-Update werden sie für die Neuinstallation gebraucht, deshalb bleibt diese Seite online.
-
-Der Durantula Wing Enhancement MOD überarbeitet Teile des ToLiss-Flügels bei A319, A320 und A321: neue Geometrie für Klappen und Klappenschienen-Verkleidungen sowie einen Wingflex, der auf der eigenen Flügeldurchbiegung von [X-Plane](../../../glossary.md#x-plane) aufsetzt statt auf der Animation, die ToLiss mitbringt. Beide Teile sind unabhängig und lassen sich einzeln oder gemeinsam installieren.
+    Seit ToLiss im Dezember 2026 die [Mod-Regeln](<https://forums.x-plane.org/forums/topic/355298-toliss-community-mods-rules-updated-december-9-2026/>) geändert hat, gibt es den Flügel selbst nicht mehr zum Download, nur noch den Installer.
 
 ## Hintergrund
 

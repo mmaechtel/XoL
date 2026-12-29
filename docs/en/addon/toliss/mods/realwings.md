@@ -3,11 +3,11 @@ description: "RealWings replaces the wing of the ToLiss A319, A320 and A321 outr
 ---
 # RealWings
 
+Where the [Durantula mod](durantula_wing_mod.md) reworks parts of the stock wing, RealWings replaces it outright: fully re-modelled wing geometry including the flaps, with new 4K textures, a Substance 3D Painter paint kit for repainters, and new cabin window frames as an optional extra. The mod is purely visual — it ships no original ToLiss files and does not touch the aircraft's systems code. It is built to sit alongside the Carda CFM/IAE engines.
+
 !!! warning "Download no longer available"
 
-    The RealWings downloads for the A319, A320 and A321 are no longer available on forums.x-plane.org (as of December 2026). According to the author, [ToLiss withdrew the permission to redistribute them](<https://fsnews.eu/realwings-says-toliss-wing-mods-taken-down-for-x-plane/>); ToLiss has not commented publicly. Only the installer remains available, and it does not contain the wing models. No new download source is known. Anyone who still has the archives should keep them: they are needed to reinstall the mod after a ToLiss update, which is why this page stays online.
-
-Where the [Durantula mod](durantula_wing_mod.md) reworks parts of the stock wing, RealWings replaces it outright: fully re-modelled wing geometry including the flaps, with new 4K textures, a Substance 3D Painter paint kit for repainters, and new cabin window frames as an optional extra. The mod is purely visual — it ships no original ToLiss files and does not touch the aircraft's systems code. It is built to sit alongside the Carda CFM/IAE engines.
+    Since ToLiss changed its [mod rules](<https://forums.x-plane.org/forums/topic/355298-toliss-community-mods-rules-updated-december-9-2026/>) in December 2026, the wing itself is no longer available for download — only the installer is.
 
 ## Background
 
@@ -62,6 +62,5 @@ One step stays manual: if a livery brings its own RealWings textures, its `objec
 
 ## Sources
 
-- [RealWings Says ToLiss Wing Mods Taken Down — FSNews](https://fsnews.eu/realwings-says-toliss-wing-mods-taken-down-for-x-plane/) — report on the removal, based on the author's account
 - [ToLiss Community Mods Rules](https://forums.x-plane.org/forums/topic/355298-toliss-community-mods-rules-updated-december-9-2026/) — current rules for ToLiss mods
 - [xplane-toliss-realwings-installer](https://github.com/iy4vet/xplane-toliss-realwings-installer) — installer source, binaries and documentation

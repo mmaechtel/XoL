@@ -9,7 +9,7 @@ Die Mods unterscheiden sich darin, wie tief sie eingreifen: [Easy Freighter](eas
 
 !!! warning "Eingeschränkte Verfügbarkeit seit Dezember 2026"
 
-    ToLiss verlangt inzwischen eine [schriftliche Genehmigung](<https://forums.x-plane.org/forums/topic/355298-toliss-community-mods-rules-updated-december-9-2026/>) für Mods, die 3D-Modelle ersetzen oder Flugzeugdateien ändern; die Carda-Triebwerke sind ausdrücklich genehmigt. RealWings wird nicht mehr angeboten, weil ToLiss nach Angaben des Autors die Erlaubnis zur Weitergabe entzogen hat. Auch der Durantula-Mod ist von forums.x-plane.org verschwunden, ein Grund wurde nicht veröffentlicht. ToLiss Photon gibt es nur noch auf GitHub.
+    Seit ToLiss im Dezember 2026 die [Mod-Regeln](<https://forums.x-plane.org/forums/topic/355298-toliss-community-mods-rules-updated-december-9-2026/>) geändert hat, gibt es die Flügel von RealWings und Durantula nicht mehr zum Download. ToLiss Photon gibt es nur noch auf GitHub.
 
 - **[Easy Freighter](easy_freighter.md)** — A321-P2F-Frachttür-Umbau
 - **[Carda Realistic Engine Mods](carda_engines.md)** — Hochdetaillierte 3D-Triebwerksmodelle

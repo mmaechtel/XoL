@@ -3,11 +3,11 @@ description: "The Durantula Wing Enhancement MOD reworks flaps, flap-track fairi
 ---
 # Durantula Wing Enhancement MOD
 
+The Durantula Wing Enhancement MOD reworks parts of the ToLiss wing on the A319, A320 and A321: new flap and flap-track-fairing geometry, and a wingflex built on [X-Plane](../../../glossary.md#x-plane)'s own wing deflection instead of the animation ToLiss ships. Both parts are independent and can be installed separately or together.
+
 !!! warning "Download no longer available"
 
-    The mod's download page on forums.x-plane.org no longer exists (as of December 2026); no reason has been published. Only the installer remains available, and it does not contain the mod itself. No new download source is known. Anyone who still has the archives should keep them: they are needed to reinstall the mod after a ToLiss update, which is why this page stays online.
-
-The Durantula Wing Enhancement MOD reworks parts of the ToLiss wing on the A319, A320 and A321: new flap and flap-track-fairing geometry, and a wingflex built on [X-Plane](../../../glossary.md#x-plane)'s own wing deflection instead of the animation ToLiss ships. Both parts are independent and can be installed separately or together.
+    Since ToLiss changed its [mod rules](<https://forums.x-plane.org/forums/topic/355298-toliss-community-mods-rules-updated-december-9-2026/>) in December 2026, the wing itself is no longer available for download — only the installer is.
 
 ## Background
 
