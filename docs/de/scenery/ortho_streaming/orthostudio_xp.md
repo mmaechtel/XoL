@@ -6,11 +6,11 @@ description: "OrthoStudio XP unter Linux: Ortho-Streaming und Kachelbau für X-P
 **OrthoStudio XP** bringt [Orthofotos](../../glossary.md#orthofotos) in X-Plane 12 und läuft unter Linux. Die App kennt zwei Betriebsarten: **Live** streamt die Bilder während des Flugs, **Build** erzeugt vorab feste Kacheln nach den Regeln von [Ortho4XP](../../glossary.md#ortho4xp). Ein virtuelles Dateisystem braucht sie nicht. Das Programm ist kostenlos und steht unter der GPL v3 oder später.
 
 !!! note "Junges Projekt"
-    OrthoStudio XP gibt es erst seit September 2026, neue Versionen erscheinen in kurzen Abständen. Verhalten und Einstellungen können sich noch ändern.
+    Neue Versionen von OrthoStudio XP erscheinen in kurzen Abständen. Verhalten und Einstellungen können sich noch ändern.
 
 ## Funktionsweise
 
-Die anderen [Ortho-Streamer](index.md) liefern Texturen unter Linux über ein [FUSE](../../glossary.md#fuse-filesystem-in-userspace)-Dateisystem. Die Betriebsart Live erzeugt die [DDS](../../glossary.md#dds-directdraw-surface)-Texturen dagegen, bevor X-Plane sie anfordert. Sie liegen als normale Dateien auf der Platte und sind in [Custom Scenery](../../glossary.md#custom-scenery) verlinkt. Ein kleines X-Plane-[Plugin](../../glossary.md#plugin) hält den Ladebildschirm an, bis der Boden rund um den Startort fertig ist.
+Die anderen [Ortho-Streamer](../ortho_streaming_linux.md) liefern Texturen unter Linux über ein [FUSE](../../glossary.md#fuse-filesystem-in-userspace)-Dateisystem. Die Betriebsart Live erzeugt die [DDS](../../glossary.md#dds-directdraw-surface)-Texturen dagegen, bevor X-Plane sie anfordert. Sie liegen als normale Dateien auf der Platte und sind in [Custom Scenery](../../glossary.md#custom-scenery) verlinkt. Ein kleines X-Plane-[Plugin](../../glossary.md#plugin) hält den Ladebildschirm an, bis der Boden rund um den Startort fertig ist.
 
 Im normalen Flug wartet X-Plane nicht; nach einem Sprung oder Ortswechsel wartet es wie beim Flugstart. Kommt eine Textur zu spät, erscheint sie zunächst etwas unscharf und wird später scharf. Wird Live beendet, fliegt der Simulator mit dem weiter, was auf der Platte liegt.
 
@@ -112,6 +112,17 @@ Build selbst benötigt kein Ortho4XP. Es baut nur für X-Plane 12 und bringt wen
 !!! warning "Fremde Meshes ohne ihr Programm"
     Steht ein aktives Mesh von AutoOrtho oder XPME in Custom Scenery über Live, ohne dass das zugehörige Programm läuft, bricht X-Plane beim Laden ab. Solche Pakete sollten deaktiviert oder aus Custom Scenery verschoben und stattdessen unter *Mesh* ausgewählt werden.
 
+### Eigenes Mesh
+
+Live kann seine Bilder auch auf ein Mesh aus Ortho4XP legen, zum Beispiel aus [Sonnys LiDAR-Höhendaten](../orthophotography/ortho4xp.md#integration-von-lidar-daten):
+
+1. Die Kacheln in Ortho4XP [ohne Bilder bauen](../orthophotography/ortho4xp.md#pakete-fur-ortho-streaming-bauen).
+2. Den Kachelordner außerhalb von Custom Scenery ablegen.
+3. Den Ordner in den Einstellungen unter *Mesh and scenery* bei *Other meshes* hinzufügen.
+4. *All in front* anklicken, sonst bleibt das Mesh hinter dem ausgewählten verborgen.
+
+Das Mesh wird ab dem nächsten Start von Live verwendet.
+
 ## Jahreszeiten, Nacht und Wasser
 
 **Jahreszeiten:** Standardmäßig passt Live außerhalb der Tropen die Farben der Fotos an das in X-Plane gewählte Flugdatum an; alternativ lässt sich eine feste Jahreszeit wählen. Schnee gibt es nicht. Helligkeit, Kontrast, Sättigung, Farbtemperatur und Vegetation lassen sich je Jahreszeit nachregeln.
@@ -147,7 +158,7 @@ Zum Entfernen von Live aus X-Plane zuerst den Simulator beenden. Danach den Ordn
 
 | Thema | Seite | Schwerpunkt |
 |---|---|---|
-| Ortho-Streaming | [Ortho-Streaming](index.md) | Übersicht der Ortho-Streamer |
+| Ortho-Streaming | [Ortho-Streaming unter Linux](../ortho_streaming_linux.md) | Übersicht der Ortho-Streamer |
 | Funktionsweise Streaming | [Wie Ortho-Streaming funktioniert](how_streaming_works.md) | Texturkette, FUSE und Cache |
 | Statisch + Streaming | [Statisch + Streaming](static_plus_streaming.md) | Lokale Kacheln mit Streaming kombinieren |
 | Ortho4XP | [Ortho4XP](../orthophotography/ortho4xp.md) | Eigene Kacheln erzeugen |

@@ -3,7 +3,7 @@ description: "Wie Ortho-Streaming in X-Plane funktioniert: DSF→.ter→DDS-Text
 ---
 # Wie Ortho-Streaming funktioniert
 
-Ortho-Streaming ersetzt X-Planes Standard-Bodentexturen durch Satellitenbilder — zur Laufzeit heruntergeladen statt vorab generiert und lokal gespeichert. Die meisten [Ortho-Streamer](index.md) fangen dafür X-Planes Texturanfragen über ein virtuelles [FUSE](../../glossary.md#fuse-filesystem-in-userspace)-Dateisystem ab und leiten sie an Online-Kartenanbieter weiter. Diese Seite erklärt diesen Aufbau.
+Ortho-Streaming ersetzt X-Planes Standard-Bodentexturen durch Satellitenbilder — zur Laufzeit heruntergeladen statt vorab generiert und lokal gespeichert. Die meisten [Ortho-Streamer](../ortho_streaming_linux.md) fangen dafür X-Planes Texturanfragen über ein virtuelles [FUSE](../../glossary.md#fuse-filesystem-in-userspace)-Dateisystem ab und leiten sie an Online-Kartenanbieter weiter. Diese Seite erklärt diesen Aufbau.
 
 ## X-Planes Textur-Ladekette
 
@@ -84,7 +84,7 @@ Der Linux-FUSE-Treiber begrenzt gleichzeitige asynchrone Anfragen über zwei Ker
 | `max_background` | 12 | Maximale Anzahl gleichzeitiger Hintergrund-Anfragen (asynchron). Neue Hintergrund-Anfragen blockieren, wenn das Limit erreicht ist. |
 | `congestion_threshold` | 9 (¾ von `max_background`) | Oberhalb dieses Werts reduziert der Kernel Readahead und überspringt opportunistisches Writeback — spekulative I/O wird gedrosselt, bevor das harte Limit greift. |
 
-X-Plane lädt DSF-Kacheln auf Hintergrund-Threads und kann an DSF-Kachelgrenzen viele Kacheln parallel anfordern. Seit X-Plane 12.4 mit Multi-Thread-Szenerieverarbeitung verarbeitet der Simulator mehr Kacheln gleichzeitig — was den Druck auf FUSE an Kachelgrenzen deutlich erhöht.
+X-Plane lädt DSF-Kacheln auf Hintergrund-Threads und kann an DSF-Kachelgrenzen viele Kacheln parallel anfordern. Auch die Szenerie verarbeitet er auf mehreren Threads, was den Druck auf FUSE an diesen Grenzen erhöht.
 
 Die niedrigen FUSE-Standardwerte erzeugen einen Engpass: Nur 12 Hintergrund-Anfragen können gleichzeitig in Bearbeitung sein. Ist diese Obergrenze erreicht, blockieren weitere Hintergrund-Lesezugriffe, bis ein Slot frei wird. Gleichzeitig reduziert `congestion_threshold` (9) bereits vorher das Kernel-Readahead — der effektive Durchsatz sinkt also schon vor dem harten Limit.
 
@@ -105,7 +105,7 @@ XEarthLayer überschreibt die niedrigen Bibliotheksdefaults: Die `[fuse]`-Sektio
     pub const DEFAULT_CONGESTION_THRESHOLD: u16 = DEFAULT_MAX_BACKGROUND * 3 / 4; // = 9
     ```
 
-    Diese Werte entsprechen den Standardwerten des Linux-Kernels. XEarthLayer setzt die Limits selbst über die `[fuse]`-Sektion, was das Crate seit Version 0.10.0 unterstützt.
+    Diese Werte entsprechen den Standardwerten des Linux-Kernels. XEarthLayer setzt die Limits selbst über die `[fuse]`-Sektion.
 
     AutoOrtho ([ProgrammingDinosaur-Fork](https://github.com/ProgrammingDinosaur/autoortho4xplane)) unterliegt denselben Kernel-Standardwerten. Es nutzt mfusepy, das sowohl libfuse2 als auch libfuse3 unterstützt. Beide libfuse-Versionen erlauben `max_background` als Mount-Option (`-o max_background=N`) oder programmatisch im `init()`-Callback — AutoOrtho nutzt jedoch keinen der beiden Wege und bleibt beim Kernel-Default von 12.
 
@@ -159,7 +159,7 @@ Beide Formate enthalten **Mipmaps** — progressiv halbierte Kopien derselben Te
 
 ## Mehrwert unter Linux
 
-FUSE ist seit 2005 Teil des Linux-Kernels. Kein Drittanbieter-Treiber, keine Kernel-Erweiterung, keine Administrator-Rechte zum Mounten erforderlich — `/dev/fuse` ist universell auf allen Distributionen verfügbar. Nötig sind nur das Paket `fuse3` und für AutoOrtho die einkommentierte Zeile `user_allow_other` in `/etc/fuse.conf`.
+FUSE ist Teil des Linux-Kernels. Kein Drittanbieter-Treiber, keine Kernel-Erweiterung, keine Administrator-Rechte zum Mounten erforderlich — `/dev/fuse` ist universell auf allen Distributionen verfügbar. Nötig sind nur das Paket `fuse3` und für AutoOrtho die einkommentierte Zeile `user_allow_other` in `/etc/fuse.conf`.
 
 | Aspekt | Linux (FUSE) | Windows (WinFsp/Dokan) |
 |--------|-------------|----------------------|
@@ -197,7 +197,7 @@ Ortho-Streaming liefert Satellitenbilder in Echtzeit — doch manchmal erscheine
 
 | Thema | Seite | Schwerpunkt |
 |-------|-------|-------------|
-| Ortho-Streaming | [Übersicht](index.md) | Die Ortho-Streamer für Linux |
+| Ortho-Streaming | [Ortho-Streaming unter Linux](../ortho_streaming_linux.md) | Die Ortho-Streamer für Linux |
 | Statisch + Streaming | [Statisch + Streaming](static_plus_streaming.md) | Kombination lokaler Ortho4XP-Kacheln mit Streaming |
 | Ortho4XP | [Pakete für Ortho-Streaming bauen](../orthophotography/ortho4xp.md#pakete-fur-ortho-streaming-bauen) | Mesh-only-DSF/TER-Pakete für einen Streaming-Layer bauen |
 | Szenerie-Komponenten | [Wie X-Plane die Welt aufbaut](../aufbau_quellen/scenery_components.md) | scenery_packs.ini-Ladereihenfolge und Schicht-Interaktion |

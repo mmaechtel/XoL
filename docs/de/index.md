@@ -37,6 +37,7 @@ Diese Dokumentation ist ein offenes Projekt. Verbesserungen oder Ergänzungen k�
 
 ### 2026-12-29
 
+- Neue Seite: [Ortho-Streaming unter Linux](scenery/ortho_streaming_linux.md) hilft bei der Wahl des Streamers, mit Schnellauswahl und Vergleichstabelle
 - Neue Seite: [OrthoStudio XP](scenery/ortho_streaming/orthostudio_xp.md) streamt Orthofotos ohne FUSE und kann auch feste Kacheln bauen
 - [AutoOrtho](scenery/ortho_streaming/autoortho.md): für die aktuelle Version neu geschrieben, mit neuer Linux-Installation und Szenerie-Kacheln statt Regionspaketen
 - [XPME](scenery/ortho_streaming/xpme.md): verträgt sich mit Ortho4XP-Kacheln; Lizenz, Cache und Gelände-Modi aktualisiert

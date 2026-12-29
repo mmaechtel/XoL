@@ -37,6 +37,7 @@ This documentation is an open project. Improvements or additions can be contribu
 
 ### 2026-12-29
 
+- New page: [Ortho Streaming on Linux](scenery/ortho_streaming_linux.md) helps you choose a streamer, with a quick pick and a comparison table
 - New page: [OrthoStudio XP](scenery/ortho_streaming/orthostudio_xp.md) streams orthophotos without FUSE and can also build permanent tiles
 - [AutoOrtho](scenery/ortho_streaming/autoortho.md): rewritten for the current version, with the new Linux installation and scenery tiles instead of regional packages
 - [XPME](scenery/ortho_streaming/xpme.md): can be used alongside Ortho4XP tiles; license, cache, and terrain modes updated

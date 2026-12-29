@@ -78,7 +78,7 @@ Pro and the free line are mutually exclusive: run one or the other per continent
 
 [x-plane.org](https://forums.x-plane.org/) offers an extensive selection of free and affordable scenery. The community provides a variety of airports, including improved versions of standard airports and historical airports. In the area of landscapes, improved terrain data, more detailed vegetation, and special regions are available.
 
-Various tools are available for creating and managing scenery. [Ortho4XP](../orthophotography/ortho4xp.md) enables the creation of custom orthophoto scenery, while [ortho streaming](../ortho_streaming/index.md) provides orthophoto scenery automatically. [XRoad](../../addon/scenery_addons/xroad.md) offers improved road networks for a more realistic representation of infrastructure.
+Various tools are available for creating and managing scenery. [Ortho4XP](../orthophotography/ortho4xp.md) enables the creation of custom orthophoto scenery, while [ortho streaming](../ortho_streaming_linux.md) provides orthophoto scenery automatically. [XRoad](../../addon/scenery_addons/xroad.md) offers improved road networks for a more realistic representation of infrastructure.
 
 ## Payware Scenery
 
@@ -105,6 +105,6 @@ For better overview and planning of flight simulation, two self-created WorldMap
 |---|---|---|
 | Scenery Components | [How X-Plane Builds the World](scenery_components.md) | Mesh, ortho, autogen layers and scenery_packs.ini load order |
 | Orthophotography | [Concepts & Methods](../orthophotography/orthophotography_intro.md) | Static vs. streaming approaches for ground textures |
-| Ortho Streaming | [Ortho Streaming](../ortho_streaming/index.md) | Overview of the streamers |
+| Ortho Streaming | [Ortho Streaming on Linux](../ortho_streaming_linux.md) | Overview of the streamers |
 | XOrganizer | [XOrganizer](../../addon/tools/xorganizer.md) | Scenery management and scenery_packs.ini editor |
 | GPU & VRAM | [GPU & VRAM](../../fundamentals/performance/gpu_vram.md) | VRAM impact of scenery quality settings |

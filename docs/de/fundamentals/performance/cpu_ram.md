@@ -66,7 +66,7 @@ Nutzt die oben beschriebenen Threads. Der Hauptthread beansprucht einen Kern nah
 
 ### Streaming-Prozess (separates Programm)
 
-Der [Ortho-Streamer](../../scenery/ortho_streaming/index.md) läuft als eigenständiger Prozess mit eigenen Aufgaben:
+Der [Ortho-Streamer](../../scenery/ortho_streaming_linux.md) läuft als eigenständiger Prozess mit eigenen Aufgaben:
 
 - **Tile-Download:** Netzwerk-I/O zum Herunterladen der Kartenkacheln von CDN-Servern
 - **Tile-Decoding:** JPEG/PNG-Dekompression und Konvertierung in das [DDS](../../glossary.md#dds-directdraw-surface)-Format — der CPU-intensivste Schritt

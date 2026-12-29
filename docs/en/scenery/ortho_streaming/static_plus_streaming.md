@@ -5,7 +5,7 @@ description: "Combine static Ortho4XP tiles with ortho streaming in X-Plane. Set
 
 This combination is particularly suited for **hybrid players** — users who want to enjoy their home airports in highest quality while also occasionally exploring new regions. For an overview of the different player profiles, see the [Introduction to Orthophotography](../orthophotography/orthophotography_intro.md#which-system-suits-which-player-profile).
 
-The principle is simple: **Ortho4XP** generates high-resolution, local tiles (up to ZL19) for preferred flight areas, while an **[ortho streamer](index.md)** handles global coverage for all other regions. X-Plane's scenery prioritization ensures that local Ortho4XP tiles automatically take precedence over streamed textures.
+The principle is simple: **Ortho4XP** generates high-resolution, local tiles (up to ZL19) for preferred flight areas, while an **[ortho streamer](../ortho_streaming_linux.md)** handles global coverage for all other regions. X-Plane's scenery prioritization ensures that local Ortho4XP tiles automatically take precedence over streamed textures.
 
 The benefits of this combination:
 
@@ -54,7 +54,7 @@ SCENERY_PACK Custom Scenery/z_ao_stream_xp12/
 Ortho4XP can generate not only textures but also **meshes** — more precise elevation models. These meshes can be combined with streamed textures to achieve better terrain representation without having to store local texture data.
 
 !!! note "Examples shown using AutoOrtho"
-    The following directory structures and `scenery_packs.ini` entries refer to AutoOrtho. Other [ortho streamers](index.md) handle own tiles in their own way.
+    The following directory structures and `scenery_packs.ini` entries refer to AutoOrtho. Other [ortho streamers](../ortho_streaming_linux.md) handle own tiles in their own way.
 
 ### Benefits
 
@@ -71,7 +71,8 @@ To generate meshes only without textures, set the following in Ortho4XP:
 | `skip_downloads` | `True` | Skips image download and DDS conversion |
 | Draw Water Masks | Run | Creates the water mask PNGs |
 | Build Imagery/DSF | Run | Writes the DSF and `.ter` files |
-| `mesh_zl` | `19` | Mesh resolution |
+| `mesh_zl` | `19` | Mesh resolution and highest imagery zoom level the mesh allows |
+| Map source | BI, GO2, Arc or EOX | AutoOrtho has to know the provider in the texture names |
 
 The remaining parameters are detailed in the [Ortho4XP chapter](../orthophotography/ortho4xp.md#important-parameters); the settings specific to mesh-only builds are covered under [Building Packages for Ortho Streaming](../orthophotography/ortho4xp.md#building-packages-for-ortho-streaming).
 
@@ -82,10 +83,10 @@ Ortho4XP generates three directories per tile (e.g., `zOrtho4XP_+51+00`): `Earth
 Therefore, the contents of all tiles are consolidated into a single directory:
 
 ```
-Custom Scenery/z_autoortho/scenery/zortho4xp_meshes/
+~/.autoortho-data/scenery/z_autoortho/scenery/zortho4xp_meshes/
 ```
 
-AutoOrtho mounts each subfolder of `z_autoortho/scenery/` into `Custom Scenery` at startup, here as `Custom Scenery/zortho4xp_meshes`, and streams the imagery for it. Enable **Enable custom Ortho4XP tiles** in the settings; the general maximum zoom then applies near airports too, so ZL16 instead of ZL18 unless it is raised. The fork documentation treats own scenery as a feature for experts. Compare files with identical names before overwriting them.
+The first part of the path is AutoOrtho's scenery install folder; if you chose a different one during setup, use that. The folder name (here `zortho4xp_meshes`) must not start with `z_ao_`. AutoOrtho mounts each subfolder of `z_autoortho/scenery/` into `Custom Scenery` at startup, here as `Custom Scenery/zortho4xp_meshes`, and streams the imagery for it. The maximum zoom set in AutoOrtho applies to your own meshes too. For more than ZL17 away from airports, turn on **Enable custom Ortho4XP tiles** and raise the maximum zoom; it then applies near airports as well. The fork documentation treats own scenery as a feature for experts. Compare files with identical names before overwriting them.
 
 The entry in `scenery_packs.ini` must be listed above the streaming scenery so that the Ortho4XP meshes take priority:
 
@@ -110,7 +111,7 @@ The combination of static generation and streaming provides a flexible solution 
 
 | Topic | Page | Focus |
 |---|---|---|
-| Ortho Streaming | [Overview](index.md) | The ortho streamers for Linux |
+| Ortho Streaming | [Ortho Streaming on Linux](../ortho_streaming_linux.md) | The ortho streamers for Linux |
 | Ortho4XP | [Ortho4XP](../orthophotography/ortho4xp.md#building-packages-for-ortho-streaming) | Parameter reference, mesh-only package builds and LiDAR integration |
 | Scenery Components | [How X-Plane Builds the World](../aufbau_quellen/scenery_components.md) | scenery_packs.ini load order and priority rules |
 | Filesystem | [Filesystem](../../linux/optimizations/filesystem.md) | Storage optimization for local tiles and cache |

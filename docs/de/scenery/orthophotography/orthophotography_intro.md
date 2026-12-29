@@ -27,7 +27,7 @@ Bei diesem Ansatz werden Orthofoto-Kacheln vor dem Flug vollständig heruntergel
 
 ### Ortho-Streaming
 
-Bei diesem Ansatz werden Orthofoto-Texturen erst zur Laufzeit bei Bedarf von Kartenservern heruntergeladen und an X-Plane ausgeliefert, meist über ein virtuelles Dateisystem ([FUSE](../ortho_streaming/how_streaming_works.md)). Einmal geladene Kacheln werden in einem lokalen Cache gespeichert; wird das konfigurierte Limit erreicht, werden ältere Kacheln automatisch entfernt. Dafür braucht es eine stabile Internetverbindung, aber keine vorab erzeugten Kacheln. Welche Streamer es gibt und worin sie sich unterscheiden, zeigt die Übersicht [Ortho Streaming](../ortho_streaming/index.md).
+Bei diesem Ansatz werden Orthofoto-Texturen erst zur Laufzeit bei Bedarf von Kartenservern heruntergeladen und an X-Plane ausgeliefert, meist über ein virtuelles Dateisystem ([FUSE](../ortho_streaming/how_streaming_works.md)). Einmal geladene Kacheln werden in einem lokalen Cache gespeichert; wird das konfigurierte Limit erreicht, werden ältere Kacheln automatisch entfernt. Dafür braucht es eine stabile Internetverbindung, aber keine vorab erzeugten Kacheln. Welche Streamer es gibt und worin sie sich unterscheiden, zeigt die Übersicht [Ortho Streaming](../ortho_streaming_linux.md).
 
 ### Einordnung in der scenery_packs.ini
 

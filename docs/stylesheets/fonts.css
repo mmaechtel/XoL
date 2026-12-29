@@ -306,3 +306,70 @@
 .md-footer__link--prev:hover {
     transform: translateX(-3px);
 }
+
+/* ── Streamer-Vergleich: Gruppen, Häkchen, Pro-Etikett, feste Kopfzeile ── */
+
+.streamer-vergleich table:not([class]) {
+    overflow: visible;
+}
+
+.streamer-vergleich table:not([class]) th,
+.streamer-vergleich table:not([class]) td {
+    min-width: 6.5rem;
+    padding: 0.6em 0.9em;
+}
+
+.streamer-vergleich td:first-child,
+.streamer-vergleich th:first-child {
+    position: sticky;
+    left: 0;
+    background: var(--md-default-bg-color);
+    color: var(--md-default-fg-color--light);
+}
+
+.streamer-vergleich tr:has(td:first-child > strong) td {
+    padding-top: 1.6em;
+    border-top: 0;
+    color: var(--md-typeset-color);
+    white-space: nowrap;
+}
+
+.streamer-vergleich small {
+    display: block;
+    opacity: 0.8;
+    line-height: 1.3;
+}
+
+.streamer-vergleich code {
+    white-space: nowrap;
+}
+
+.streamer-vergleich .twemoji {
+    color: var(--md-typeset-a-color);
+}
+
+.streamer-vergleich em {
+    padding: 0.1em 0.5em;
+    border-radius: 1em;
+    background: var(--md-accent-fg-color--transparent, rgba(245, 158, 11, 0.15));
+    font-style: normal;
+    font-weight: 700;
+}
+
+.streamer-vergleich td:last-child,
+.streamer-vergleich th:last-child a {
+    opacity: 0.55;
+}
+
+@media screen and (min-width: 76.25em) {
+    .streamer-vergleich .md-typeset__scrollwrap {
+        overflow: visible;
+    }
+
+    .streamer-vergleich thead th {
+        position: sticky;
+        top: 2.4rem;
+        z-index: 1;
+        background: var(--md-default-bg-color);
+    }
+}

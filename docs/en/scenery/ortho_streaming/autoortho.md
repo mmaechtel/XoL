@@ -5,7 +5,7 @@ description: "AutoOrtho streams satellite imagery into X-Plane in real time via 
 
 **AutoOrtho** streams satellite imagery into X-Plane while you fly. It replaces the default ground textures with [orthophotos](../../glossary.md#orthophotos), which matters most for flights under Visual Flight Rules (VFR).
 
-The original project by kubilus1 published its last release in January 2024. Development continues in the [ProgrammingDinosaur Fork](https://github.com/ProgrammingDinosaur/autoortho4xplane), and this page describes the fork.
+This page describes the actively developed [ProgrammingDinosaur Fork](https://github.com/ProgrammingDinosaur/autoortho4xplane).
 
 ## How It Works
 
@@ -13,12 +13,10 @@ AutoOrtho mounts a [FUSE-based virtual file system](how_streaming_works.md) and 
 
 The imagery itself is flat. Buildings and vegetation come from overlays. The X-Plane 12 scenery set includes none, so add [SimHeaven (X-World)](../../glossary.md#simheaven-x-world) for them.
 
-### The ProgrammingDinosaur Fork
-
-The fork has grown well beyond the original:
+### Features
 
 - Native C pipeline for JPEG decoding and DDS generation
-- No regional packages: scenery tiles download as you fly or are selected on a map
+- Scenery tiles download as you fly or are selected on a map
 - A scenery set made for X-Plane 12, with seasons and 3D water
 - Built-in map for downloading tiles and imagery in advance
 - Imagery cache packed into a few database files
@@ -46,7 +44,7 @@ The map source is selected in the settings:
 
 | Requirement | Details |
 |---|---|
-| Operating system | Linux with FUSE; also Windows (WinFsp or Dokan) and macOS on Apple Silicon |
+| Operating system | Linux (x86_64) with FUSE; also Windows (WinFsp or Dokan) and macOS on Apple Silicon |
 | Simulator | X-Plane 11.50+ or X-Plane 12 |
 | Hardware | No fixed minimum; the project asks for a reasonably fast CPU |
 | Internet connection | Broadband |
@@ -113,8 +111,6 @@ Tiles download as you fly, or you select them on the map beforehand. Tiles downl
 
 AutoOrtho textures only its own scenery tiles, not X-Plane's default mesh. Where there is no such tile, X-Plane shows its normal scenery without orthophotos. Own Ortho4XP tiles are covered in [Static + Streaming](static_plus_streaming.md).
 
-On first start, AutoOrtho migrates regions installed with earlier versions. They remain X-Plane 11 scenery. The Scenery Library offers to replace or remove them.
-
 ### scenery_packs.ini
 
 AutoOrtho adds its folders (`z_ao_stream_xp12` or `z_ao_stream_xp11`, plus the XP11 overlays if enabled) to `scenery_packs.ini` itself and keeps the original as `scenery_packs.ini.ao_backup`. These entries belong below airports and SimHeaven. With SimHeaven, turn **Include overlays** off.
@@ -137,10 +133,7 @@ All settings are available in the [GUI](../../glossary.md#gui-graphical-user-int
 
 Scenery tiles downloaded while flying have their own limit (default 20 GB). Downloads made on the map do not count towards either limit and are not removed.
 
-!!! warning "Updating from older versions"
-    The current version converts the imagery cache to a new format that older versions cannot read. Going back means downloading the imagery again, so copy the cache folder first if you want that option.
-
-For a comparison with XEarthLayer, see [Comparison with AutoOrtho](xearthlayer.md#comparison-with-autoortho).
+For a comparison with other streamers, see [Ortho Streaming on Linux](../ortho_streaming_linux.md#comparison).
 
 ---
 
@@ -194,7 +187,7 @@ grep -i "error" ~/.autoortho-data/logs/autoortho.log
 
 | Topic | Page | Focus |
 |---|---|---|
-| Ortho Streaming | [Overview](index.md) | The ortho streamers for Linux |
+| Ortho Streaming | [Ortho Streaming on Linux](../ortho_streaming_linux.md) | The ortho streamers for Linux |
 | Ortho4XP | [Ortho4XP](../orthophotography/ortho4xp.md) | Static ortho tile generation for offline use |
 | Static + Streaming | [Static + Streaming](static_plus_streaming.md) | Combining local tiles with streaming |
 | Scenery Components | [How X-Plane Builds the World](../aufbau_quellen/scenery_components.md) | scenery_packs.ini load order and layer interaction |
@@ -207,5 +200,4 @@ grep -i "error" ~/.autoortho-data/logs/autoortho.log
 
 - [GitHub Repository (ProgrammingDinosaur Fork)](https://github.com/ProgrammingDinosaur/autoortho4xplane)
 - [AutoOrtho Fork Documentation](https://programmingdinosaur.github.io/autoortho4xplane/)
-- [GitHub Repository (Original)](https://github.com/kubilus1/autoortho)
 - [X-Plane.org Forum](https://forums.x-plane.org/forums/forum/802-autoortho-streaming-ortho-imagery-for-x-plane/)

@@ -145,7 +145,7 @@ UUID=<uuid2>    none    swap    sw,pri=10     0    0
 | With addon aircraft + custom scenery | 16–24 GB |
 | With ortho streaming | 20–30+ GB |
 
-[AutoOrtho](../../glossary.md#autoortho) alone can consume up to 16 GB of RAM. On a 32 GB system, swap activity can occur during scenery transitions or when other applications run in parallel.
+An [ortho streamer](../../scenery/ortho_streaming_linux.md) takes several gigabytes of RAM in addition to X-Plane; AutoOrtho, for example, claims about a quarter of the memory by default. On a 32 GB system, swap activity can occur during scenery transitions or when other applications run in parallel.
 
 ### What Happens When X-Plane Pages Get Swapped
 

@@ -6,11 +6,11 @@ description: "OrthoStudio XP on Linux: orthophoto streaming and tile building fo
 **OrthoStudio XP** adds [orthophotos](../../glossary.md#orthophotos) to X-Plane 12 and runs on Linux. It has two modes: **Live** streams imagery during the flight, and **Build** generates permanent tiles beforehand, following the rules of [Ortho4XP](../../glossary.md#ortho4xp). It needs no virtual file system. The program is free and licensed under GPL v3 or later.
 
 !!! note "Young Project"
-    OrthoStudio XP first appeared in September 2026 and releases new versions at short intervals. Behavior and settings may still change.
+    New versions of OrthoStudio XP appear at short intervals. Behavior and settings may still change.
 
 ## How It Works
 
-On Linux, the other [ortho streamers](index.md) serve textures through a [FUSE](../../glossary.md#fuse-filesystem-in-userspace) file system. Live instead builds the [DDS](../../glossary.md#dds-directdraw-surface) textures before X-Plane asks for them. They are stored as ordinary files and linked into [Custom Scenery](../../glossary.md#custom-scenery). A small X-Plane [plugin](../../glossary.md#plugin) holds the loading screen until the ground around the departure is ready.
+On Linux, the other [ortho streamers](../ortho_streaming_linux.md) serve textures through a [FUSE](../../glossary.md#fuse-filesystem-in-userspace) file system. Live instead builds the [DDS](../../glossary.md#dds-directdraw-surface) textures before X-Plane asks for them. They are stored as ordinary files and linked into [Custom Scenery](../../glossary.md#custom-scenery). A small X-Plane [plugin](../../glossary.md#plugin) holds the loading screen until the ground around the departure is ready.
 
 In normal flight, X-Plane does not wait; after a jump or a change of location it waits as at the start of a flight. A texture that is late appears slightly blurred and gets sharper later. If Live quits, the simulator keeps flying with what is on the disk.
 
@@ -112,6 +112,17 @@ Build does not need Ortho4XP. It only builds for X-Plane 12 and ships with fewer
 !!! warning "Third-Party Meshes Without Their Program"
     If an AutoOrtho or XPME mesh is active above Live in Custom Scenery and its own program is not running, X-Plane stops while loading. Disable such packs, or move them out of Custom Scenery and select them under *Mesh* instead.
 
+### Your Own Mesh
+
+Live can also put its imagery on an Ortho4XP mesh, for example one built from [Sonny's LiDAR elevation data](../orthophotography/ortho4xp.md#lidar-data-integration):
+
+1. In Ortho4XP, build the tiles [without imagery](../orthophotography/ortho4xp.md#building-packages-for-ortho-streaming).
+2. Keep the tile folder outside Custom Scenery.
+3. In the settings under *Mesh and scenery*, add the folder to *Other meshes*.
+4. Click *All in front*, otherwise the mesh stays hidden behind the selected one.
+
+The mesh is used from the next start of Live.
+
 ## Seasons, Night and Water
 
 **Seasons:** By default, outside the tropics Live adjusts the colors of the photos to the flight date set in X-Plane; a fixed season can be chosen instead. It does not add snow. Brightness, contrast, saturation, temperature and vegetation can be adjusted per season.
@@ -147,7 +158,7 @@ To remove Live from X-Plane, first quit X-Plane. Then delete the folder `Resourc
 
 | Topic | Page | Focus |
 |---|---|---|
-| Ortho Streaming | [Ortho Streaming](index.md) | Overview of the ortho streamers |
+| Ortho Streaming | [Ortho Streaming on Linux](../ortho_streaming_linux.md) | Overview of the ortho streamers |
 | How Ortho Streaming Works | [How Ortho Streaming Works](how_streaming_works.md) | Texture chain, FUSE and caching |
 | Static + Streaming | [Static + Streaming](static_plus_streaming.md) | Combining local tiles with streaming |
 | Ortho4XP | [Ortho4XP](../orthophotography/ortho4xp.md) | Generating your own tiles |

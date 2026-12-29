@@ -5,7 +5,7 @@ description: "AutoOrtho streamt Satellitenbilder in Echtzeit per FUSE in X-Plane
 
 **AutoOrtho** lädt Satellitenbilder während des Fluges nach und ersetzt damit die Standard-Bodentexturen von X-Plane durch [Orthofotos](../../glossary.md#orthofotos). Davon profitieren vor allem Sichtflüge (VFR).
 
-Das ursprüngliche Projekt von kubilus1 hat zuletzt im Januar 2024 ein Release veröffentlicht. Weiterentwickelt wird AutoOrtho im [ProgrammingDinosaur Fork](https://github.com/ProgrammingDinosaur/autoortho4xplane), auf den sich diese Seite bezieht.
+Diese Seite beschreibt den aktiv entwickelten [ProgrammingDinosaur Fork](https://github.com/ProgrammingDinosaur/autoortho4xplane).
 
 ## Funktionsweise
 
@@ -13,12 +13,10 @@ AutoOrtho mountet ein [FUSE-basiertes virtuelles Dateisystem](how_streaming_work
 
 Die Bilder selbst sind flach. Gebäude und Vegetation kommen aus Overlays. Das Szenerie-Set für X-Plane 12 enthält keine, dafür empfiehlt sich [SimHeaven (X-World)](../../glossary.md#simheaven-x-world).
 
-### Der ProgrammingDinosaur Fork
-
-Der Fork ist inzwischen deutlich weiter als das Original:
+### Funktionen
 
 - Native C-Pipeline für JPEG-Dekodierung und DDS-Erzeugung
-- Keine Regionspakete mehr: Szenerie-Kacheln kommen beim Fliegen oder werden auf einer Karte ausgewählt
+- Szenerie-Kacheln kommen beim Fliegen oder werden auf einer Karte ausgewählt
 - Eigenes Szenerie-Set für X-Plane 12 mit Jahreszeiten und 3D-Wasser
 - Integrierte Karte, um Kacheln und Bilder vorab herunterzuladen
 - Bild-Cache in wenigen Datenbankdateien
@@ -46,7 +44,7 @@ Die Kartenquelle wird in den Einstellungen gewählt:
 
 | Anforderung | Details |
 |---|---|
-| Betriebssystem | Linux mit FUSE; außerdem Windows (WinFsp oder Dokan) und macOS auf Apple Silicon |
+| Betriebssystem | Linux (x86_64) mit FUSE; außerdem Windows (WinFsp oder Dokan) und macOS auf Apple Silicon |
 | Simulator | X-Plane 11.50+ oder X-Plane 12 |
 | Hardware | Kein festes Minimum, das Projekt verlangt eine halbwegs schnelle CPU |
 | Internetverbindung | Breitband |
@@ -113,8 +111,6 @@ Die Kacheln werden beim Fliegen geladen oder vorher auf der Karte ausgewählt. A
 
 AutoOrtho texturiert nur eigene Szenerie-Kacheln, nicht X-Planes Standard-Mesh. Wo keine solche Kachel vorhanden ist, zeigt X-Plane seine normale Szenerie ohne Orthofotos. Eigene Ortho4XP-Kacheln behandelt [Statisch + Streaming](static_plus_streaming.md).
 
-Regionen aus früheren Versionen übernimmt AutoOrtho beim ersten Start. Sie bleiben X-Plane-11-Szenerie und lassen sich in der Scenery Library ersetzen oder entfernen.
-
 ### scenery_packs.ini
 
 Seine Ordner (`z_ao_stream_xp12` oder `z_ao_stream_xp11`, dazu gegebenenfalls die XP11-Overlays) trägt AutoOrtho selbst in die `scenery_packs.ini` ein. Das Original bleibt als `scenery_packs.ini.ao_backup` erhalten. Die Einträge gehören unter die Flughäfen und SimHeaven. Wer SimHeaven nutzt, schaltet **Include overlays** ab.
@@ -137,10 +133,7 @@ Alles lässt sich in der [GUI](../../glossary.md#gui-graphical-user-interface) e
 
 Für Szenerie-Kacheln, die beim Fliegen geladen werden, gilt ein eigenes Limit (Standard 20 GB). Downloads über die Karte zählen bei keinem der beiden Limits mit und werden nicht gelöscht.
 
-!!! warning "Update von älteren Versionen"
-    Die aktuelle Version wandelt den Bild-Cache in ein neues Format um, das ältere Versionen nicht lesen können. Nach einem Downgrade werden die Bilder erneut geladen. Wer sich den Rückweg offenhalten will, kopiert vorher den Cache-Ordner.
-
-Den Vergleich mit XEarthLayer enthält der Abschnitt [Vergleich mit AutoOrtho](xearthlayer.md#vergleich-mit-autoortho).
+Den Vergleich mit anderen Streamern zeigt [Ortho-Streaming unter Linux](../ortho_streaming_linux.md#vergleich).
 
 ---
 
@@ -194,7 +187,7 @@ grep -i "error" ~/.autoortho-data/logs/autoortho.log
 
 | Thema | Seite | Schwerpunkt |
 |---|---|---|
-| Ortho-Streaming | [Übersicht](index.md) | Die Ortho-Streamer für Linux |
+| Ortho-Streaming | [Ortho-Streaming unter Linux](../ortho_streaming_linux.md) | Die Ortho-Streamer für Linux |
 | Ortho4XP | [Ortho4XP](../orthophotography/ortho4xp.md) | Statische Ortho-Kachel-Generierung für Offline-Nutzung |
 | Statisch + Streaming | [Statisch + Streaming](static_plus_streaming.md) | Kombination lokaler Kacheln mit Streaming |
 | Szenerie-Komponenten | [Wie X-Plane die Welt aufbaut](../aufbau_quellen/scenery_components.md) | scenery_packs.ini-Ladereihenfolge und Schicht-Interaktion |
@@ -207,5 +200,4 @@ grep -i "error" ~/.autoortho-data/logs/autoortho.log
 
 - [GitHub Repository (ProgrammingDinosaur Fork)](https://github.com/ProgrammingDinosaur/autoortho4xplane)
 - [Dokumentation des AutoOrtho Forks](https://programmingdinosaur.github.io/autoortho4xplane/)
-- [GitHub Repository (Original)](https://github.com/kubilus1/autoortho)
 - [X-Plane.org Forum](https://forums.x-plane.org/forums/forum/802-autoortho-streaming-ortho-imagery-for-x-plane/)

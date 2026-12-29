@@ -8,7 +8,8 @@ X-Plane's scenery builds on three layers — mesh, orthophotos, and autogen — 
 
 - **[Structure & Sources](aufbau_quellen/index.md)** — Components, load order, and scenery options
 - **[Orthophotography](orthophotography/index.md)** — Static ortho tiles with Ortho4XP
-- **[Ortho Streaming](ortho_streaming/index.md)** — Ortho streamers and hybrid setups
+- **[Ortho Streaming on Linux](ortho_streaming_linux.md)** — Which streamer fits: quick pick and comparison
+- **[Ortho Streaming](ortho_streaming/index.md)** — How it works, setup guides, and hybrid setups
 - **[Autogen](autogen/index.md)** — Infrastructure networks: roads, rails, and maritime traffic
 - **[Scenery Plugins](../addon/scenery_addons/index.md)** — XRoad, AEP, NOAA Weather, XP SnowState, LST
 - **[XOrganizer](../addon/tools/xorganizer.md)** — Scenery manager and scenery_packs.ini editor

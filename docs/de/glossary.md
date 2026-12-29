@@ -252,7 +252,7 @@ Eine plattformübergreifende Grafikschnittstelle, die in X-Plane 12 zugunsten vo
 
 ### Ortho-Streaming
 
-Das Laden von Orthofoto-Texturen für X-Plane von Kartenservern bei Bedarf, statt sie vorab zu erzeugen. Die verfügbaren Streamer zeigt die Übersicht [Ortho Streaming](scenery/ortho_streaming/index.md).
+Das Laden von Orthofoto-Texturen für X-Plane von Kartenservern bei Bedarf, statt sie vorab zu erzeugen. Die verfügbaren Streamer vergleicht die Seite [Ortho-Streaming unter Linux](scenery/ortho_streaming_linux.md).
 
 ### Ortho4XP
 

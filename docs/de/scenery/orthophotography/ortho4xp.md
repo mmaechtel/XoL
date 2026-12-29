@@ -313,11 +313,11 @@ imprint_masks_to_dds=False
 skip_downloads=True
 ```
 
-`default_zl=16` als Basis hält Paketgröße und Kachelzahl beherrschbar; der Streaming-Layer erzeugt die Bilddaten zur Laufzeit ohnehin neu, eine höhere Basis-Zoomstufe bringt zur Bauzeit also nichts. `default_website=BI` ist hier nicht bloß informativ: Der Anbietercode steht in jedem Texturdateinamen, den die Terrain-Definitionen anfordern (`..._BI17.dds`), und muss deshalb zu dem passen, was der Streaming-Layer ausliefert. `water_tech=XP12` ist unter X-Plane 12 unabhängig vom Profil zwingend. `skip_downloads` ist die Einstellung, die aus einem normalen Build einen reinen Mesh- und Terrain-Build macht; sie unterdrückt die DDS-Konvertierung gleich mit — siehe [Pakete für Ortho-Streaming bauen](#pakete-fur-ortho-streaming-bauen).
+`default_zl=16` als Basis hält Paketgröße und Kachelzahl beherrschbar; der Streaming-Layer erzeugt die Bilddaten zur Laufzeit ohnehin neu, eine höhere Basis-Zoomstufe bringt zur Bauzeit also nichts. `default_website=BI` ist hier nicht bloß informativ: Der Anbietercode steht in jedem Texturdateinamen, den die Terrain-Definitionen anfordern (`..._BI17.dds`), der Streaming-Layer muss ihn also erkennen. `water_tech=XP12` ist unter X-Plane 12 unabhängig vom Profil zwingend. `skip_downloads` ist die Einstellung, die aus einem normalen Build einen reinen Mesh- und Terrain-Build macht; sie unterdrückt die DDS-Konvertierung gleich mit — siehe [Pakete für Ortho-Streaming bauen](#pakete-fur-ortho-streaming-bauen).
 
 ## Pakete für Ortho-Streaming bauen
 
-Beim [Ortho-Streaming](../ortho_streaming/index.md) entstehen die Bodentexturen zur Laufzeit auf Anforderung — der Streaming-Layer lädt die Bilddaten, kodiert sie nach DDS und reicht sie über ein virtuelles Dateisystem an X-Plane weiter. Ein Paket für ein solches Setup muss deshalb nur liefern, was der Streaming-Layer **nicht** erzeugt: das **Mesh** und die **Terrain-Definitionen** (die DSF-Dateien unter `Earth nav data` und das Verzeichnis `terrain`). Bilddaten-Download und DDS-Konvertierung sind in diesem Ablauf reine Verschwendung.
+Beim [Ortho-Streaming](../ortho_streaming_linux.md) entstehen die Bodentexturen zur Laufzeit auf Anforderung — der Streaming-Layer lädt die Bilddaten, kodiert sie nach DDS und reicht sie über ein virtuelles Dateisystem an X-Plane weiter. Ein Paket für ein solches Setup muss deshalb nur liefern, was der Streaming-Layer **nicht** erzeugt: das **Mesh** und die **Terrain-Definitionen** (die DSF-Dateien unter `Earth nav data` und das Verzeichnis `terrain`). Bilddaten-Download und DDS-Konvertierung sind in diesem Ablauf reine Verschwendung.
 
 Eine Einstellung erledigt das:
 
@@ -365,7 +365,7 @@ NO_SHADOW
 
 Der Pfad hinter `BASE_TEX_NOWRAP` benennt genau die DDS-Datei, die der Streaming-Layer zur Laufzeit liefern muss — Anbietercode und Zoomstufe sind Teil des Dateinamens (`_BI17.dds`). Das Paket schlägt keine Auflösung vor, es fordert je Terrain-Definition eine bestimmte Datei.
 
-Deshalb ist die Wahl der Zoomstufe auch in einem Build ohne Bilddaten nicht beliebig, und deshalb muss `default_website` zu dem passen, was der Streaming-Layer tatsächlich ausliefert. Ein mit `BI` gebautes Paket fragt nach `_BI17.dds`, und ein auf einen anderen Anbieter eingestellter Layer beantwortet diesen Namen nicht.
+Deshalb ist die Wahl der Zoomstufe auch in einem Build ohne Bilddaten nicht beliebig, und deshalb sollte `default_website` ein gängiger Anbieter wie `BI` sein. AutoOrtho muss den Anbietercode im Namen kennen; XEarthLayer und OrthoStudio XP akzeptieren jeden Code und nutzen die im Programm eingestellte Kartenquelle.
 
 Dieselbe Kachel zeigt, was `cover_zl` mit diesem Vertrag macht. Von ihren 752 `.ter`-Dateien verweisen 559 auf `_BI17` und 193 auf `_BI18` — die Basis-Zoomstufe über den größten Teil der Kachel, die höhere Cover-Zoomstufe auf das Flughafenumfeld beschränkt. Das sind Zahlen aus einer einzelnen beobachteten Kachel, eine Veranschaulichung des Mechanismus und kein Zielverhältnis — die Aufteilung hängt vollständig von `cover_extent` ab und davon, wie viele Flughäfen die Kachel enthält.
 
@@ -561,7 +561,7 @@ Bei Problemen:
 
 | Thema | Seite | Schwerpunkt |
 |---|---|---|
-| Ortho-Streaming | [Ortho Streaming](../ortho_streaming/index.md) | Die Streamer im Überblick |
+| Ortho-Streaming | [Ortho-Streaming unter Linux](../ortho_streaming_linux.md) | Die Streamer im Überblick |
 | Funktionsweise Streaming | [Wie Ortho-Streaming funktioniert](../ortho_streaming/how_streaming_works.md) | Was der Streaming-Layer zur Laufzeit beisteuert |
 | Statisch + Streaming | [Statisch + Streaming](../ortho_streaming/static_plus_streaming.md) | Kombination von Ortho4XP mit Streaming-Lösungen |
 | Szenerie-Komponenten | [Wie X-Plane die Welt aufbaut](../aufbau_quellen/scenery_components.md) | scenery_packs.ini-Ladereihenfolge |

@@ -3,7 +3,7 @@ description: "How ortho streaming works in X-Plane: the DSF→.ter→DDS texture
 ---
 # How Ortho Streaming Works
 
-Ortho streaming replaces X-Plane's default ground textures with satellite imagery — downloaded on demand at runtime instead of pre-generated and stored locally. Most [ortho streamers](index.md) do this by intercepting X-Plane's texture requests through a [FUSE](../../glossary.md#fuse-filesystem-in-userspace) virtual file system and routing them to online map providers. This page explains that architecture.
+Ortho streaming replaces X-Plane's default ground textures with satellite imagery — downloaded on demand at runtime instead of pre-generated and stored locally. Most [ortho streamers](../ortho_streaming_linux.md) do this by intercepting X-Plane's texture requests through a [FUSE](../../glossary.md#fuse-filesystem-in-userspace) virtual file system and routing them to online map providers. This page explains that architecture.
 
 ## X-Plane's Texture Loading Chain
 
@@ -84,7 +84,7 @@ The Linux FUSE driver limits concurrent asynchronous requests through two kernel
 | `max_background` | 12 | Maximum number of concurrent background (asynchronous) requests. New background requests block when this limit is reached. |
 | `congestion_threshold` | 9 (¾ of `max_background`) | Above this count, the kernel reduces readahead and skips opportunistic writeback — cutting speculative I/O before the hard limit hits. |
 
-X-Plane loads DSF tiles on background threads and can request many tiles in parallel at DSF tile boundaries. Since X-Plane 12.4 introduced multi-threaded scenery processing, the simulator processes more tiles concurrently — intensifying the pressure on FUSE at boundary crossings.
+X-Plane loads DSF tiles on background threads and can request many tiles in parallel at DSF tile boundaries. It also processes scenery on several threads, which increases the pressure on FUSE at these boundaries.
 
 The low FUSE defaults create a bottleneck: only 12 background requests can be in flight simultaneously. Once that ceiling is hit, additional background reads block until a slot frees up. Meanwhile, `congestion_threshold` (9) already reduces kernel readahead earlier — further limiting effective throughput even before the hard cap.
 
@@ -105,7 +105,7 @@ XEarthLayer overrides the low library defaults: its `[fuse]` section sets `max_b
     pub const DEFAULT_CONGESTION_THRESHOLD: u16 = DEFAULT_MAX_BACKGROUND * 3 / 4; // = 9
     ```
 
-    These values match the Linux kernel defaults. XEarthLayer sets the limits itself through its `[fuse]` section, which the crate supports since version 0.10.0.
+    These values match the Linux kernel defaults. XEarthLayer sets the limits itself through its `[fuse]` section.
 
     AutoOrtho ([ProgrammingDinosaur fork](https://github.com/ProgrammingDinosaur/autoortho4xplane)) is subject to the same kernel defaults. It uses mfusepy, which supports both libfuse2 and libfuse3. Both libfuse versions allow setting `max_background` as a mount option (`-o max_background=N`) or programmatically in the `init()` callback — but AutoOrtho uses neither method and stays at the kernel default of 12.
 
@@ -159,7 +159,7 @@ Both formats include **mipmaps** — progressively halved copies of the same tex
 
 ## Value on Linux
 
-FUSE has been part of the Linux kernel since 2005. No third-party driver, no kernel extension, no administrator privileges required for mounting — `/dev/fuse` is universally available on all distributions. All it takes is the `fuse3` package and, for AutoOrtho, the uncommented line `user_allow_other` in `/etc/fuse.conf`.
+FUSE is part of the Linux kernel. No third-party driver, no kernel extension, no administrator privileges required for mounting — `/dev/fuse` is universally available on all distributions. All it takes is the `fuse3` package and, for AutoOrtho, the uncommented line `user_allow_other` in `/etc/fuse.conf`.
 
 | Aspect | Linux (FUSE) | Windows (WinFsp/Dokan) |
 |--------|-------------|----------------------|
@@ -197,7 +197,7 @@ Ortho streaming delivers satellite imagery in real time — but sometimes tiles 
 
 | Topic | Page | Focus |
 |-------|------|-------|
-| Ortho Streaming | [Overview](index.md) | The ortho streamers for Linux |
+| Ortho Streaming | [Ortho Streaming on Linux](../ortho_streaming_linux.md) | The ortho streamers for Linux |
 | Static + Streaming | [Static + Streaming](static_plus_streaming.md) | Combining local Ortho4XP tiles with streaming |
 | Ortho4XP | [Building Packages for Ortho Streaming](../orthophotography/ortho4xp.md#building-packages-for-ortho-streaming) | Building mesh-only DSF/TER packages for a streaming layer |
 | Scenery Components | [How X-Plane Builds the World](../aufbau_quellen/scenery_components.md) | scenery_packs.ini load order and layer interaction |

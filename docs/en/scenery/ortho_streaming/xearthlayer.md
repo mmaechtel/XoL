@@ -3,7 +3,7 @@ description: "XEarthLayer — Rust-based ortho streaming for X-Plane 12 on Linux
 ---
 # XEarthLayer
 
-**XEarthLayer** is a Rust-based alternative to [AutoOrtho](../../glossary.md#autoortho) for streaming [orthophoto](../../glossary.md#orthophotos) textures in X-Plane 12. The project is architecturally influenced by AutoOrtho but relies on a high-performance Rust implementation with built-in GPU-accelerated encoding, adaptive prefetching, generated night lighting, and a three-tier cache system.
+**XEarthLayer** streams [orthophoto](../../glossary.md#orthophotos) textures into X-Plane 12. It is written in Rust, encodes textures on the CPU or GPU, loads imagery ahead of the aircraft, and generates its own night lighting.
 
 !!! note "Active Development"
     XEarthLayer is a young project under active development. Current versions run stably, but feature scope may change between releases.
@@ -100,15 +100,6 @@ cd xearthlayer
 make install                    # Builds and installs to ~/.local/bin (GPU backend included)
 ```
 
-!!! warning "Switching from the previous package generation"
-    The current packages have been rebuilt and use new region codes. Old and new packages overlap and must not be installed side by side. Remove all old packages **before** you install new ones or run the setup wizard. After updating the program, run:
-
-    ```bash
-    xearthlayer config upgrade
-    xearthlayer packages remove --all --force
-    xearthlayer packages remove --all --type overlay --force
-    ```
-
 Then run the setup wizard:
 
 ```bash
@@ -126,7 +117,7 @@ XEarthLayer follows the XDG conventions:
 | Packages | `~/.local/share/xearthlayer/packages` |
 | Logs | `~/.local/state/xearthlayer/` |
 
-Temporary package downloads go to `~/.cache/xearthlayer/tmp` (not the system `/tmp`, which is often RAM-backed). Installations still using the older `~/.xearthlayer` layout are migrated automatically on first start: only `config.ini` is copied, while packages and cache stay in place and their old paths are written into the new configuration. `xearthlayer migrate` reviews the locations afterwards.
+Temporary package downloads go to `~/.cache/xearthlayer/tmp` (not the system `/tmp`, which is often RAM-backed).
 
 ## Usage
 
@@ -146,7 +137,7 @@ XEarthLayer should only be stopped after X-Plane has exited — with `q` on the 
 
 ## Regional Packages
 
-XEarthLayer requires separate **[DSF](../../glossary.md#dsf-distribution-scenery-format)/TER packages** (Distribution Scenery Format / Terrain) that contain the [mesh](../../glossary.md#mesh) data and terrain definitions for the respective regions. The library covers the world in 17 regions (about 161 GB in total, Antarctica not yet available). The packages are built at [ZL](../../glossary.md#zl-zoom-level)16, with ZL17 within a 1 km radius of every ICAO airport. The interactive **package manager** handles installing, updating, and removing in the terminal:
+XEarthLayer requires separate **[DSF](../../glossary.md#dsf-distribution-scenery-format)/TER packages** (Distribution Scenery Format / Terrain) that contain the [mesh](../../glossary.md#mesh) data and terrain definitions for the respective regions. The library covers the world in 17 regions (about 161 GB in total, Antarctica not yet available). The packages are built at [ZL](../../glossary.md#zl-zoom-level)16, with ZL17 within a 1 km radius of every ICAO airport. They include X-Plane 12's season data; the satellite imagery itself stays the same all year. The interactive **package manager** handles installing, updating, and removing in the terminal:
 
 ```bash
 # Open the package manager (Local, Library, Progress, Settings tabs)
@@ -176,7 +167,7 @@ Finished Ortho4XP tiles including their imagery go into XEarthLayer's patches di
 └── textures/
 ```
 
-- XEarthLayer delivers the tiles unchanged. The DDS files have to be complete.
+- XEarthLayer delivers the tiles unchanged. The DDS files should be complete, as missing ones are only streamed on request, without prefetch.
 - No separate `scenery_packs.ini` entry is needed, the tiles run through `zzXEL_ortho`. For a 1° tile with its own DSF, the patch takes priority over the regional package.
 - Overlays are not taken from the patch. Ortho4XP overlays go into Custom Scenery as usual.
 - At least one XEarthLayer ortho package must be installed, otherwise `xearthlayer run` does not start.
@@ -192,7 +183,9 @@ xearthlayer-publish add --source /path/to/Ortho4XP/Tiles --region a-alps
 cp -r v1/packages/zzXEL_a-alps_ortho ~/.local/share/xearthlayer/packages/
 ```
 
-DDS files are left out of the package. The region code (here `a-alps`) can be chosen freely. Where packages overlap, the one that comes first alphabetically wins, so the code should sort before that of the regional package, such as `eu-west`.
+DDS files are left out of the package, so the tiles can be built [without imagery](../orthophotography/ortho4xp.md#building-packages-for-ortho-streaming). The region code (here `a-alps`) can be chosen freely. Where packages overlap, the one that comes first alphabetically wins, so the code should sort before that of the regional package, such as `eu-west`.
+
+The zoom level comes from the texture names in the tiles, the imagery from the map source set in XEarthLayer. XEarthLayer's night lighting is missing in such a package, because Ortho4XP tiles do not contain the data for it.
 
 ## Network
 
@@ -206,7 +199,7 @@ The `network.connections` setting in the `[network]` section of `config.ini` set
 
 ## CPU Tuning
 
-DDS compression is CPU-intensive, even with the ISPC backend. XEarthLayer derives its internal concurrency (download, encoding, and disk I/O pools) from the number of logical cores; these pool sizes are not configurable. Older keys such as `cpu_concurrent` or `max_concurrent_jobs` in the `[executor]` section have no effect and are removed by `xearthlayer config upgrade`. The `threads` key in the `[generation]` section has no effect either.
+DDS compression is CPU-intensive, even with the ISPC backend. XEarthLayer derives its internal concurrency (download, encoding, and disk I/O pools) from the number of logical cores; these pool sizes are not configurable.
 
 !!! tip "GPU Encoding as an Alternative"
     For systems with a second GPU, see [DDS Compression Backends](#dds-compression-backends).
@@ -231,30 +224,11 @@ If prefetching lowers your frame rate, reduce `capacity_share`.
 
 ---
 
-## Comparison with AutoOrtho
-
-| Dimension | XEarthLayer | AutoOrtho (ProgrammingDinosaur Fork) |
-|---|---|---|
-| Programming language | Rust (+ optional GPU compute shaders) | Python + native C pipeline |
-| DDS compression | ISPC SIMD (default) or GPU-accelerated | C-based with dedicated decode pool |
-| Prefetch strategy | Speed-scaled box ahead of the aircraft, separate prefetch lane | Along the flown track, optionally along the SimBrief route |
-| Cache eviction | Automatic (older tiles removed) | Automatic (map downloads are kept) |
-| X-Plane 12 features | X-Plane 12 season data in the regional packages, the satellite imagery itself stays unchanged; generated night lighting | Yes (seasons built-in) |
-| Platform | Linux, macOS (Apple Silicon) | Windows, Linux, macOS (Apple Silicon) |
-| Simulator | X-Plane 12 (X-Plane 11 untested) | X-Plane 11.50+ and 12 |
-| Installation | `.deb`/`.rpm`/tarball, Arch PKGBUILD, or from source | Release download (Linux: tarball) or from source |
-| Regional packages | Integrated package manager (TUI and CLI) | Scenery tiles load in flight or via the map |
-| GUI | CLI with live dashboard and package manager TUI | GUI with configuration panels |
-
-XEarthLayer is aimed at Linux users seeking maximum streaming performance through GPU offloading, a prefetch lane that never blocks X-Plane, and generated night lighting. AutoOrtho offers broader platform support including Windows and an easier GUI-based setup.
-
----
-
 ## Further Reading
 
 | Topic | Page | Focus |
 |---|---|---|
-| Ortho Streaming | [Ortho Streaming](index.md) | Overview of the streamers |
+| Ortho Streaming | [Ortho Streaming on Linux](../ortho_streaming_linux.md) | Overview of the streamers |
 | Ortho4XP | [Ortho4XP](../orthophotography/ortho4xp.md#building-packages-for-ortho-streaming) | Building the mesh-only DSF/TER packages this layer draws on |
 | Static + Streaming | [Static + Streaming](static_plus_streaming.md) | Combining local tiles with streaming |
 | Scenery Components | [How X-Plane Builds the World](../aufbau_quellen/scenery_components.md) | scenery_packs.ini load order |

@@ -48,7 +48,7 @@ Jede Schicht hängt von der darunterliegenden ab. Orthos benötigen das Mesh fü
 Mehrere Add-ons erweitern die Standard-Szenerieschichten:
 
 - **[Ortho4XP](../orthophotography/ortho4xp.md)** — generiert hochauflösende Ortho-Kacheln offline aus Satellitenbildern
-- **[Ortho-Streaming](../ortho_streaming/index.md)** — lädt Satellitenbilder bei Bedarf, ohne Vorabgenerierung
+- **[Ortho-Streaming](../ortho_streaming_linux.md)** — lädt Satellitenbilder bei Bedarf, ohne Vorabgenerierung
 - **[Custom Sceneries](../../glossary.md#custom-scenery)** — höher aufgelöste Meshes oder regionale Autogen-Objekte (z. B. SimHeaven X-World)
 - **Autogen-Bibliotheken** — zusätzliche Objektsets für vielfältigere Gebäude- und Vegetationsplatzierung
 
@@ -133,7 +133,7 @@ SCENERY_PACK Custom Scenery/SFD_EDDM_Munich_2_Mesh/
 |---|---|---|
 | Szenerie-Quellen | [Szenerien](scenery_sources.md) | Standard-Szenerien, SimHeaven, Freeware und Payware |
 | Orthofotografie | [Konzepte & Methoden](../orthophotography/orthophotography_intro.md) | Statische vs. Streaming-Ansätze für Ortho-Texturen |
-| Ortho-Streaming | [Ortho Streaming](../ortho_streaming/index.md) | Die Streamer im Überblick |
+| Ortho-Streaming | [Ortho-Streaming unter Linux](../ortho_streaming_linux.md) | Die Streamer im Überblick |
 | XOrganizer | [XOrganizer](../../addon/tools/xorganizer.md) | Szenerie-Verwaltung und Ladereihenfolge-Optimierung |
 | Dateisystem | [Dateisystem](../../linux/optimizations/filesystem.md) | I/O-Tuning für Szenerie-Ladeperformance |
 | GPU & VRAM | [GPU & VRAM](../../fundamentals/performance/gpu_vram.md) | VRAM-Aspekte der Szenerie-Schichten |

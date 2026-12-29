@@ -313,11 +313,11 @@ imprint_masks_to_dds=False
 skip_downloads=True
 ```
 
-`default_zl=16` as the base keeps package size and tile count manageable; the streaming layer regenerates the imagery at runtime anyway, so a higher base zoom level buys nothing at build time. `default_website=BI` is not merely informational here: the provider code is written into every texture filename the terrain definitions request (`..._BI17.dds`), so it has to match what the streaming layer serves. `water_tech=XP12` is mandatory on X-Plane 12 regardless of profile. `skip_downloads` is the setting that turns a normal build into a mesh-and-terrain-only build; it suppresses the DDS conversion along with the download — see [Building Packages for Ortho Streaming](#building-packages-for-ortho-streaming).
+`default_zl=16` as the base keeps package size and tile count manageable; the streaming layer regenerates the imagery at runtime anyway, so a higher base zoom level buys nothing at build time. `default_website=BI` is not merely informational here: the provider code is written into every texture filename the terrain definitions request (`..._BI17.dds`), so the streaming layer has to recognize it. `water_tech=XP12` is mandatory on X-Plane 12 regardless of profile. `skip_downloads` is the setting that turns a normal build into a mesh-and-terrain-only build; it suppresses the DDS conversion along with the download — see [Building Packages for Ortho Streaming](#building-packages-for-ortho-streaming).
 
 ## Building Packages for Ortho Streaming
 
-With [ortho streaming](../ortho_streaming/index.md) the ground textures are produced on demand at runtime — the streaming layer downloads the imagery, encodes it to DDS and hands it to X-Plane through a virtual filesystem. A package built for such a setup therefore only has to supply what the streaming layer does **not** generate: the **mesh** and the **terrain definitions** (the `Earth nav data` DSF files and the `terrain` directory). Imagery download and DDS conversion are pure waste in this workflow.
+With [ortho streaming](../ortho_streaming_linux.md) the ground textures are produced on demand at runtime — the streaming layer downloads the imagery, encodes it to DDS and hands it to X-Plane through a virtual filesystem. A package built for such a setup therefore only has to supply what the streaming layer does **not** generate: the **mesh** and the **terrain definitions** (the `Earth nav data` DSF files and the `terrain` directory). Imagery download and DDS conversion are pure waste in this workflow.
 
 One setting does this:
 
@@ -365,7 +365,7 @@ NO_SHADOW
 
 The `BASE_TEX_NOWRAP` path names the exact DDS file the streaming layer has to deliver at runtime — provider code and zoom level are part of the filename (`_BI17.dds`). The package does not merely suggest a resolution; it demands one specific file per terrain definition.
 
-That is why the zoom-level choice is not arbitrary in a build without imagery, and why `default_website` must match what the streaming layer actually serves. A package built with `BI` asks for `_BI17.dds`, and a layer configured for a different provider will not answer that name.
+That is why the zoom-level choice is not arbitrary in a build without imagery, and why `default_website` should be a common provider such as `BI`. AutoOrtho has to know the provider code in the name; XEarthLayer and OrthoStudio XP accept any code and use the map source set in the program.
 
 The same tile shows what `cover_zl` does to that contract. Of its 752 `.ter` files, 559 reference `_BI17` and 193 reference `_BI18` — the base zoom level across most of the tile, the higher cover zoom level confined to the airport surroundings. Those are numbers from one observed tile, an illustration of the mechanism rather than a target ratio — the split depends entirely on `cover_extent` and on how many airports the tile contains.
 
@@ -561,7 +561,7 @@ In case of problems:
 
 | Topic | Page | Focus |
 |---|---|---|
-| Ortho Streaming | [Ortho Streaming](../ortho_streaming/index.md) | Overview of the streamers |
+| Ortho Streaming | [Ortho Streaming on Linux](../ortho_streaming_linux.md) | Overview of the streamers |
 | How Streaming Works | [How Ortho Streaming Works](../ortho_streaming/how_streaming_works.md) | What the streaming layer contributes at runtime |
 | Static + Streaming | [Static + Streaming](../ortho_streaming/static_plus_streaming.md) | Combining Ortho4XP with streaming solutions |
 | Scenery Components | [How X-Plane Builds the World](../aufbau_quellen/scenery_components.md) | scenery_packs.ini load order |

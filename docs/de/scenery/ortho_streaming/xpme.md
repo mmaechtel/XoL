@@ -8,7 +8,7 @@ description: "XPME streamt Satellitenbilder über ein virtuelles Dateisystem in 
 
 Für den Microsoft Flight Simulator bietet der Entwickler ebenfalls Map Enhancement an, als eigene Anwendung mit eigener Lizenz. Hier geht es allein um X-Plane.
 
-Im Unterschied zu anderen [Ortho-Streamern](index.md) ist XPME Freemium. Die kostenlose Stufe ist beschnitten: Hochauflösende Bodentexturen und Preloading gibt es nur mit einer kostenpflichtigen Pro-Lizenz. Das sollte vor der Einrichtung klar sein.
+Im Unterschied zu anderen [Ortho-Streamern](../ortho_streaming_linux.md) ist XPME Freemium. Die kostenlose Stufe ist beschnitten: Hochauflösende Bodentexturen und Preloading gibt es nur mit einer kostenpflichtigen Pro-Lizenz. Das sollte vor der Einrichtung klar sein.
 
 !!! warning "Pro ist eine zeitlich begrenzte Lizenz"
     Die Pro-Lizenz für X-Plane 12 kostet **5 $ für 30 Tage** oder **40 $ für 365 Tage**, gilt für einen PC und verlängert sich nicht automatisch. Eine dauerhafte Lizenz wird nicht angeboten; den aktuellen Preis zeigt das [Bestellformular](https://k.aiflygo.com/purchase).
@@ -25,10 +25,6 @@ Beim Gelände-[Mesh](../../glossary.md#mesh) stehen zwei Modi zur Wahl, die sich
 ### Cache
 
 Ordner und Größe des Bild-Caches sind frei wählbar. Das Minimum liegt bei 5 GB, empfohlen sind 30 GB oder mehr. An der Grenze löscht XPME ältere, ungenutzte Dateien, bis noch etwa 90 % belegt sind, und lässt mindestens 2 GB auf dem Datenträger frei.
-
-### Zoomstufen
-
-Die Zoomstufen der gestreamten Bilder stehen nicht im Handbuch. Im [Issue-Tracker](https://github.com/derekhe/xplane-map-enhancement-release/issues/340) nannte der Entwickler im Januar 2026 aus dem Gedächtnis ZL16 bei normaler und ZL17 bei hoher Auflösung, an Flughäfen ZL18 und ZL19. Das kann inzwischen überholt sein.
 
 ## Kartenquellen
 
@@ -61,7 +57,7 @@ Die Pro-Lizenz ist an die Hardware eines PCs gebunden. Ein neuer Datenträger, a
 | Anforderung | Detail |
 |---|---|
 | Betriebssystem | Linux x86_64 mit FUSE 3 |
-| Simulator | X-Plane 12 (X-Plane 11 wird nicht offiziell unterstützt; höchstens mit Basispaket 3.1.0) |
+| Simulator | X-Plane 12 |
 | Laufzeitumgebung | .NET-10-Runtime und ASP.NET-Core-10-Runtime |
 | Download-Hilfsprogramm | `aria2` |
 | Speicher | SSD für Basispakete und Cache; von Festplatten und externen Laufwerken rät die Dokumentation ab |
@@ -101,37 +97,18 @@ Nach dem ersten Start in den Einstellungen einen Ordner auf einer schnellen SSD 
 
 Die ZIP-Dateien lassen sich auch separat herunterladen („Offline package download" im Downloader). Sie kommen unentpackt und mit ihren Regions-Unterordnern in das Basispaket-Verzeichnis, danach im Downloader „Install/Update Selected" wählen. Eine Internetverbindung braucht die Installation trotzdem.
 
+### Eigenes Mesh
+
+Der Base Package Downloader nimmt unter *Custom Data Directories* über *Add Directory* auch eigene Ordner auf. Sie müssen wie ein XPME-Paket aufgebaut sein, mit `Earth nav data`, `_textures` und `_terrain`, und haben Vorrang vor den offiziellen Paketen. Der Entwickler nennt Ortho4XP als Weg, sie zu bauen, eine Schritt-für-Schritt-Anleitung gibt es aber nicht.
+
 ## Bekannte Einschränkungen unter Linux
 
 - **Dokumentation für Windows.** Zu Linux gibt es nur Angaben zu Abhängigkeiten und FUSE-Mount-Optionen sowie wenige Hinweise.
 - **FUSE-Mount-Optionen.** `max_threads` setzt mindestens libfuse 3.12 voraus. Bei älterer Bibliothek sind nicht unterstützte Optionen in den Advanced Settings zu entfernen.
 - **Überlappende Szenerie.** Ortho4XP-Kacheln und HD Mesh dürfen installiert bleiben. Wo sie sich mit einem XPME-Basispaket überschneiden, entscheidet die Reihenfolge in `scenery_packs.ini`, welches Mesh geladen wird; kombinieren lassen sich zwei Meshes in derselben Kachel nicht. Die XPME-Pakete gehören ans Ende der Liste, [statische Kacheln](static_plus_streaming.md) darüber haben also Vorrang. XPME sortiert seine Pakete bei jedem Start; für eine eigene Reihenfolge zuerst die automatische Sortierung der Szenerie abschalten. Deaktiviert werden muss nur, was tatsächlich stört.
 - **CPU-Last beim Laden.** Laut Anbieter ist sie zu erwarten. Preloading zusammen mit hochauflösenden Texturen kann den Simulator spürbar ausbremsen.
-- **Photogrammetrie.** Zum Start der Beta stand in den Release Notes, sie sei unter Linux ungetestet und funktioniere dort womöglich nicht.
-- **Offener Bug.** Eine Meldung vom Dezember 2026, wonach [einzelne XPME-Kacheln zufällig beim Laden des Fluges fehlschlagen](https://github.com/derekhe/xplane-map-enhancement-release/issues/733) (`dsf_ErrCouldNotOpenFile`), war Ende des Monats noch ungelöst.
-
----
-
-## Vergleich mit AutoOrtho und XEarthLayer
-
-| Dimension | XPME | AutoOrtho | XEarthLayer |
-|---|---|---|---|
-| Quellcode | Geschlossen | Offen (Apache-2.0) | Offen (GPL-3.0-or-later) |
-| Kosten | Kostenlose Stufe gedeckelt, Pro als Lizenz auf Zeit | Kostenlos | Kostenlos |
-| Plattform | Windows, macOS (Apple Silicon), Linux | Windows, Linux, macOS (Apple Silicon) | Linux, macOS (Apple Silicon) |
-| Mount-Schicht | WinFsp / FUSE-T / FUSE 3 | Dokan oder WinFsp / macFUSE oder FUSE-T / FUSE | FUSE |
-| Geländedaten | Eigene Basispakete (Ortho4XP, ZL16) oder ein aus dem Gelände von X-Plane 12 gebautes Paket | Szenerie-Sets für XP12 oder XP11, Overlays optional | DSF/TER-Pakete über `xearthlayer packages install` |
-| Kartenquellen | Esri/ArcGIS, Bing, Google; mit Pro u. a. Mapbox, eigene URLs, Hybridkarte | Bing, Google, Esri/ArcGIS, Firefly, EOX, NAIP und USGS (USA), Yandex, Apple, eigene Karte | Bing, Google, Apple, Esri/ArcGIS, Mapbox, USGS |
-| Zoomstufe der Bilddaten | Nicht im Handbuch | Vorgabe ZL16 (an Flughäfen 18), bis ZL19 | ZL16, an Flughäfen ZL17 |
-| Cache | Größe einstellbar, automatische Bereinigung | Größe einstellbar, automatische Verdrängung | Dreistufig, konfigurierbar |
-| Konfiguration | [GUI](../../glossary.md#gui-graphical-user-interface) | GUI | CLI und `config.ini` |
-| Mit Ortho4XP-Kacheln kombinierbar | Ja, die Ladereihenfolge entscheidet | Ja | Ja |
-
-**Welches System passt besser?**
-
-- **Kostenlose Open-Source-Software gesucht**: XEarthLayer oder AutoOrtho. XPME ist Closed Source, und die kostenlose Stufe ist gedeckelt.
-
-- **Auch im Microsoft Flight Simulator unterwegs**: Dafür hat der Entwickler eine eigene Anwendung mit eigener Lizenz.
+- **Photogrammetrie.** Laut Release Notes ist die Beta unter Linux ungetestet und funktioniert dort womöglich nicht.
+- **Offener Bug.** Einzelne XPME-Kacheln können [beim Laden des Fluges zufällig fehlschlagen](https://github.com/derekhe/xplane-map-enhancement-release/issues/733) (`dsf_ErrCouldNotOpenFile`).
 
 ---
 
@@ -139,7 +116,7 @@ Die ZIP-Dateien lassen sich auch separat herunterladen („Offline package downl
 
 | Thema | Seite | Schwerpunkt |
 |---|---|---|
-| Ortho-Streaming | [Ortho-Streaming](index.md) | Übersicht der Ortho-Streamer |
+| Ortho-Streaming | [Ortho-Streaming unter Linux](../ortho_streaming_linux.md) | Übersicht der Ortho-Streamer |
 | Funktionsweise Streaming | [Wie Ortho-Streaming funktioniert](how_streaming_works.md) | Kette DSF → .ter → DDS, FUSE-Abfangen, Caching |
 | Ortho4XP | [Ortho4XP](../orthophotography/ortho4xp.md) | Statische Ortho-Kacheln offline erzeugen |
 | Statisch + Streaming | [Statisch + Streaming](static_plus_streaming.md) | Lokale Kacheln mit Streaming kombinieren |
