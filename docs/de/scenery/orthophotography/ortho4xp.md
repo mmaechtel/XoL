@@ -1,6 +1,6 @@
 ---
-title: "Ortho4XP unter Linux: Installation, OrthoForge, Parameter"
-description: "Ortho4XP erzeugt hochauflösende Satelliten-Bodentexturen für X-Plane — Installation, OrthoForge, Parameter-Referenz und LiDAR unter Linux."
+title: "Ortho4XP unter Linux: Installation, Parameter, LiDAR"
+description: "Ortho4XP erzeugt hochauflösende Satelliten-Bodentexturen für X-Plane — Installation, Parameter-Referenz und LiDAR unter Linux."
 ---
 # Ortho4XP
 
@@ -19,31 +19,6 @@ Ortho4XP ist in mehreren Versionen verfügbar:
     - [Ausführliche Dokumentation](https://github.com/shred86/Ortho4XP/wiki)
     - Enthält zahlreiche Verbesserungen und neue Funktionen
     - [Fertige Pakete](https://github.com/shred86/Ortho4XP/wiki/Installation) für Windows, macOS (ARM) und Linux (Debian- und Arch-Build, x86-64)
-
-3. **OrthoForge** (eigenständig entwickelter Nachfolger):
-    - [Projektseite und Dokumentation](https://xpconnect.me/orthoforge.html) — GPL v3, gepflegt von xbard
-    - Begann als englischer Fork des ORTHO4XP_V3 von Roland (Ypsos) und wird inzwischen eigenständig entwickelt; ein Abgleich mit einem Ortho4XP-Upstream findet nicht mehr statt. Das Projekt nennt Oscar Pilote (ursprüngliches Ortho4XP), shred86 (1.40er-Linie) und Roland/Ypsos (V3-Architektur) als Grundlage
-    - Ausgerichtet auf X-Plane 12 — `XP11 + bathy` wird in der V2-Engine nicht mehr unterstützt. Die XP12-Materialzusätze wie die Terrain-Rauheit sind zuschaltbar und vorgabemäßig aus
-
-!!! warning "Das OrthoForge-Quell-Repository wird abgebaut"
-
-    In der Beschreibung des [Codeberg-Repositories](https://codeberg.org/xbard/OrthoForge) steht: *"Due to changes in Codeberg policy, this repo will soon be deleted and hosted at https://xpconnect.me/orthoforge.html"*. Es ist weiterhin der Ort, auf den die Projektseite zum Herunterladen verweist, und es wird weiterhin bespielt — der Link kann aber jederzeit wegbrechen, dauerhafter Einstieg ist die Projektseite.
-
-**Was OrthoForge anders macht**
-
-| Bereich | Unterschied |
-|---|---|
-| OSM-Download | Kann vorgefertigte OpenStreetMap-Layer von einem Spiegel laden, statt Overpass abzufragen. Das beseitigt die Rate-Limit-Wartezeiten, die große Stapelläufe dominieren — siehe [Vorgefertigte OSM- und DEM-Daten](#vorgefertigte-osm-und-dem-daten) |
-| Höhendaten | Land- und Meeresbodenhöhen werden als getrennte Quellen konfiguriert (`custom_dem_search_dirs` / `custom_bathy_search_dirs`), ein hochauflösender Landdatensatz muss also nicht mehr mit der Bathymetrie in einer Datei zusammengeführt werden |
-| Flughäfen | Die Zoomstufe der Flughafenabdeckung ist abgestuft statt einer einzelnen `cover_zl`-Stufe |
-| XP12-Terrain | Macht die XP12-Materialparameter einschließlich der Terrain-Rauheit in der Kachel-Konfiguration zugänglich |
-
-**Einrichtung unter Linux**
-
-- `OrthoForge_Setup_Linux.sh` führt durch die Einrichtung; `setup_venv.sh` ist die reine Shell-Alternative für Distributionen mit gesperrtem System-pip (PEP 668) und benötigt keine Root-Rechte
-- Erfordert Python 3.10 oder neuer. Der Build läuft in einer virtuellen Umgebung, die mit `--system-site-packages` angelegt wird und damit systemseitig installiertes tkinter sowie die optionalen GDAL-Bindings übernimmt, statt sie neu zu bauen
-- Vorab benötigte Distributionspakete: tkinter und die Tk-Bindings von Pillow. GDAL ist optional — der Höhendatenpfad bevorzugt rasterio
-- Das mitgelieferte `INSTALL_PREREQUISITES.py` deckt Fedora, Debian/Ubuntu, Arch und macOS ab. Auf anderen Distributionen sind die Pakete von Hand zu installieren
 
 ### Installationsmethoden
 
@@ -214,14 +189,6 @@ Die Werte von `sea_smoothing_mode` unterscheiden sich deutlich:
 Die meisten der obigen Parameter werden in die Konfiguration jeder einzelnen Kachel geschrieben und können daher von Kachel zu Kachel abweichen. Einige wenige werden ausschließlich aus der globalen `Ortho4XP.cfg` gelesen und erscheinen nie in einer Kachel-Konfiguration.
 
 Die wichtigste ist `skip_downloads`, die den Bilddaten-Download und damit auch die DDS-Konvertierung unterdrückt. Sie steht vorgabemäßig auf `False`, und sie ist es, die aus Ortho4XP einen Erzeuger von Mesh-only-Paketen macht — siehe [Pakete für Ortho-Streaming bauen](#pakete-fur-ortho-streaming-bauen). Ebenfalls nur global, unter anderem: `verbosity`, `cleaning_level`, `max_download_slots`, `max_convert_slots`, `overpass_server_choice`, `custom_scenery_dir`, `custom_overlay_src`, `custom_overlay_src_alternate`, `check_tms_response`, `http_timeout`, `max_connect_retries`, `max_baddata_retries`, `ovl_exclude_pol` und `ovl_exclude_net`.
-
-!!! note "Diese Parameter in OrthoForge"
-
-    OrthoForge übernimmt die Schlüsselnamen von Ortho4XP unverändert und ergänzt lediglich weitere, und die eigene Konfigurationsreferenz nennt dieselben Vorgabewerte — `default_zl` `16`, `mesh_zl` `19`, `mask_zl` `14`, `cover_zl` `18`. Die obigen Tabellen gelten also unmittelbar.
-
-    Ein Wert weicht ab, und zwar der unter X-Plane 12 entscheidende: `water_tech` steht vorgabemäßig auf `XP12`, und die OrthoForge-Dokumentation erklärt `XP11 + bathy` für nicht mehr unterstützt. Den Hinweiskasten zu `water_tech` weiter oben können OrthoForge-Nutzer also übergehen.
-
-    Die mitgelieferte `OrthoForge.cfg.example` ist nicht die Vorgabe. Sie ist ein Preset mit deutlich aggressiveren Werten (darunter `min_angle=0.5`, `limit_tris=50`, `cover_extent=5.0`) und wird nicht automatisch gelesen — ohne globale Konfigurationsdatei greifen die oben genannten Vorgabewerte.
 
 ### Empfohlene Einstellungen
 
@@ -480,26 +447,6 @@ Die LiDAR-basierten Geländemodelle von [sonny.4lima.de](https://sonny.4lima.de)
 
 Die verbesserte Geländedarstellung wird automatisch in den generierten Kacheln übernommen.
 
-### Vorgefertigte OSM- und DEM-Daten
-
-Das OrthoForge-Projekt betreibt zwei begleitende Dienste, die unabhängig davon nützlich sind, welches Bauwerkzeug zum Einsatz kommt. Beide sind kostenfrei und erfordern kein Konto.
-
-**Vorgefertigte OpenStreetMap-Kacheln**
-
-- Fertige OSM-Vektorlayer (Flughäfen, Straßen, Küstenlinie, Gewässer) im Cache-Format von Ortho4XP, mit maximalem Straßendetail, sodass sie sich lokal weiter herunterfiltern lassen
-- Die Abdeckung ist unvollständig und wächst mit der Zeit, Europa zuerst; Kacheln außerhalb des vorgefertigten Bereichs fallen auf eine gewöhnliche Overpass-Abfrage zurück
-- Ausgeliefert als bzip2-komprimiertes OSM-XML unter `OSM_data/<block>/<tile>/`. Für Ortho4XP werden die Dateien unverändert nach `OSM_data` gelegt — nicht umbenannt, nicht entpackt — und das Bauwerkzeug greift darauf zu, statt Overpass aufzurufen
-- Die Daten bleiben © OpenStreetMap-Mitwirkende, ODbL
-- [Vorgefertigte OSM-Kacheln](https://xpconnect.me/orthoforge-data.html)
-
-**Sonny-DTM-Spiegel**
-
-Dieselbe Seite betreibt einen Spiegel der Höhendaten von Sonny, angeboten als übliche `.hgt`-Kacheln im SRTM-Stil in 3″ und 1″, dazu 0,5″-Kacheln — Sonnys eigene für die Alpen, wo er diese Auflösung für Österreich und die Schweiz veröffentlicht, und eigene Aufbereitungen von OrthoForge für Teile der Vereinigten Staaten. Ortho4XP verwendet sie genau wie die Originale: nach `Elevation_data` entpacken, wie oben beschrieben. OrthoForge kann über `custom_dem_search_dirs` darauf verweisen.
-
-Die 0,5″-US-Kacheln stammen nicht von Sonny — sie sind aus USGS 3DEP neu erzeugt und tragen entsprechend diese Zuschreibung.
-
-Für Sonnys eigene Daten ist [sonny.4lima.de](https://sonny.4lima.de) die maßgebliche Quelle mit der vollständigen europäischen Abdeckung und den aktuellen Aktualisierungen; der [Spiegel](https://xpconnect.me/sonny.html) führt davon eine Teilmenge als Bequemlichkeitskopie. Ausnahme sind die 0,5″-US-Kacheln — die gibt es nur auf dem Spiegel. Sonnys Daten stehen an beiden Orten unter CC BY 4.0 und werden Sonny zugeschrieben.
-
 ## Ortho Patches für Szenerien
 
 Seit X-Plane 10.50 folgen Pisten immer der Geländekontur, und das Einebnen wird stattdessen je Flugplatz angefordert: Die `apt.dat`-Metadatenzeile `1302 flatten 1` kennzeichnet einen Flugplatz als einzuebnen. Laminar beschreibt die Wirkung als hartes Einebnen, das den Flugplatz und einen Rand des umliegenden Geländes erfasst und dessen Topografie zerstört. Viele Szenerien — sowohl Standard- als auch Drittanbieter-Szenerien — tragen das Flag, weil sie für eine ebene Fläche gebaut wurden. Das steht im Widerspruch zu dem Ziel, mit Ortho4XP ein möglichst genaues und realistisches Bodenmesh zu erzeugen.
@@ -575,7 +522,5 @@ Bei Problemen:
 
 - [Ortho4XP](https://github.com/oscarpilote/Ortho4XP) — Oscar Pilote, Originalprojekt
 - [Ortho4XP-Fork und Wiki](https://github.com/shred86/Ortho4XP/wiki) — shred86, Installations- und Anwendungsdokumentation
-- [OrthoForge](https://xpconnect.me/orthoforge.html) — xbard, eigenständig entwickelter Nachfolger
-- [Vorgefertigte OSM-Kacheln](https://xpconnect.me/orthoforge-data.html) — OrthoForge-Projekt, OpenStreetMap-Vektordaten
 - [Sonnys LiDAR-Geländemodelle](https://sonny.4lima.de) — Sonny, Höhendatensätze für Europa
 - [Ortho4XP-Forum](https://forums.x-plane.org/forums/forum/322-ortho4xp/) — X-Plane.org, Community-Unterstützung
