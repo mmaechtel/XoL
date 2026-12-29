@@ -9,7 +9,7 @@ The mods differ in how deep they cut: [Easy Freighter](easy_freighter.md) is a d
 
 !!! warning "Limited availability since December 2026"
 
-    ToLiss now requires [written authorization](<https://forums.x-plane.org/forums/topic/355298-toliss-community-mods-rules-updated-december-9-2026/>) for mods that replace 3D models or modify aircraft files; the Carda engines are explicitly approved. The downloads of RealWings and the Durantula mod have disappeared from forums.x-plane.org, and ToLiss Photon is now only available on GitHub.
+    ToLiss now requires [written authorization](<https://forums.x-plane.org/forums/topic/355298-toliss-community-mods-rules-updated-december-9-2026/>) for mods that replace 3D models or modify aircraft files; the Carda engines are explicitly approved. RealWings is no longer offered because, according to its author, ToLiss withdrew the permission to redistribute it. The Durantula mod has disappeared from forums.x-plane.org as well, without a published reason, and ToLiss Photon is now only available on GitHub.
 
 - **[Easy Freighter](easy_freighter.md)** — A321 P2F cargo door conversion
 - **[Carda Realistic Engine Mods](carda_engines.md)** — High-detail 3D engine replacements

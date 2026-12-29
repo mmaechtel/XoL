@@ -5,7 +5,7 @@ description: "RealWings ersetzt den Flügel der ToLiss A319, A320 und A321 kompl
 
 !!! warning "Download nicht mehr verfügbar"
 
-    Die RealWings-Downloads für A319, A320 und A321 sind auf forums.x-plane.org nicht mehr verfügbar (Stand Dezember 2026). Nach Angaben des Autors [hat ToLiss die Erlaubnis zur Weitergabe entzogen](<https://fsnews.eu/realwings-says-toliss-wing-mods-taken-down-for-x-plane/>). Verfügbar ist nur noch der Installer, der die Flügelmodelle nicht enthält. Die Seite bleibt für alle bestehen, die die Dateien bereits haben.
+    Die RealWings-Downloads für A319, A320 und A321 sind auf forums.x-plane.org nicht mehr verfügbar (Stand Dezember 2026). Nach Angaben des Autors [hat ToLiss die Erlaubnis zur Weitergabe entzogen](<https://fsnews.eu/realwings-says-toliss-wing-mods-taken-down-for-x-plane/>); ToLiss selbst hat sich dazu nicht öffentlich geäußert. Verfügbar ist nur noch der Installer, der die Flügelmodelle nicht enthält. Eine neue Downloadquelle ist nicht bekannt. Wer die Archive noch hat, sollte sie aufbewahren: Nach einem ToLiss-Update werden sie für die Neuinstallation gebraucht, deshalb bleibt diese Seite online.
 
 Während der [Durantula-Mod](durantula_wing_mod.md) Teile des Originalflügels überarbeitet, ersetzt RealWings ihn komplett: vollständig neu modellierte Flügelgeometrie einschließlich der Landeklappen, neue 4K-Texturen, ein Substance-3D-Painter-Paintkit für Repainter und optional neue Kabinenfensterrahmen. Der Mod ist rein visuell — er enthält keine Originaldateien von ToLiss und greift nicht in den Systemcode des Flugzeugs ein. Er ist darauf ausgelegt, neben den Carda-Triebwerken (CFM/IAE) zu funktionieren.
 
