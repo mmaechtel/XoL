@@ -11,6 +11,6 @@ Für fotorealistische Bodentexturen existieren zwei Ansätze. Statische Generier
 - **[Konzepte & Methoden](orthophotography_intro.md)** — Überblick über statische und Streaming-Verfahren
 - **[Ortho4XP](ortho4xp.md)** — Statische Ortho-Kacheln offline generieren
 - **[ORTHO4XP V4 (Ypsos)](ortho4xp_ypsos.md)** — Weiterentwicklung mit grafischem Installer, einfachem Modus und Expertenmodus
-- **[XPTerrainBuilder](xpterrainbuilder.md)** — Fork mit Kartenoberfläche und Flughafen-Nivellierung (Beta)
+- **[XPTerrainBuilder](xpterrainbuilder.md)** — Fork mit Kartenoberfläche und Anpassung von Flughafenflächen (Beta)
 
 Auch [OrthoStudio XP](../ortho_streaming/orthostudio_xp.md) aus dem Streaming-Bereich baut statische Kacheln.

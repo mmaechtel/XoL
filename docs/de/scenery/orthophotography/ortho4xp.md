@@ -20,7 +20,7 @@ Ortho4XP ist in mehreren Versionen verfügbar:
     - Enthält zahlreiche Verbesserungen und neue Funktionen
     - [Fertige Pakete](https://github.com/shred86/Ortho4XP/wiki/Installation) für Windows, macOS (ARM) und Linux (Debian- und Arch-Build, x86-64)
 
-Zwei Weiterentwicklungen haben eigene Seiten: [ORTHO4XP V4 von Ypsos](ortho4xp_ypsos.md) mit grafischem Installer und einfachem Modus sowie [XPTerrainBuilder](xpterrainbuilder.md) mit Flughafen-Nivellierung. [OrthoStudio XP](../ortho_streaming/orthostudio_xp.md) ist ein eigenständiges Programm, das ebenfalls statische Kacheln baut.
+Zwei Weiterentwicklungen haben eigene Seiten: [ORTHO4XP V4 von Ypsos](ortho4xp_ypsos.md) mit grafischem Installer und einfachem Modus sowie [XPTerrainBuilder](xpterrainbuilder.md) mit regelgerechter Anpassung von Flughafenflächen. [OrthoStudio XP](../ortho_streaming/orthostudio_xp.md) ist ein eigenständiges Programm, das ebenfalls statische Kacheln baut.
 
 ### Installationsmethoden
 
