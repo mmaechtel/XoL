@@ -26,6 +26,10 @@ The X-Airbus Library is a Lua library that serves as the foundation for many ToL
 
     The X-Airbus Library goes into the FlyWithLua `Modules/` folder — not into `Scripts/`. Scripts that depend on X-Airbus will not work without the library.
 
+!!! warning "Current ToLiss versions need X-Airbus 1.17 or later"
+
+    ToLiss updates from December 2026 onwards, starting with version 1.3 of the A330-900, require X-Airbus 1.17 or later. With an older version, FlyWithLua quarantines the dependent scripts. After updating the library, they can be returned from quarantine in the [FlyWithLua](../scripting/flywithlua.md) Developer Console.
+
 ## simbrief_hub
 
 A central data provider that fetches the current SimBrief OFP (Operational Flight Plan) and makes it available to other plugins via datarefs. It acts as a foundation layer — plugins like [AutoDGS](../traffic/autodgs.md) and [openSAM](../traffic/opensam.md) read flight plan data from simbrief_hub instead of querying SimBrief individually.
@@ -33,6 +37,7 @@ A central data provider that fetches the current SimBrief OFP (Operational Fligh
 - **Developer:** hotbso
 - **Repository:** [github.com/hotbso/simbrief_hub](https://github.com/hotbso/simbrief_hub) (open source, LGPL-2.1)
 - **Platforms:** Windows, macOS, Linux (native binaries)
+- **Compatibility:** X-Plane 12.4.4 or later
 - **Download:** [GitHub Releases](https://github.com/hotbso/simbrief_hub/releases)
 
 **Features:**
@@ -43,6 +48,17 @@ A central data provider that fetches the current SimBrief OFP (Operational Fligh
 - Fake CDM mode for offline flying — replaced automatically when connecting to VATSIM
 
 **Installation:** Extract to `Resources/plugins/`. The Linux binary is at `lin_x64/simbrief_hub.xpl`. The plugin ships with SkunkCrafts Updater configs for automatic updates and with `cdm_cfg.default.json` for regional CDM servers — copy to `cdm_cfg.json` to customize.
+
+## ToLiss Terrain Data Package
+
+Worldwide terrain data for the "Terrain on ND" display, provided by ToLiss itself. Without the package, the display only covers areas that have already been flown over. The aircraft still queries the surrounding terrain in flight, so the display matches the installed scenery.
+
+- **Developer:** GlidingKiwi (ToLiss)
+- **Type:** Data package
+- **Compatible with:** All ToLiss aircraft
+- **Download:** [forums.x-plane.org](https://forums.x-plane.org/files/file/103018-toliss-terrain-data-package/)
+
+**Installation:** Follow the PDF included in the package.
 
 ## Callouts & Sound
 
@@ -121,14 +137,14 @@ Lua-based mod that simulates icing on cockpit and cabin windows. Takes into acco
 
 ### TOBUS — Boarding/Deboarding
 
-Simulates a realistic boarding and deboarding process with live payload adjustment. Passenger count can be set manually or imported via SimBrief. Boarding speed is adjustable in seconds per passenger, with an instant option for both boarding and deboarding. The maintained fork by hotbso ([GitHub](https://github.com/hotbso/TOBUS/releases)) adds A346 support, separate door logic, passenger import via simbrief_hub, and CPDLC/Telex-Loadsheet support via Hoppie API.
+Simulates a realistic boarding and deboarding process with live payload adjustment. Passenger count can be set manually or imported via SimBrief. Boarding speed is adjustable in seconds per passenger, with an instant option for both boarding and deboarding. The original version is deprecated; the maintained fork by hotbso adds A346 support, separate door logic, passenger import via simbrief_hub, and CPDLC/Telex-Loadsheet support via Hoppie API.
 
 - **Requires:** FlyWithLua NG+, simbrief_hub (for SimBrief import)
-- **Download:** [forums.x-plane.org](https://forums.x-plane.org/files/file/87996-tobus-your-toliss-boarding-lua-script/)
+- **Download:** [GitHub Releases](https://github.com/hotbso/TOBUS/releases)
 
 ### ToLiss Ground Services
 
-Automatic chock and external power management. At departure: APU available + PAX/cargo doors closed — chocks removed, external power disconnected. On arrival: parking brake + N1 < 10% — chocks set, external power connected.
+Automatic chock and external power management. At departure: APU available + PAX/cargo doors closed — chocks removed, external power disconnected. On arrival: parking brake set + beacon off — chocks set, external power connected.
 
 - **Requires:** X-Airbus Library
 - **Download:** [forums.x-plane.org](https://forums.x-plane.org/files/file/94691-toliss-ground-services/)

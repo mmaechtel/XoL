@@ -35,6 +35,11 @@ Diese Dokumentation ist ein offenes Projekt. Verbesserungen oder Ergänzungen k�
 
 ## Letzte Änderungen
 
+### 2026-12-29
+
+- [ToLiss Mods](addon/toliss/mods/index.md): Die Downloads von [RealWings](addon/toliss/mods/realwings.md) und dem [Durantula-Mod](addon/toliss/mods/durantula_wing_mod.md) sind nicht mehr verfügbar, [ToLiss Photon](addon/toliss/mods/toliss_photon.md) gibt es nur noch auf GitHub; die [Carda-Triebwerke](addon/toliss/mods/carda_engines.md) sind von ToLiss ausdrücklich genehmigt
+- [ToLiss-Ökosystem](addon/toliss/toliss_ecosystem.md): neuer Eintrag zum offiziellen Terrain Data Package; nach den ToLiss-Updates vom Dezember ist X-Airbus 1.17 oder neuer erforderlich
+
 ### 2026-12-09
 
 - Neue Seite: [Navigraph Simlink](addon/tools/navigraph_simlink.md) schickt die Flugzeugposition aus X-Plane an Navigraph Charts — Desktop-App mit deb-Paket, Erkennung von X-Plane, geöffnete Ports und Fehlersuche
@@ -47,9 +52,3 @@ Diese Dokumentation ist ein offenes Projekt. Verbesserungen oder Ergänzungen k�
 ### 2026-11-24
 
 - Neue Seite: [WXPlane](addon/tools/wxplane.md) ersetzt das Wetter von X-Plane 12 durch Live-METARs, GFS-Höhenwinde, Gewitterzellen aus dem Radar und Turbulenzvorhersagen — kostenlos, ohne API-Key, mit nativem Linux-Build
-
-### 2026-11-23
-
-- Neue Seite: [XP SnowState](addon/scenery_addons/xp_snowstate.md) korrigiert X-Planes Schnee mit echten Schneehöhen aus Messstationen und Wettermodellen — ein natives Plugin mit Linux-Build
-- [NOAA Weather](addon/scenery_addons/noaa_weather.md) für X-Plane 12.4.4 überarbeitet: Schnee aus X-Planes eigenen Wetterdateien, neuer Ordneraufbau, eine Tabelle der Einstellungen mit der Empfehlung für Online-Flüge und die Grenzen eines einzigen Schneewerts im Gebirge
-- [xa-snow](addon/scenery_addons/xa-snow.md) wurde vom Entwickler eingestellt, weil X-Plane 12.4.4 liegenden Schnee selbst zeichnet
