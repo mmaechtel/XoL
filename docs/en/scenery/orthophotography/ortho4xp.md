@@ -20,6 +20,8 @@ Ortho4XP is available in several versions:
     - Contains numerous improvements and new features
     - [Prebuilt bundles](https://github.com/shred86/Ortho4XP/wiki/Installation) for Windows, macOS (ARM) and Linux (Debian and Arch builds, x86-64)
 
+Two further developments have pages of their own: [ORTHO4XP V4 by Ypsos](ortho4xp_ypsos.md) with a graphical installer and a simple mode, and [XPTerrainBuilder](xpterrainbuilder.md) with airport grading. [OrthoStudio XP](../ortho_streaming/orthostudio_xp.md) is a separate program that also builds static tiles.
+
 ### Installation Methods
 
 1. **Using prebuilt bundles (recommended)**:

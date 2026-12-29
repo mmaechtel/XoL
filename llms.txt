@@ -88,6 +88,8 @@
 - [Orthophotography for X-Plane 12](https://xol.emvisio.de/en/scenery/orthophotography/index.html): Orthophotography for X-Plane: static tile generation with Ortho4XP and real-time streaming solutions for photorealistic ground textures on Linux.
 - [Concepts & Methods](https://xol.emvisio.de/en/scenery/orthophotography/orthophotography_intro.html): Static generation vs. ortho streaming for X-Plane ground textures. Ortho4XP, scenery_packs.ini setup, and player profiles.
 - [Ortho4XP](https://xol.emvisio.de/en/scenery/orthophotography/ortho4xp.html): Ortho4XP generates high-resolution satellite ground textures for X-Plane — installation, parameter reference, and LiDAR on Linux.
+- [ORTHO4XP V4 (Ypsos)](https://xol.emvisio.de/en/scenery/orthophotography/ortho4xp_ypsos.html): ORTHO4XP V4 by Ypsos is based on Ortho4XP and adds a graphical installer, a simple mode and an expert mode for X-Plane 12; on Linux it is installed by script.
+- [XPTerrainBuilder](https://xol.emvisio.de/en/scenery/orthophotography/xpterrainbuilder.html): XPTerrainBuilder builds ortho scenery for X-Plane 12 with an Ortho4XP engine and regrades airport surfaces to FAA, EASA and ICAO rules. Beta, with an AppImage for Linux.
 
 ### Ortho Streaming
 

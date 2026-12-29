@@ -37,6 +37,7 @@ This documentation is an open project. Improvements or additions can be contribu
 
 ### 2026-12-29
 
+- New pages: [ORTHO4XP V4 (Ypsos)](scenery/orthophotography/ortho4xp_ypsos.md) and [XPTerrainBuilder](scenery/orthophotography/xpterrainbuilder.md), two programs based on Ortho4XP for static ortho tiles
 - New page: [SimHeaven X-World](scenery/autogen/simheaven_xworld.md) covers the free packages, X-World Pro, and installation on Linux; the `scenery_packs.ini` example in [Components](scenery/aufbau_quellen/scenery_components.md) now shows the Pro layers
 - New page: [XPAIS-Traffic](addon/traffic/xpais_traffic.md) shows real ship traffic; the page on XPAIS Marine Traffic has been removed because the plugin is no longer available
 - New page: [Ortho Streaming on Linux](scenery/ortho_streaming/index.md) helps you choose a streamer, with a quick pick and a comparison table
