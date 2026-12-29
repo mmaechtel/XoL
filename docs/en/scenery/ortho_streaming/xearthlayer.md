@@ -22,7 +22,7 @@ XEarthLayer offers three backends for DDS texture compression, selectable via `c
 | **GPU** | GPU-accelerated encoding via wgpu/WGSL compute shaders (select at runtime via `texture.compressor = gpu`) |
 | **Software** | Pure-Rust fallback, no external dependencies |
 
-The GPU backend offloads BC1 compression to the graphics card via compute shaders, freeing CPU cores for X-Plane. It pays off on systems with both an integrated and a discrete GPU — for example an AMD Radeon iGPU on a Ryzen processor alongside a dedicated NVIDIA card — where the integrated GPU handles DDS encoding while the discrete GPU runs X-Plane. On a single-GPU system, GPU encoding competes with the simulator for the same card; XEarthLayer then logs a warning, and the setup wizard keeps ISPC. If the GPU fails or hangs during a flight, the CPU encoder takes over for the rest of the session. The adapter is chosen via `gpu_device` in the `[texture]` section of `config.ini`:
+The GPU backend offloads BC1 compression to the graphics card via compute shaders, freeing CPU cores for X-Plane. It pays off on systems with both an integrated and a discrete GPU — for example an AMD Radeon iGPU on a Ryzen processor alongside a dedicated NVIDIA card — where the integrated GPU handles DDS encoding while the discrete GPU runs X-Plane. On a single-GPU system, GPU encoding competes with the simulator for the same card; XEarthLayer then logs a warning, and the setup wizard keeps ISPC. If the only GPU is a discrete one, `gpu` also requires `gpu_device = discrete`. After three failed tiles in a row, the CPU encoder takes over for the rest of the session. The adapter is chosen via `gpu_device` in the `[texture]` section of `config.ini`:
 
 | Value | Effect |
 |---|---|
@@ -30,7 +30,7 @@ The GPU backend offloads BC1 compression to the graphics card via compute shader
 | `discrete` | Use the discrete GPU |
 | *name substring* | Match by adapter name (e.g. `Radeon`, `RTX 5090`) |
 
-Run `xearthlayer diagnostics` to list all available GPU adapters (only Vulkan adapters are listed on Linux; hosts with nothing but OpenGL fall back to ISPC).
+Run `xearthlayer diagnostics` to list all available GPU adapters (only Vulkan adapters are listed on Linux). If no adapter matches `gpu_device`, XEarthLayer does not start with `compressor = gpu`.
 
 ### Three-Tier Cache
 
@@ -40,7 +40,7 @@ XEarthLayer uses a three-tier cache hierarchy:
 - **DDS disk cache**: Encoded DDS tiles persist to disk and are the actual retention layer, avoiding re-encoding on revisits. Budget split configurable via `cache.dds_disk_ratio` (default 60:40 DDS to chunks; with night lighting enabled, applied to the 95% left after its 5% share)
 - **Chunk disk cache**: Raw downloaded imagery chunks
 
-When the configured cache size is reached, older tiles are automatically removed to make room for new ones. The setup wizard sizes the disk cache dynamically (default 25% of free space, floored to 10 GB) and derives the memory-cache budget from available RAM. The cache lives in `~/.cache/xearthlayer/` by default; a fast NVMe or SSD that is not the system volume is recommended via `cache.directory`. Tiles with failed chunk downloads are served to X-Plane but not cached. Imagery is cached separately per map source, so switching providers never mixes imagery from different sources. `xearthlayer cache clear` deletes only the cache, not packages or configuration.
+When the configured cache size is reached, older tiles are automatically removed to make room for new ones. The setup wizard sizes the disk cache dynamically (default 25% of free space, at least 10 GB) and derives the memory-cache budget from available RAM. The cache lives in `~/.cache/xearthlayer/` by default; a fast NVMe or SSD that is not the system volume is recommended via `cache.directory`. Tiles with failed chunk downloads are served to X-Plane but not cached. Imagery is cached separately per map source, so switching providers never mixes imagery from different sources. `xearthlayer cache clear` deletes only the cache, not packages or configuration.
 
 ### Adaptive Prefetch
 
@@ -227,7 +227,7 @@ If prefetching lowers your frame rate, reduce `capacity_share`.
 | DDS compression | ISPC SIMD (default) or GPU-accelerated | C-based with dedicated decode pool |
 | Prefetch strategy | Speed-scaled box ahead of the aircraft, separate prefetch lane | Along the flown track, optionally along the SimBrief route |
 | Cache eviction | Automatic (older tiles removed) | Automatic (map downloads are kept) |
-| X-Plane 12 features | Seasons via X-Plane 12 season rasters in the regional packages (generated with OXO), plus generated night lighting | Yes (seasons built-in) |
+| X-Plane 12 features | X-Plane 12 season rasters in the regional packages, imagery not recolored; generated night lighting | Yes (seasons built-in) |
 | Platform | Linux, macOS (Apple Silicon) | Windows, Linux, macOS (Apple Silicon) |
 | Simulator | X-Plane 12 (X-Plane 11 untested) | X-Plane 11.50+ and 12 |
 | Installation | `.deb`/`.rpm`/tarball, Arch PKGBUILD, or from source | Release download (Linux: tarball) or from source |

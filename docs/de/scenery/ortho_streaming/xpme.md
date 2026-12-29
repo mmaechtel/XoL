@@ -20,7 +20,7 @@ XPME bindet ein virtuelles Dateisystem in den Szenerie-Ordner von X-Plane ein, w
 Beim Gelände-[Mesh](../../glossary.md#mesh) stehen zwei Modi zur Wahl, die sich gegenseitig ausschließen:
 
 - **Regionale Basispakete**: eigene [DSF](../../glossary.md#dsf-distribution-scenery-format)- und Terrain-Daten je Region, mit [Ortho4XP](../../glossary.md#ortho4xp) in ZL16 gebaut, dazu die Overlays `XPME_Overlays`
-- **X-Plane Original Base Enhancement**: Satellitenbilder auf dem Original-Mesh von X-Plane 12
+- **X-Plane Original Base Enhancement**: Satellitenbilder auf einem eigenen Paket, das aus dem Gelände von X-Plane 12 gebaut ist
 
 ### Cache
 
@@ -105,7 +105,7 @@ Die ZIP-Dateien lassen sich auch separat herunterladen („Offline package downl
 
 - **Dokumentation für Windows.** Zu Linux gibt es nur Angaben zu Abhängigkeiten und FUSE-Mount-Optionen sowie wenige Hinweise.
 - **FUSE-Mount-Optionen.** `max_threads` setzt mindestens libfuse 3.12 voraus. Bei älterer Bibliothek sind nicht unterstützte Optionen in den Advanced Settings zu entfernen.
-- **Überlappende Szenerie.** Ortho4XP-Kacheln und HD Mesh dürfen installiert bleiben. Wo sie sich mit einem XPME-Basispaket überschneiden, entscheidet die Reihenfolge in `scenery_packs.ini`, welches Mesh geladen wird; kombinieren lassen sich zwei Meshes in derselben Kachel nicht. Die XPME-Pakete gehören ans Ende der Liste, [statische Kacheln](static_plus_streaming.md) darüber haben also Vorrang. Deaktiviert werden muss nur, was tatsächlich stört.
+- **Überlappende Szenerie.** Ortho4XP-Kacheln und HD Mesh dürfen installiert bleiben. Wo sie sich mit einem XPME-Basispaket überschneiden, entscheidet die Reihenfolge in `scenery_packs.ini`, welches Mesh geladen wird; kombinieren lassen sich zwei Meshes in derselben Kachel nicht. Die XPME-Pakete gehören ans Ende der Liste, [statische Kacheln](static_plus_streaming.md) darüber haben also Vorrang. XPME sortiert seine Pakete bei jedem Start; für eine eigene Reihenfolge zuerst die automatische Sortierung der Szenerie abschalten. Deaktiviert werden muss nur, was tatsächlich stört.
 - **CPU-Last beim Laden.** Laut Anbieter ist sie zu erwarten. Preloading zusammen mit hochauflösenden Texturen kann den Simulator spürbar ausbremsen.
 - **Photogrammetrie.** Zum Start der Beta stand in den Release Notes, sie sei unter Linux ungetestet und funktioniere dort womöglich nicht.
 - **Offener Bug.** Eine Meldung vom Dezember 2026, wonach [einzelne XPME-Kacheln zufällig beim Laden des Fluges fehlschlagen](https://github.com/derekhe/xplane-map-enhancement-release/issues/733) (`dsf_ErrCouldNotOpenFile`), war Ende des Monats noch ungelöst.

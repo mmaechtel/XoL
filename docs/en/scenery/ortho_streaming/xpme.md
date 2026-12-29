@@ -20,7 +20,7 @@ XPME mounts a virtual file system into the X-Plane scenery tree, as described un
 For the terrain [mesh](../../glossary.md#mesh) there are two modes, and they are mutually exclusive:
 
 - **Regional base packages**: XPME's own [DSF](../../glossary.md#dsf-distribution-scenery-format)/terrain data per region, built with [Ortho4XP](../../glossary.md#ortho4xp) at ZL16, plus the overlays `XPME_Overlays`
-- **X-Plane Original Base Enhancement**: satellite imagery on the original X-Plane 12 terrain
+- **X-Plane Original Base Enhancement**: satellite imagery on a separate package rebuilt from the X-Plane 12 terrain
 
 ### Cache
 
@@ -105,7 +105,7 @@ The ZIP files can also be downloaded separately ("Offline package download" in t
 
 - **Windows-oriented documentation.** Linux coverage is limited to dependencies, FUSE mount options, and a few notes.
 - **FUSE mount options.** `max_threads` requires libfuse 3.12 or later. With an older library, remove unsupported options in the Advanced Settings.
-- **Overlapping scenery.** Ortho4XP tiles and HD Mesh can stay installed. Where they overlap an XPME base package, the order in `scenery_packs.ini` decides which mesh loads; two meshes cannot be combined for the same tile. The XPME packages belong at the bottom of the list, so [static tiles](static_plus_streaming.md) above them win. Disable only entries that conflict.
+- **Overlapping scenery.** Ortho4XP tiles and HD Mesh can stay installed. Where they overlap an XPME base package, the order in `scenery_packs.ini` decides which mesh loads; two meshes cannot be combined for the same tile. The XPME packages belong at the bottom of the list, so [static tiles](static_plus_streaming.md) above them win. XPME sorts its packages on every start; for a custom order, turn automatic scenery reordering off first. Disable only entries that conflict.
 - **CPU load while loading.** The vendor calls this expected behavior. Preloading with high-resolution textures enabled can degrade simulator performance.
 - **Photogrammetry.** When the beta was introduced, the release notes said it had not been tested on Linux and might not work there.
 - **Open bug.** A December 2026 report of [random XPME tiles failing at flight load](https://github.com/derekhe/xplane-map-enhancement-release/issues/733) (`dsf_ErrCouldNotOpenFile`) was still unresolved at the end of the month.

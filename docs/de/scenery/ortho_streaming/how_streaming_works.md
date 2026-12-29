@@ -49,7 +49,7 @@ Die Kommunikation zwischen Kernel und Userspace-Daemon läuft über das `/dev/fu
 5. Der Dateiname wird geparst, um Kachelkoordinaten, Kartenanbieter und Zoomstufe zu extrahieren
 6. Die Anfrage wird an das Cache-/Download-System statt an ein reales Dateisystem geroutet
 
-AutoOrtho und XEarthLayer erfordern, dass `user_allow_other` in `/etc/fuse.conf` aktiviert ist, damit X-Plane (als separater Prozess) auf den FUSE-Mount zugreifen kann.
+AutoOrtho braucht die aktivierte Zeile `user_allow_other` in `/etc/fuse.conf`. XEarthLayer kommt ohne sie aus, solange X-Plane unter demselben Benutzer läuft.
 
 ??? abstract "Technischer Hintergrund: FUSE-Request-Lebenszyklus"
     Wenn X-Plane eine Datei auf einem FUSE-Mount liest, durchläuft die Anfrage diesen Weg:
@@ -159,7 +159,7 @@ Beide Formate enthalten **Mipmaps** — progressiv halbierte Kopien derselben Te
 
 ## Mehrwert unter Linux
 
-FUSE ist seit 2005 Teil des Linux-Kernels. Kein Drittanbieter-Treiber, keine Kernel-Erweiterung, keine Administrator-Rechte zum Mounten erforderlich — `/dev/fuse` ist universell auf allen Distributionen verfügbar. Nötig sind nur das Paket `fuse3` und die einkommentierte Zeile `user_allow_other` in `/etc/fuse.conf`.
+FUSE ist seit 2005 Teil des Linux-Kernels. Kein Drittanbieter-Treiber, keine Kernel-Erweiterung, keine Administrator-Rechte zum Mounten erforderlich — `/dev/fuse` ist universell auf allen Distributionen verfügbar. Nötig sind nur das Paket `fuse3` und für AutoOrtho die einkommentierte Zeile `user_allow_other` in `/etc/fuse.conf`.
 
 | Aspekt | Linux (FUSE) | Windows (WinFsp/Dokan) |
 |--------|-------------|----------------------|
