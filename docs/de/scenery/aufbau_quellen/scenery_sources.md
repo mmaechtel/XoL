@@ -32,11 +32,11 @@ SimHeaven X-World platziert Gebäude, Vegetation und Straßennetze anhand von Op
 Es gibt zwei Linien:
 
 - **X-World** — kostenlose Pakete für Europa, Amerika, Asien, Afrika, Australien-Ozeanien und die Antarktis auf [simheaven.com](https://simheaven.com/xp12-sceneries/); inhaltlich auf dem Stand von 2023
-- **[X-World Pro](https://simheaven.com/x-world-pro/)** — kostenpflichtige Linie für X-Plane 12
+- **[X-World Pro](https://simheaven.com/x-world-pro/)** — kostenpflichtige Linie mit mehr Objekten und animierten Effekten
 
 ### X-World Pro
 
-X-World Pro gibt es je Kontinent oder als World-Bundle im X-Plane.org Store und bei Aerosoft. Es ersetzt das kostenlose Paket desselben Kontinents.
+X-World Pro gibt es je Kontinent oder als World-Bundle im X-Plane.org Store und bei Aerosoft. Es ersetzt das kostenlose Paket desselben Kontinents. Dieses muss entfernt oder deaktiviert werden, sonst erscheinen Objekte doppelt.
 
 **Was Pro gegenüber den freien Paketen bietet**
 
@@ -50,11 +50,17 @@ Auf der SimHeaven-Seite steht eine kostenlose Testszenerie über rund 15 Kacheln
 
 **Installation**
 
-Pro besteht aus den Szenerie-Layern und einem separaten Library-Paket (`simHeaven_X-WORLD-Pro_Library`), das Vegetation und die referenzierten X-Plane-12-Assets liefert — und es ist die einzige Library, die Pro benötigt. Zuerst ältere Versionen desselben Pakets löschen, dann beides nach `Custom Scenery/` entpacken. Nach dem Ausführen des Skripts (siehe unten) X-Plane einmal starten, beenden und die Reihenfolge in der [scenery_packs.ini](../../glossary.md#scenery_packsini) prüfen: zuerst Flughäfen und Landmarks, dann `GLOBAL_AIRPORTS`, die X-World-Pro-Layer, Libraries und zuletzt Ortho und Mesh.
+Pro besteht aus den Szenerie-Layern und einem separaten Library-Paket (`simHeaven_X-WORLD-Pro_Library`), das Vegetation und die referenzierten X-Plane-12-Assets liefert. Weitere Libraries braucht Pro nicht.
+
+1. Ältere Versionen desselben Pakets löschen.
+2. Layer und Library nach `Custom Scenery/` entpacken.
+3. Das Linux-Skript aus der Library ausführen (siehe unten).
+4. X-Plane einmal starten und beenden.
+5. Die Reihenfolge in der [scenery_packs.ini](../../glossary.md#scenery_packsini) prüfen: zuerst Flughäfen und Landmarks, dann `GLOBAL_AIRPORTS`, die X-World-Pro-Layer, Libraries und zuletzt Ortho und Mesh.
 
 Der [SkunkCrafts Updater](../../addon/tools/skunkcrafts_updater.md) (ab Version 4) aktualisiert die Pakete und die Library.
 
-Eine Entscheidung betrifft Ortho4XP-Nutzer unmittelbar. Für Europa liegt die Brücken-Ebene in zwei Varianten vor — `…-01-bridges_O4XP-Mesh` und `…-01-bridges_XP12-Mesh`. Genau eine davon bleibt aktiv: Die Verkehrsführung richtet sich nach dem Bodenmesh, und das Ortho4XP-Mesh weicht vom Standard-Mesh von X-Plane 12 ab. Mit der falschen Variante passt der Verkehr nicht zu den Brücken.
+Für Europa liegt der Brücken-Layer in zwei Varianten vor, von denen nur eine aktiv sein darf: `…-01-bridges_O4XP-Mesh`, wenn das Mesh aus Ortho4XP stammt, `…-01-bridges_XP12-Mesh` beim Standard-Mesh von X-Plane 12. Die andere wird in der `scenery_packs.ini` auf `SCENERY_PACK_DISABLED` gesetzt. Mit der falschen Variante passt der Verkehr nicht zu den Brücken.
 
 !!! warning "Pro: das mitgelieferte Linux-Skript ausführen, die Links nicht von Hand anlegen"
 
@@ -70,8 +76,6 @@ Eine Entscheidung betrifft Ortho4XP-Nutzer unmittelbar. Für Europa liegt die Br
     ```
 
     Fehlt der Link, füllt sich das Log mit `Failed to find resource 'simheaven/forests/….for'` — eine Fehlermeldung, kein Abbruch des Ladevorgangs. Den Ordner `1200 forests` stattdessen zu kopieren funktioniert zwar, kostet aber Plattenplatz und veraltet bei X-Plane-Updates.
-
-Pro und die freie Linie schließen sich gegenseitig aus: pro Kontinent läuft entweder die eine oder die andere, nie beide. Beide platzieren ihre Objekte aus derselben OSM-Grundlage, gemeinsam aktiv verdoppeln sie sie also.
 
 ## Freeware und Shareware
 

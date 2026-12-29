@@ -32,11 +32,11 @@ SimHeaven X-World places buildings, vegetation, and road networks from OpenStree
 There are two lines:
 
 - **X-World** — free packages for Europe, America, Asia, Africa, Australia-Oceania, and Antarctica on [simheaven.com](https://simheaven.com/xp12-sceneries/); their content dates from 2023
-- **[X-World Pro](https://simheaven.com/x-world-pro/)** — commercial line for X-Plane 12
+- **[X-World Pro](https://simheaven.com/x-world-pro/)** — commercial line with more objects and animated effects
 
 ### X-World Pro
 
-X-World Pro is sold per continent or as a world bundle through the X-Plane.org store and Aerosoft. It replaces the free package of the same continent.
+X-World Pro is sold per continent or as a world bundle through the X-Plane.org store and Aerosoft. It replaces the free package of the same continent. Remove or disable that package, otherwise objects appear twice.
 
 **What Pro adds over the free packages**
 
@@ -46,15 +46,21 @@ X-World Pro is sold per continent or as a world bundle through the X-Plane.org s
 - Animated effects such as chimney smoke, cooling-tower steam, fountains and geysers
 - Landmarks placed worldwide as visual navigation references
 
-A free test scenery covering roughly 15 tiles in the Ruhr area, Luxembourg, and parts of the Netherlands, Belgium, and France is available on the SimHeaven site. It is intended for checking frame rates and loading behaviour before buying.
+A free test scenery covering roughly 15 tiles in the Ruhr area, Luxembourg, and parts of the Netherlands, Belgium, and France is available on the SimHeaven site. It is intended for checking frame rates and loading behavior before buying.
 
 **Installation**
 
-Pro consists of the scenery layers plus a separate library package (`simHeaven_X-WORLD-Pro_Library`), which supplies vegetation and the referenced X-Plane 12 assets — and it is the only library Pro needs. Delete older versions of the same package first, then unpack both into `Custom Scenery/`. After running the script below, start X-Plane once, quit it, and check the order in [scenery_packs.ini](../../glossary.md#scenery_packsini): airports and landmarks first, then `GLOBAL_AIRPORTS`, the X-World Pro layers, libraries, and finally ortho and mesh.
+Pro consists of the scenery layers and a separate library package (`simHeaven_X-WORLD-Pro_Library`), which supplies vegetation and the referenced X-Plane 12 assets. Pro needs no other library.
+
+1. Delete older versions of the same package.
+2. Unpack the layers and the library into `Custom Scenery/`.
+3. Run the Linux script from the library (see below).
+4. Start X-Plane once and quit it.
+5. Check the order in [scenery_packs.ini](../../glossary.md#scenery_packsini): airports and landmarks first, then `GLOBAL_AIRPORTS`, the X-World Pro layers, libraries, and finally ortho and mesh.
 
 The [SkunkCrafts Updater](../../addon/tools/skunkcrafts_updater.md) (version 4 or later) updates the packages and the library.
 
-One choice concerns Ortho4XP users directly. For Europe, the bridge layer ships in two variants — `…-01-bridges_O4XP-Mesh` and `…-01-bridges_XP12-Mesh`. Exactly one of them stays enabled: traffic routing follows the ground mesh, and the Ortho4XP mesh differs from the stock X-Plane 12 one, so the wrong variant leaves the traffic misaligned with the bridges.
+For Europe, the bridge layer ships in two variants, and only one may be active: `…-01-bridges_O4XP-Mesh` if the ground mesh comes from Ortho4XP, `…-01-bridges_XP12-Mesh` with the standard X-Plane 12 mesh. Set the other one to `SCENERY_PACK_DISABLED` in `scenery_packs.ini`. With the wrong variant, traffic does not line up with the bridges.
 
 !!! warning "Pro: run the bundled Linux script, do not build the links by hand"
 
@@ -70,8 +76,6 @@ One choice concerns Ortho4XP users directly. For Europe, the bridge layer ships 
     ```
 
     Without it the log fills with `Failed to find resource 'simheaven/forests/….for'` — an error message, not an aborted load. Copying the `1200 forests` folder instead works but wastes disk space and goes stale on X-Plane updates.
-
-Pro and the free line are mutually exclusive: run one or the other per continent, never both. Both place their objects from the same OSM base, so having both active duplicates them.
 
 ## Freeware and Shareware
 
