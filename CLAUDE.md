@@ -7,6 +7,8 @@ Guidance for Claude Code when working in this repository.
 - **Dev-Server:** `./serve_dev.sh` — schneller Review-Build (ohne Social Cards/Git-Daten) + PHP-Server mit Videos vom Share; `mkdocs serve` für Livereload beim Schreiben
 - **Site bauen:** `mkdocs build` (Output: `site/`)
 - **Deploy:** `./update_emvisio.sh <hostname>` — Dry Run mit `--dry`
+- **Live-Seite prüfen:** nur mit `./smoke_test.sh` oder einzelnen Seitenaufrufen in Chrome, in normalem Lesetempo. Keine `curl`-Schleifen und keine Massenabfragen per Skript: Der Server sperrt sonst die IP. Viele Seiten oder Links am lokalen Build prüfen
+- **Bei 403 oder verweigerter Verbindung sofort aufhören:** nicht wiederholen, nicht umgehen (andere Kennung, IP, Proxy). Dem Nutzer melden und das Ende der Sperre abwarten; Entsperren nur auf dessen Ansage
 - **llms.txt:** `python3 scripts/generate_llms.py --check` — aus EN-Nav + Frontmatter erzeugen (läuft im Deploy automatisch)
 - **Python-Abhängigkeiten:** `pip install -r requirements.txt`
 
