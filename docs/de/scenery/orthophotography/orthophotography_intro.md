@@ -95,7 +95,7 @@ Die Wahl des geeigneten Systems hängt maßgeblich vom individuellen Flugverhalt
 | Thema | Seite | Schwerpunkt |
 |---|---|---|
 | Szenerie-Komponenten | [Wie X-Plane die Welt aufbaut](../aufbau_quellen/scenery_components.md) | Mesh, Ortho, Autogen und ihr Zusammenspiel |
-| Szenerie-Quellen | [Szenerien](../aufbau_quellen/scenery_sources.md) | SimHeaven, Freeware und Payware |
+| Szenerie-Quellen | [Szenerien](../aufbau_quellen/scenery_sources.md) | Standard-Szenerien, Freeware und Payware |
 | GPU & VRAM | [GPU & VRAM](../../fundamentals/performance/gpu_vram.md) | VRAM-Auswirkungen von Ortho-Texturen |
 | Dateisystem | [Dateisystem](../../linux/optimizations/filesystem.md) | Speicher und I/O für Ortho-Daten |
 | XOrganizer | [XOrganizer](../../addon/tools/xorganizer.md) | Szenerie-Verwaltung und scenery_packs.ini-Editor |

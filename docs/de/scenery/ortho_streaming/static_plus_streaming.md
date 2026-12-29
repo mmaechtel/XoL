@@ -22,7 +22,7 @@ Eigene Ortho4XP-Kacheln lassen sich auf zwei Wegen nutzen. Fertige Kacheln mit e
 Für die bevorzugten Fluggebiete werden zunächst Ortho4XP-Kacheln generiert. Empfohlene Einstellungen:
 
 - **Zoomstufe 17–19** für maximale Qualität
-- **Overlays aktivieren**, sofern nicht [SimHeaven](../aufbau_quellen/scenery_sources.md) verwendet wird
+- **Overlays aktivieren**, sofern nicht [SimHeaven](../autogen/simheaven_xworld.md) verwendet wird
 - Als Bildquelle stehen u. a. **Bing** und **Google** zur Verfügung
 
 ### 2. scenery_packs.ini konfigurieren

@@ -159,6 +159,7 @@ plugins:
                     - Statisch + Streaming: de/scenery/ortho_streaming/static_plus_streaming.md
                 - Autogen:
                     - de/scenery/autogen/index.md
+                    - SimHeaven X-World: de/scenery/autogen/simheaven_xworld.md
                     - OSM Offshore Oil Rigs: de/scenery/autogen/osm_offshore_oil_rigs.md
             - Addons:
                 - de/addon/index.md
@@ -333,6 +334,7 @@ plugins:
                     - Static + Streaming: en/scenery/ortho_streaming/static_plus_streaming.md
                 - Autogen:
                     - en/scenery/autogen/index.md
+                    - SimHeaven X-World: en/scenery/autogen/simheaven_xworld.md
                     - OSM Offshore Oil Rigs: en/scenery/autogen/osm_offshore_oil_rigs.md
             - Addons:
                 - en/addon/index.md

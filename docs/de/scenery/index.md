@@ -9,6 +9,6 @@ X-Planes Szenerie baut auf drei Schichten — Mesh, Orthofotos und Autogen —, 
 - **[Aufbau & Quellen](aufbau_quellen/index.md)** — Komponenten, Ladereihenfolge und Szenerien-Optionen
 - **[Orthofotografie](orthophotography/index.md)** — Statische Ortho-Kacheln mit Ortho4XP
 - **[Ortho-Streaming](ortho_streaming/index.md)** — Welcher Streamer passt: Schnellauswahl, Vergleich und Anleitungen
-- **[Autogen](autogen/index.md)** — Offshore-Ölplattformen als Heliports
+- **[Autogen](autogen/index.md)** — SimHeaven X-World, Offshore-Ölplattformen
 - **[Szenerie-Plugins](../addon/scenery_addons/index.md)** — XRoad, AEP, NOAA Weather, XP SnowState, LST
 - **[XOrganizer](../addon/tools/xorganizer.md)** — Szenerie-Verwaltung und scenery_packs.ini-Editor

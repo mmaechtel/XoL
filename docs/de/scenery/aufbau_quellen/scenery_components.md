@@ -49,8 +49,8 @@ Mehrere Add-ons erweitern die Standard-Szenerieschichten:
 
 - **[Ortho4XP](../orthophotography/ortho4xp.md)** — generiert hochauflösende Ortho-Kacheln offline aus Satellitenbildern
 - **[Ortho-Streaming](../ortho_streaming/index.md)** — lädt Satellitenbilder bei Bedarf, ohne Vorabgenerierung
-- **[Custom Sceneries](../../glossary.md#custom-scenery)** — höher aufgelöste Meshes oder regionale Autogen-Objekte (z. B. SimHeaven X-World)
-- **Autogen-Bibliotheken** — zusätzliche Objektsets für vielfältigere Gebäude- und Vegetationsplatzierung
+- **[Custom Sceneries](../../glossary.md#custom-scenery)** — Flughäfen, Landmarks und höher aufgelöste Meshes
+- **[Autogen-Pakete](../autogen/index.md)** — zusätzliche Gebäude, Vegetation und Straßen, z. B. [SimHeaven X-World](../autogen/simheaven_xworld.md)
 
 ---
 
@@ -65,7 +65,7 @@ Die Landschaften in X-Plane entstehen durch das Zusammenspiel verschiedener Komp
 | 6 (oben) | Custom Sceneries & Landmarks | Detaillierte Flughäfen, Landmarken | `Aerosoft_EDDF_Frankfurt_3_Scenery` |
 | 5 | [Global Airports](../../glossary.md#global-airports) | Standard-Flughäfen (X-Plane Gateway) | `*GLOBAL_AIRPORTS*` |
 | 4 | Spezielle Objekte | Funkmasten, Windräder | `world_wind_turbines` |
-| 3 | Autogen & Bibliotheken | 3D-Objekte (Gebäude, Bäume, Fahrzeuge) | `simHeaven_X-World_Europe-6-scenery` |
+| 3 | Autogen & Libraries | 3D-Objekte (Gebäude, Bäume, Fahrzeuge) | `simHeaven_X-WORLD-Pro_Europe-09-scenery` |
 | 2 | Ortho-Szenerien | Satellitenbilder auf dem Mesh | `z_ortho_California` |
 | 1 (unten) | Mesh-Dateien | 3D-Geländestruktur (Höhen, Täler) | `HD_Mesh_Scenery` |
 
@@ -95,15 +95,24 @@ SCENERY_PACK Custom Scenery/Usa_Radio_Masts_01/
 SCENERY_PACK Custom Scenery/Usa_TV_Masts_0/
 SCENERY_PACK Custom Scenery/world_wind_turbines/
 
-# SimHeaven X-World (Autogen)
-SCENERY_PACK Custom Scenery/simHeaven_X-World_Europe-1-vfr/
-SCENERY_PACK Custom Scenery/simHeaven_X-World_Europe-2-regions/
-SCENERY_PACK Custom Scenery/simHeaven_X-World_Europe-3-details/
-SCENERY_PACK Custom Scenery/simHeaven_X-World_Europe-4-extras/
-SCENERY_PACK Custom Scenery/simHeaven_X-World_Europe-5-footprints/
-SCENERY_PACK Custom Scenery/simHeaven_X-World_Europe-6-scenery/
-SCENERY_PACK Custom Scenery/simHeaven_X-World_Europe-7-forests/
-SCENERY_PACK Custom Scenery/simHeaven_X-World_Europe-8-network/
+# SimHeaven X-World Pro (Autogen)
+SCENERY_PACK Custom Scenery/simHeaven_X-WORLD-Pro_Europe-01-bridges_O4XP-Mesh/
+SCENERY_PACK_DISABLED Custom Scenery/simHeaven_X-WORLD-Pro_Europe-01-bridges_XP12-Mesh/
+SCENERY_PACK Custom Scenery/simHeaven_X-WORLD-Pro_Europe-02-fountains/
+SCENERY_PACK Custom Scenery/simHeaven_X-WORLD-Pro_Europe-03-vfr/
+SCENERY_PACK Custom Scenery/simHeaven_X-WORLD-Pro_Europe-04-regions/
+SCENERY_PACK Custom Scenery/simHeaven_X-WORLD-Pro_Europe-05-details/
+SCENERY_PACK Custom Scenery/simHeaven_X-WORLD-Pro_Europe-06-extras1/
+SCENERY_PACK Custom Scenery/simHeaven_X-WORLD-Pro_Europe-07-extras2/
+SCENERY_PACK Custom Scenery/simHeaven_X-WORLD-Pro_Europe-08-footprints/
+SCENERY_PACK Custom Scenery/simHeaven_X-WORLD-Pro_Europe-09-scenery/
+SCENERY_PACK Custom Scenery/simHeaven_X-WORLD-Pro_Europe-10-forests/
+SCENERY_PACK Custom Scenery/simHeaven_X-WORLD-Pro_Europe-11-net1-aerials/
+SCENERY_PACK Custom Scenery/simHeaven_X-WORLD-Pro_Europe-12-net2-ships/
+SCENERY_PACK Custom Scenery/simHeaven_X-WORLD-Pro_Europe-13-net3-roads/
+
+# Libraries
+SCENERY_PACK Custom Scenery/simHeaven_X-WORLD-Pro_Library/
 
 # Ortho-Szenerien
 SCENERY_PACK Custom Scenery/z_ortho_California/
@@ -119,6 +128,8 @@ SCENERY_PACK Custom Scenery/KDEN-Denver International Airport_Mesh/
 SCENERY_PACK Custom Scenery/SFD_EDDM_Munich_2_Mesh/
 ```
 
+Von den beiden Brücken-Layern darf nur einer aktiv sein; welcher, hängt vom Mesh ab, siehe [SimHeaven X-World](../autogen/simheaven_xworld.md#x-world-pro).
+
 !!! tip "Pflege der scenery_packs.ini"
     - **Tools nutzen** — Programme wie **[XOrganizer](../../addon/tools/xorganizer.md)** können die Reihenfolge automatisch optimieren und Konflikte erkennen.
     - **Backup erstellen** vor Änderungen an der `scenery_packs.ini`, um Fehler rückgängig machen zu können.
@@ -131,7 +142,7 @@ SCENERY_PACK Custom Scenery/SFD_EDDM_Munich_2_Mesh/
 
 | Thema | Seite | Schwerpunkt |
 |---|---|---|
-| Szenerie-Quellen | [Szenerien](scenery_sources.md) | Standard-Szenerien, SimHeaven, Freeware und Payware |
+| Szenerie-Quellen | [Szenerien](scenery_sources.md) | Standard-Szenerien, Freeware und Payware |
 | Orthofotografie | [Konzepte & Methoden](../orthophotography/orthophotography_intro.md) | Statische vs. Streaming-Ansätze für Ortho-Texturen |
 | Ortho-Streaming | [Ortho-Streaming unter Linux](../ortho_streaming/index.md) | Die Streamer im Überblick |
 | XOrganizer | [XOrganizer](../../addon/tools/xorganizer.md) | Szenerie-Verwaltung und Ladereihenfolge-Optimierung |

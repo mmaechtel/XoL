@@ -22,7 +22,7 @@ There are two ways to use your own Ortho4XP tiles. Finished tiles with their own
 First, generate Ortho4XP tiles for your preferred flight areas. Recommended settings:
 
 - **Zoom level 17–19** for maximum quality
-- **Enable overlays** unless [SimHeaven](../aufbau_quellen/scenery_sources.md) is used
+- **Enable overlays** unless [SimHeaven](../autogen/simheaven_xworld.md) is used
 - Image sources include **Bing** and **Google**
 
 ### 2. Configure scenery_packs.ini

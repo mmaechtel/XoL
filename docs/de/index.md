@@ -37,6 +37,7 @@ Diese Dokumentation ist ein offenes Projekt. Verbesserungen oder Ergänzungen k�
 
 ### 2026-12-29
 
+- Neue Seite: [SimHeaven X-World](scenery/autogen/simheaven_xworld.md) beschreibt die kostenlosen Pakete, X-World Pro und die Installation unter Linux; das `scenery_packs.ini`-Beispiel in [Komponenten](scenery/aufbau_quellen/scenery_components.md) zeigt jetzt die Pro-Layer
 - Neue Seite: [XPAIS-Traffic](addon/traffic/xpais_traffic.md) zeigt echten Schiffsverkehr; die Seite zu XPAIS Marine Traffic entfällt, weil es das Plugin nicht mehr gibt
 - Neue Seite: [Ortho-Streaming unter Linux](scenery/ortho_streaming/index.md) hilft bei der Wahl des Streamers, mit Schnellauswahl und Vergleichstabelle
 - Neue Seite: [OrthoStudio XP](scenery/ortho_streaming/orthostudio_xp.md) streamt Orthofotos ohne FUSE und kann auch feste Kacheln bauen

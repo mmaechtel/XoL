@@ -101,7 +101,8 @@
 
 ### Autogen
 
-- [Autogen Scenery Packages for X-Plane](https://xol.emvisio.de/en/scenery/autogen/index.html): Autogen scenery packages for X-Plane on Linux: worldwide offshore oil platforms as heliports, based on OpenStreetMap data.
+- [Autogen Scenery Packages for X-Plane](https://xol.emvisio.de/en/scenery/autogen/index.html): Autogen scenery packages for X-Plane on Linux: SimHeaven X-World and worldwide offshore oil platforms as heliports.
+- [SimHeaven X-World](https://xol.emvisio.de/en/scenery/autogen/simheaven_xworld.html): SimHeaven X-World adds buildings, vegetation, and roads from OpenStreetMap data to X-Plane: free packages, X-World Pro, and installation on Linux.
 - [OSM Offshore Oil Rigs](https://xol.emvisio.de/en/scenery/autogen/osm_offshore_oil_rigs.html): OSM Offshore Oil Rigs places worldwide offshore oil platforms as heliports in X-Plane using OpenStreetMap position data.
 
 ## Addons
