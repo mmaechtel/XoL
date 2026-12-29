@@ -179,6 +179,7 @@ plugins:
                     - SGES: de/addon/flylua_scripts/sges.md
                     - X-ProTurb: de/addon/flylua_scripts/xproturb.md
                     - AutoHaze: de/addon/flylua_scripts/autohaze.md
+                    - Bird World: de/addon/flylua_scripts/bird_world.md
                 - ToLiss-Ökosystem:
                     - de/addon/toliss/index.md
                     - Skripte & Plugins: de/addon/toliss/toliss_ecosystem.md
@@ -356,6 +357,7 @@ plugins:
                     - SGES: en/addon/flylua_scripts/sges.md
                     - X-ProTurb: en/addon/flylua_scripts/xproturb.md
                     - AutoHaze: en/addon/flylua_scripts/autohaze.md
+                    - Bird World: en/addon/flylua_scripts/bird_world.md
                 - ToLiss Ecosystem:
                     - en/addon/toliss/index.md
                     - Scripts & Plugins: en/addon/toliss/toliss_ecosystem.md
