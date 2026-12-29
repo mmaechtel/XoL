@@ -25,14 +25,12 @@ Für die bevorzugten Fluggebiete werden zunächst Ortho4XP-Kacheln generiert. Em
 
 ### 2. scenery_packs.ini konfigurieren
 
-Die korrekte Reihenfolge in der `scenery_packs.ini` ist entscheidend — die Ortho4XP-Kacheln müssen **vor** den Streaming-Einträgen stehen, damit sie Vorrang erhalten. Das folgende Beispiel zeigt die Konfiguration am Beispiel von AutoOrtho (bei anderen Streaming-Lösungen sind die Verzeichnisnamen entsprechend anzupassen):
+Die korrekte Reihenfolge in der `scenery_packs.ini` ist entscheidend — die Ortho4XP-Kacheln müssen **vor** den Streaming-Einträgen stehen, damit sie Vorrang erhalten. Das folgende Beispiel zeigt die Konfiguration am Beispiel von AutoOrtho (beim X-Plane-11-Set heißt der Ordner `z_ao_stream_xp11`, bei anderen Streaming-Lösungen sind die Verzeichnisnamen entsprechend anzupassen):
 
 ```
-SCENERY_PACK Custom Scenery/yAutoOrtho_Overlays/
 SCENERY_PACK Custom Scenery/zOrtho4XP_+47+011/
 SCENERY_PACK Custom Scenery/zOrtho4XP_+48+011/
-SCENERY_PACK Custom Scenery/z_ao_eur/
-SCENERY_PACK Custom Scenery/z_autoortho/
+SCENERY_PACK Custom Scenery/z_ao_stream_xp12/
 ```
 
 ## Empfohlene Abdeckungsstrategie
@@ -84,22 +82,17 @@ Ortho4XP erzeugt pro Kachel (z. B. `zOrtho4XP_+51+00`) drei Verzeichnisse: `Eart
 Daher werden die Inhalte aller Kacheln in einem einzigen Verzeichnis konsolidiert:
 
 ```
-Custom Scenery/z_autoortho/scenery/aa_zortho4xp_meshes/
+Custom Scenery/z_autoortho/scenery/zortho4xp_meshes/
 ```
 
-- Das Präfix `aa_` stellt sicher, dass das Verzeichnis vor den `ao_`-Verzeichnissen gelesen wird
-- Bei Namenskonflikten können Dateien bedenkenlos überschrieben werden (identische Masken)
+AutoOrtho mountet dieses Verzeichnis beim Start als `Custom Scenery/zortho4xp_meshes`. Die Dokumentation des Forks sieht eigene Szenerie an dieser Stelle als Funktion für Experten. Namenskonflikte beim Kopieren können bedenkenlos überschrieben werden (identische Masken).
 
-Die `scenery_packs.ini` wird entsprechend angepasst:
+In der `scenery_packs.ini` muss der Eintrag über der Streaming-Szenerie stehen, damit die Ortho4XP-Meshes Vorrang haben:
 
 ```
-SCENERY_PACK Custom Scenery/yAutoOrtho_Overlays/
-SCENERY_PACK Custom Scenery/z_autoortho/scenery/aa_zortho4xp_meshes/
-SCENERY_PACK Custom Scenery/z_ao_eur/
-SCENERY_PACK Custom Scenery/z_autoortho/
+SCENERY_PACK Custom Scenery/zortho4xp_meshes/
+SCENERY_PACK Custom Scenery/z_ao_stream_xp12/
 ```
-
-Das `aa_`-Verzeichnis muss **vor** den `ao_`-Verzeichnissen stehen, damit die Ortho4XP-Meshes Vorrang erhalten.
 
 ## Mesh-Auflösung mit LiDAR-Daten erhöhen
 

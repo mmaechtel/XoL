@@ -48,7 +48,7 @@ Each layer depends on the one below it. Orthos need the mesh to be projected cor
 Several add-ons extend the default scenery layers:
 
 - **[Ortho4XP](../orthophotography/ortho4xp.md)** — generates high-resolution ortho tiles offline from satellite imagery
-- **[Ortho Streaming](../orthophotography/orthophotography_intro.md#ortho-streaming)** — AutoOrtho, XEarthLayer, and XPME stream satellite imagery on demand, no pre-generation needed
+- **[Ortho Streaming](../orthophotography/orthophotography_intro.md#ortho-streaming)** — AutoOrtho, XEarthLayer, XPME, and OrthoStudio XP stream satellite imagery on demand, no pre-generation needed
 - **[Custom Sceneries](../../glossary.md#custom-scenery)** — higher-resolution meshes or regional autogen objects (e.g., SimHeaven X-World)
 - **Autogen Libraries** — additional object sets for more varied building and vegetation placement
 

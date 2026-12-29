@@ -16,7 +16,7 @@ The chapter [CPU & RAM](cpu_ram.md) describes how X-Plane uses its cores and how
 
 ## Architecture: From Streaming Tool to VRAM
 
-All common ortho streaming solutions — [AutoOrtho](../../glossary.md#autoortho), XPME, XEarthLayer — follow the same architectural principle:
+The FUSE-based ortho streaming solutions [AutoOrtho](../../glossary.md#autoortho), XPME, and XEarthLayer follow the same architectural principle:
 
 ```
 Streaming Tool                     X-Plane

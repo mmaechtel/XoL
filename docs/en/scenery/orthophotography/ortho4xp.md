@@ -563,7 +563,8 @@ In case of problems:
 |---|---|---|
 | AutoOrtho | [AutoOrtho](../ortho_streaming/autoortho.md) | Streaming alternative to static generation |
 | XEarthLayer | [XEarthLayer](../ortho_streaming/xearthlayer.md) | Rust-based streaming alternative |
-| XPME | [XPME](../ortho_streaming/xpme.md) | Closed-source freemium streaming, conflicts with Ortho4XP tiles |
+| XPME | [XPME](../ortho_streaming/xpme.md) | Closed-source freemium streaming |
+| OrthoStudio XP | [OrthoStudio XP](../ortho_streaming/orthostudio_xp.md) | Streaming without FUSE, builds and imports tiles |
 | How Streaming Works | [How Ortho Streaming Works](../ortho_streaming/how_streaming_works.md) | What the streaming layer contributes at runtime |
 | Static + Streaming | [Static + Streaming](../ortho_streaming/static_plus_streaming.md) | Combining Ortho4XP with streaming solutions |
 | Scenery Components | [How X-Plane Builds the World](../aufbau_quellen/scenery_components.md) | scenery_packs.ini load order |

@@ -155,6 +155,7 @@ plugins:
                     - AutoOrtho: de/scenery/ortho_streaming/autoortho.md
                     - XEarthLayer: de/scenery/ortho_streaming/xearthlayer.md
                     - XPME: de/scenery/ortho_streaming/xpme.md
+                    - OrthoStudio XP: de/scenery/ortho_streaming/orthostudio_xp.md
                     - Statisch + Streaming: de/scenery/ortho_streaming/static_plus_streaming.md
                 - Autogen:
                     - de/scenery/autogen/index.md
@@ -330,6 +331,7 @@ plugins:
                     - AutoOrtho: en/scenery/ortho_streaming/autoortho.md
                     - XEarthLayer: en/scenery/ortho_streaming/xearthlayer.md
                     - XPME: en/scenery/ortho_streaming/xpme.md
+                    - OrthoStudio XP: en/scenery/ortho_streaming/orthostudio_xp.md
                     - Static + Streaming: en/scenery/ortho_streaming/static_plus_streaming.md
                 - Autogen:
                     - en/scenery/autogen/index.md

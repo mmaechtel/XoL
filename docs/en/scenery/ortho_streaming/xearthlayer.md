@@ -212,12 +212,12 @@ If prefetch costs frame rate, `capacity_share` is lowered. The older key `thread
 | Programming language | Rust (+ optional GPU compute shaders) | Python + native C pipeline |
 | DDS compression | ISPC SIMD (default) or GPU-accelerated | C-based with dedicated decode pool |
 | Prefetch strategy | Speed-scaled box ahead of the aircraft, separate prefetch lane | Position-based, optionally along the SimBrief route |
-| Cache eviction | Automatic (older tiles removed) | Automatic (older tiles removed) |
+| Cache eviction | Automatic (older tiles removed) | Automatic (map downloads are kept) |
 | X-Plane 12 features | Regional mesh and terrain packages (generated with OXO), plus generated night lighting | Yes (seasons built-in) |
 | Platform | Linux, macOS (Apple Silicon) | Windows, Linux, macOS (Apple Silicon) |
 | Simulator | X-Plane 12 (X-Plane 11 untested) | X-Plane 11.50+ and 12 |
-| Installation | `.deb`/`.rpm`/tarball, Arch PKGBUILD, or from source | Binary installer or Python |
-| Regional packages | Integrated package manager (TUI and CLI) | Integrated overlay downloads |
+| Installation | `.deb`/`.rpm`/tarball, Arch PKGBUILD, or from source | Release download (Linux: tarball) or from source |
+| Regional packages | Integrated package manager (TUI and CLI) | Scenery tiles load in flight or via the map |
 | GUI | CLI with live dashboard and package manager TUI | GUI with configuration panels |
 
 XEarthLayer is aimed at Linux users seeking maximum streaming performance through GPU offloading, a prefetch lane that never blocks X-Plane, and generated night lighting. AutoOrtho offers broader platform support including Windows and an easier GUI-based setup.

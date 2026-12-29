@@ -27,23 +27,25 @@ Bei diesem Ansatz werden Orthofoto-Kacheln vor dem Flug vollständig heruntergel
 
 ### Ortho-Streaming
 
-Bei diesem Ansatz werden Orthofoto-Texturen erst zur Laufzeit bei Bedarf von Kartenservern heruntergeladen und über ein virtuelles Dateisystem ([FUSE](../ortho_streaming/how_streaming_works.md)) an X-Plane ausgeliefert. Einmal geladene Kacheln werden in einem lokalen Cache gespeichert; wird das konfigurierte Limit erreicht, werden ältere Kacheln automatisch entfernt. Dieser Ansatz erfordert eine stabile Internetverbindung, ermöglicht aber spontanes Fliegen ohne Vorabgenerierung.
+Bei diesem Ansatz werden Orthofoto-Texturen erst zur Laufzeit bei Bedarf von Kartenservern heruntergeladen und an X-Plane ausgeliefert, meist über ein virtuelles Dateisystem ([FUSE](../ortho_streaming/how_streaming_works.md)). Einmal geladene Kacheln werden in einem lokalen Cache gespeichert; wird das konfigurierte Limit erreicht, werden ältere Kacheln automatisch entfernt. Dieser Ansatz erfordert eine stabile Internetverbindung, ermöglicht aber spontanes Fliegen ohne Vorabgenerierung.
 
-- **[AutoOrtho](../ortho_streaming/autoortho.md)**: Die erste und am weitesten verbreitete Streaming-Lösung für X-Plane. Der aktive [ProgrammingDinosaur Fork](https://github.com/ProgrammingDinosaur/autoortho4xplane) (Version 2.0) bietet eine C-Pipeline für schnelleres Laden, eine moderne GUI und unterstützt Windows, Linux und macOS.
+- **[AutoOrtho](../ortho_streaming/autoortho.md)**: Die erste und am weitesten verbreitete Streaming-Lösung für X-Plane. Der aktive [ProgrammingDinosaur Fork](https://github.com/ProgrammingDinosaur/autoortho4xplane) läuft unter Linux, Windows und macOS, wird über eine GUI eingerichtet und bringt ein eigenes Szenerie-Set für X-Plane 12 mit.
 
-- **[XEarthLayer](../ortho_streaming/xearthlayer.md)**: Eine in Rust geschriebene Alternative mit adaptivem Prefetching, das zwischen bodennahem Ring-Prefetch und Reiseflug-Vorhersage umschaltet. Derzeit nur für Linux und X-Plane 12 verfügbar.
+- **[XEarthLayer](../ortho_streaming/xearthlayer.md)**: Eine in Rust geschriebene Alternative für Linux und macOS, die das Gebiet um das Flugzeug vorlädt. Bedient wird sie im Terminal.
 
-- **[X-Plane Map Enhancement](https://github.com/derekhe/xplane-map-enhancement-release)** (XPME): Eine Streaming-Lösung mit eigener Benutzeroberfläche, die Satellitenbilder direkt auf das Terrain projiziert. Verfügbar für Windows, macOS und Linux (.deb und AppImage).
+- **[XPME](../ortho_streaming/xpme.md)** (X-Plane Map Enhancement): Eine Closed-Source-Lösung mit eigener Benutzeroberfläche. Hochauflösende Texturen setzen eine kostenpflichtige Lizenz voraus. Verfügbar für Windows, macOS und Linux.
+
+- **[OrthoStudio XP](../ortho_streaming/orthostudio_xp.md)**: Kostenlose App für Linux, Windows und macOS, die ohne FUSE auskommt. Sie schreibt die Texturen im Voraus auf die Platte und kann auch feste Kacheln bauen.
 
 ### Einordnung in der scenery_packs.ini
 
-Alle drei Streaming-Lösungen haben eine Gemeinsamkeit: Ihre Einträge gehören in der `scenery_packs.ini` **ganz nach unten**.
+Die Streaming-Lösungen haben eine Gemeinsamkeit: Ihre Einträge gehören in der `scenery_packs.ini` **ganz nach unten**.
 
 Der Grund liegt in der Prioritätenlogik von X-Plane. Einträge weiter oben in der Datei haben höhere Priorität und werden bevorzugt geladen. Lokale Szenerien — seien es Custom Airports, SimHeaven-Autogen oder lokale Ortho4XP-Kacheln — stehen weiter oben und werden daher immer zuerst verwendet. Nur wenn für einen bestimmten Bereich keine lokale Szenerie existiert, fällt X-Plane auf die weiter unten stehenden Streaming-Einträge zurück und lädt die Satellitenbilder aus dem Internet.
 
 Dieses Fallback-Prinzip hat einen entscheidenden Vorteil: Lokale Kacheln, die man aufwendig in hoher Auflösung generiert hat, werden nie von gestreamten Bildern überschrieben. Gleichzeitig erhält man eine weltweite Abdeckung für alle Gebiete, für die keine lokalen Daten vorhanden sind.
 
-Das folgende Beispiel zeigt eine typische `scenery_packs.ini` am Beispiel von AutoOrtho für Europa:
+Das folgende Beispiel zeigt eine typische `scenery_packs.ini` am Beispiel von AutoOrtho:
 
 ```ini
 # Custom Airports und Landmarks
@@ -65,9 +67,7 @@ SCENERY_PACK Custom Scenery/zOrtho4XP_+47+011/
 SCENERY_PACK Custom Scenery/SFD_EDDM_Munich_2_Mesh/
 
 # Ortho-Streaming (ganz unten — Fallback für fehlende lokale Daten)
-SCENERY_PACK Custom Scenery/yAutoOrtho_Overlays/
-SCENERY_PACK Custom Scenery/z_ao_eur/
-SCENERY_PACK Custom Scenery/z_autoortho/
+SCENERY_PACK Custom Scenery/z_ao_stream_xp12/
 ```
 
 Bei **XEarthLayer** werden die regionalen Pakete über die CLI installiert (`xearthlayer packages install eu`). Installierte Ortho-Pakete erscheinen als ein zusammengefasster Eintrag (`zzXEL_ortho`) am Ende der Datei. Die Zeile `yzXEL_overlay` darüber gibt es nur, wenn Overlays installiert und aktiv sind:

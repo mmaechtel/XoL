@@ -212,12 +212,12 @@ Kostet der Prefetch Framerate, wird `capacity_share` gesenkt. Der ältere Schlü
 | Programmiersprache | Rust (+ optionale GPU Compute Shaders) | Python + native C-Pipeline |
 | DDS-Komprimierung | ISPC SIMD (Standard) oder GPU-beschleunigt | C-basiert mit dediziertem Decode-Pool |
 | Prefetch-Strategie | Geschwindigkeitsskalierte Box vor dem Flugzeug, eigene Prefetch-Spur | Positionsbasiert, optional entlang der SimBrief-Route |
-| Cache-Eviction | Automatisch (ältere Kacheln werden entfernt) | Automatisch (ältere Kacheln werden entfernt) |
+| Cache-Eviction | Automatisch (ältere Kacheln werden entfernt) | Automatisch (Karten-Downloads bleiben erhalten) |
 | X-Plane 12 Features | Regionale Mesh- und Terrain-Pakete (mit OXO erzeugt) sowie generierte Nachtbeleuchtung | Ja (Seasons integriert) |
 | Plattform | Linux, macOS (Apple Silicon) | Windows, Linux, macOS (Apple Silicon) |
 | Simulator | X-Plane 12 (X-Plane 11 ungetestet) | X-Plane 11.50+ und 12 |
-| Installation | `.deb`/`.rpm`/Tarball, Arch-PKGBUILD oder aus Quellcode | Binary-Installer oder Python |
-| Regionale Pakete | Integrierter Paketmanager (TUI und CLI) | Integrierte Overlay-Downloads |
+| Installation | `.deb`/`.rpm`/Tarball, Arch-PKGBUILD oder aus Quellcode | Release-Download (Linux: Tarball) oder aus Quellcode |
+| Regionale Pakete | Integrierter Paketmanager (TUI und CLI) | Szenerie-Kacheln laden im Flug oder über die Karte |
 | GUI | CLI mit Live-Dashboard und Paketmanager-TUI | GUI mit Konfigurationspanels |
 
 XEarthLayer richtet sich an Linux-Nutzer, die maximale Streaming-Performance durch GPU-Offloading, eine Prefetch-Spur, die X-Plane nie blockiert, und generierte Nachtbeleuchtung suchen. AutoOrtho bietet breitere Plattformunterstützung einschließlich Windows und eine einfachere GUI-basierte Einrichtung.

@@ -4,40 +4,41 @@ description: "XPME streams satellite imagery into X-Plane 12 via a mounted virtu
 ---
 # XPME (X-Plane Map Enhancement)
 
-**X-Plane Map Enhancement (XPME)** is a third streaming solution alongside [AutoOrtho](autoortho.md) and [XEarthLayer](xearthlayer.md). It loads satellite imagery at runtime and substitutes it for X-Plane's ground textures, so it fills the same role as the two established tools: global [orthophoto](../../glossary.md#orthophotos) coverage without generating tiles offline beforehand. The developer is `derekhe`, and the documentation and order form are hosted on `aiflygo.com`; the application is closed source, and GitHub is used only to host release binaries.
+**X-Plane Map Enhancement (XPME)** is a third streaming solution alongside [AutoOrtho](autoortho.md) and [XEarthLayer](xearthlayer.md). It loads [orthophoto](../../glossary.md#orthophotos) textures while you fly, so no tiles have to be generated beforehand. The developer is `derekhe`, and the documentation and order form are hosted on `aiflygo.com`. The application is closed source; GitHub is used for release binaries and the issue tracker.
 
-XPME is one product family covering two simulators — Microsoft Flight Simulator and X-Plane. Only the X-Plane side is relevant here, and it has its own documentation, its own base packages, and its own license.
+XPME also exists for Microsoft Flight Simulator. This page covers only the X-Plane side, which has its own documentation, base packages, and license.
 
-The decisive difference from the alternatives is the licensing model. XPME is freemium: the free tier is usable but capped, and the features most people associate with ortho streaming — high-resolution ground textures and preloading — sit behind a paid subscription. AutoOrtho and XEarthLayer are free and open source. That is not a verdict on quality, but it is the first thing to weigh before investing setup time.
+Unlike AutoOrtho and XEarthLayer, XPME is freemium. The free tier works but is capped; high-resolution ground textures and preloading need a paid Pro license. Weigh that before investing setup time.
 
-!!! warning "Pro Is a Subscription, Not a Purchase"
-    The order form at `k.aiflygo.com/purchase` prices the X-Plane 12 license at **$5 for 30 days** and **$40 for 365 days**. The form builds its price display dynamically, so confirm the current figures there before paying. There is no perpetual license.
+!!! warning "Pro Is a Time-Limited License"
+    The order form at `k.aiflygo.com/purchase` prices the X-Plane 12 license at **$5 for 30 days** and **$40 for 365 days**. The form builds its price display dynamically, so confirm the current figures there before paying. It is a one-time purchase for the chosen duration, without a subscription or automatic renewal. There is no perpetual license.
 
-    One license is valid for exactly one PC and is bound to the hardware — changing the CPU or disk, or reinstalling the system, can invalidate it. The vendor states that a license can be relinked to a new device using the username and email it was bought with. Commercial use is prohibited without explicit written permission. Payment runs through PayPal or Buy Me a Coffee. The license terms name a refund window: *"The refund period is 7 days after I sent out the license."*
+    One license is valid for exactly one PC and is bound to the hardware. Replacing a disk, other hardware changes, or reinstalling the system can change the device identity. The vendor states that a license can be relinked using the username and email it was bought with; the old device is then permanently blocked for this license. Commercial use is prohibited without explicit written permission. Payment runs through PayPal (card where eligible). The license terms name a refund window: *"The refund period is 7 days after I sent out the license."*
 
 ## How It Works
 
-XPME mounts a **virtual filesystem** into the X-Plane scenery tree and answers texture reads from the network instead of from disk — the same principle described under [How Ortho Streaming Works](how_streaming_works.md). The platform-specific mount layer is what the dependency list reveals: WinFSP on Windows, FUSE-T on macOS, and [FUSE](../../glossary.md#fuse-filesystem-in-userspace) 3 on Linux. Imagery is fetched, compressed to [DDS](../../glossary.md#dds-directdraw-surface), and handed to the simulator; the documentation names the DDS conversion as a main source of CPU load.
+XPME mounts a virtual filesystem into the X-Plane scenery tree and answers texture reads from the network instead of from disk, as described under [How Ortho Streaming Works](how_streaming_works.md). The mount layer is WinFSP on Windows, FUSE-T on macOS, and [FUSE](../../glossary.md#fuse-filesystem-in-userspace) 3 on Linux. Imagery is fetched, compressed to [DDS](../../glossary.md#dds-directdraw-surface), and handed to the simulator. The documentation names this processing as a main source of CPU load.
 
-Unlike AutoOrtho and XEarthLayer, XPME does not read the terrain [mesh](../../glossary.md#mesh) from X-Plane's own scenery. It ships **base packages** — regional [DSF](../../glossary.md#dsf-distribution-scenery-format)/terrain data generated with a modified [Ortho4XP](../../glossary.md#ortho4xp) fork at ZL16 — which take the same role that the DSF/TER packages take in XEarthLayer.
+For the terrain [mesh](../../glossary.md#mesh) there are two modes, and they are mutually exclusive:
 
-Base packages cannot be installed by hand. They are hosted on Cloudflare and pulled by the in-app downloader, which uses `aria2` as its transfer backend. Users behind restrictive networks are told to configure an HTTP proxy or a VPN.
+- **Regional base packages**: XPME's own [DSF](../../glossary.md#dsf-distribution-scenery-format)/terrain data per region, built with [Ortho4XP](../../glossary.md#ortho4xp) at ZL16, plus the overlays `XPME_Overlays`
+- **X-Plane Original Base Enhancement**: satellite imagery on the original X-Plane 12 terrain
 
-Map sources selectable in the interface are Bing, ArcGIS, Google, and Apple. Switching sources mid-flight is possible but does not take effect immediately — X-Plane has to reload the affected textures.
+### Cache
 
-**What is not documented**
+You can choose the folder and size of the image cache: at least 5 GB, 30 GB or more recommended. At the limit, XPME removes older unused files down to about 90 % and keeps at least 2 GB of disk space free.
 
-- **Cache architecture.** Settings expose a clearable image cache and the docs warn against slow storage, but there is no published description of cache tiers, sizing, or eviction.
-- **Imagery zoom levels.** ZL16 refers to the mesh in the base packages. No zoom level is published for the streamed imagery in either tier.
-- **What "high-resolution ground textures" means.** The Pro feature is described in marketing terms only; no resolution, no zoom level, no figures.
+### Zoom Levels
 
-Nothing here should be inferred from the behaviour of AutoOrtho or XEarthLayer — the implementations are unrelated and XPME's is not open to inspection.
+The manual names no zoom levels for the streamed imagery. In the [issue tracker](https://github.com/derekhe/xplane-map-enhancement-release/issues/340) (January 2026) the developer stated from memory: ZL16 at normal and ZL17 at high resolution, ZL18 and ZL19 at airports. This may be outdated.
 
----
+## Map Sources
 
-## Free Tier and Pro Subscription
+The free tier offers ArcGIS, Bing, and Google. Pro adds further sources such as Mapbox, custom map URLs, and a hybrid map. A second source can serve as fallback. After switching sources mid-flight, X-Plane has to reload the scenery before the change shows.
 
-The vendor FAQ is precise about the split:
+## Free Tier and Pro License
+
+The vendor describes the split as follows:
 
 | Aspect | Free | Pro |
 |---|---|---|
@@ -46,28 +47,30 @@ The vendor FAQ is precise about the split:
 | Map colour adjustment | No | Yes |
 | Preloading | No | Yes |
 | High-resolution ground textures | No | Yes |
+| Seasons and night textures | No | Yes |
+| Photogrammetry (beta) | No | Yes |
 | New features | Later | First |
 | Price | Free | $5 / 30 days, $40 / 365 days, one PC per license |
 
-Two of these matter more than the rest. **Preloading** is the vendor's own recommended remedy for the two most common complaints — blurry imagery and stuttering when tiles arrive late — and it is a Pro-only feature. **High-resolution ground textures** is the feature that makes XPME comparable to what AutoOrtho and XEarthLayer deliver for free. The free tier is therefore best understood as a functional trial of the pipeline rather than a permanent configuration.
+The vendor recommends preloading against stuttering when tiles arrive late, and it is Pro-only. Buyers are asked to test the free version first and make sure it works.
 
-Note that the money buys packaging and convenience, not the imagery: copyright to the map data belongs to the map providers, and the vendor states the tool is for entertainment use only.
+The payment is for the software's features, not the imagery. Copyright to the map data belongs to the map providers, and the vendor states that the Pro version is for entertainment purposes only.
 
 ## System Requirements
 
 | Requirement | Detail |
 |---|---|
 | Operating system | Linux x86_64 with FUSE 3 |
-| Simulator | X-Plane 12 (X-Plane 11 works for some users but is not officially supported) |
+| Simulator | X-Plane 12 (X-Plane 11 is not officially supported and only works with older base packages) |
 | Runtime | .NET 10 runtime and ASP.NET Core 10 runtime |
 | Download helper | `aria2` |
-| Storage | SSD for base packages and cache — the docs explicitly advise against HDDs and external drives |
-| Internet connection | Fast and low-latency; the client opens roughly 200 parallel connections by default |
+| Storage | SSD for base packages and cache; the docs advise against HDDs and external drives |
+| Internet connection | Fast and low-latency; by default up to 200 connections per server |
 | Memory | Generous headroom; the docs describe the tool as memory-intensive and offer a "Memory Optimization" option in the advanced settings |
 
-The .NET 10 dependency is the one worth checking before anything else. Distributions package .NET on very different schedules, and on Debian stable the `dotnet-runtime-10.0` package may not be available from the standard repositories — in that case the Microsoft package feed or a distribution backport is required.
+Check .NET 10 before anything else. Debian does not ship it, so add the [Microsoft package feed](https://learn.microsoft.com/en-us/dotnet/core/install/linux-debian) first.
 
-## Installation on Linux
+## Installation
 
 Install the dependencies first. On Debian-based systems the vendor documents this command:
 
@@ -86,21 +89,26 @@ chmod +x xplane-map-enhancement-<version>.AppImage
 ./xplane-map-enhancement-<version>.AppImage
 ```
 
-!!! warning "Linux Builds Are Release-Dependent"
-    Not every release ships Linux assets. Several releases contain only the Windows `.exe` and the macOS `.dmg`, including recent ones — the `.AppImage` and `.deb` appear in most releases but not reliably in the newest. Check the asset list of the release before downloading, and fall back to the most recent release that does include a Linux build.
+Recent releases almost always include both files, but check the asset list before downloading. Do not count on staying with an old version: builds can expire or be blocked.
 
-After the first start, open the settings and set the **base package path** on a fast SSD, then use the "Downloader" view to select and install the regions to be flown. Downloads run sequentially and can be large. The vendor documents the order in both directions: open XPME and press "Start" before launching X-Plane, and on exit close X-Plane first, then press "Stop" — which, per the vendor, ensures everything the tool did is cleaned up.
+## Usage
+
+Start XPME and press "Start" before launching X-Plane. On exit, close X-Plane first, then press "Stop".
+
+## Regional Base Packages
+
+After the first start, set the base package path on a fast SSD in the settings. Then select and install the regions you fly in the "Downloader" view. Downloads run sequentially via `aria2` and can be large.
+
+The ZIP files can also be downloaded separately ("Offline package download" in the downloader). Put them into the base package directory without unpacking them. Installation still needs internet access.
 
 ## Known Limitations on Linux
 
-Only what the vendor documents or what the release history shows:
-
-- **Irregular Linux builds.** See the warning above. There is no commitment to a Linux asset per release, so an update may mean staying on an older version for a while.
-- **Windows-centric documentation.** Setup guides, FAQ, and troubleshooting are written for Windows. WinFSP notes, NTFS requirements, antivirus exclusions, and page-file advice do not apply to Linux and have no documented Linux equivalents. The underlying point of the page-file advice does carry over: the tool needs memory headroom.
-- **Scenery conflicts.** Ortho4XP and X-Plane HD Mesh Scenery override XPME's base packages and are named as known conflicts — they have to be removed or disabled, so mixing XPME with existing [static tiles](static_plus_streaming.md) is not supported the way it is with AutoOrtho or XEarthLayer.
-- **CPU load during loading is expected.** The vendor states that X-Plane 12 is not optimized for this kind of texture substitution and that image processing plus DDS conversion is inherently expensive. Preloading with high-resolution textures enabled is explicitly called out as capable of degrading simulator performance.
-- **Base packages cannot be installed manually.** If the in-app downloader cannot reach the Cloudflare-hosted packages, the documented remedy is a proxy or VPN — there is no offline path.
-- **Reported Linux issues** in the project's own tracker include a FUSE mount option the local library rejects (`fuse: unknown option '-o max_threads=200'`) and an exit-code problem on Arch. The tracker is the most useful place to check before installing; the X-Plane forum thread blocks automated retrieval and nothing here rests on it.
+- **Windows-oriented documentation.** Linux coverage is limited to dependencies, FUSE mount options, and a few notes.
+- **FUSE mount options.** `max_threads` requires libfuse 3.12 or later. With an older library, remove unsupported options in the Advanced Settings.
+- **Overlapping scenery.** Ortho4XP tiles and HD Mesh can stay installed. Where they overlap an XPME base package, the order in `scenery_packs.ini` decides which mesh loads; two meshes cannot be combined for the same tile. The XPME packages belong at the bottom of the list, so [static tiles](static_plus_streaming.md) above them win. Disable only entries that conflict.
+- **CPU load while loading.** The vendor calls it expected behaviour. Preloading with high-resolution textures enabled can degrade simulator performance.
+- **Photogrammetry.** When the beta was introduced, the release notes said it had not been tested on Linux and might not work there.
+- **Open bug.** A December 2026 report of [random XPME tiles failing at flight load](https://github.com/derekhe/xplane-map-enhancement-release/issues/733) (`dsf_ErrCouldNotOpenFile`) was still unresolved at the end of the month.
 
 ---
 
@@ -108,24 +116,22 @@ Only what the vendor documents or what the release history shows:
 
 | Dimension | XPME | AutoOrtho | XEarthLayer |
 |---|---|---|---|
-| Source code | Closed | Open (Apache-2.0) | Open (MIT) |
-| Cost | Free tier capped, Pro subscription | Free | Free |
+| Source code | Closed | Open (Apache-2.0) | Open (GPL-3.0-or-later) |
+| Cost | Free tier capped, Pro as time-limited license | Free | Free |
 | Platform | Windows, macOS, Linux | Windows, Linux, macOS (Apple Silicon) | Linux, macOS (Apple Silicon) |
 | Mount layer | WinFSP / FUSE-T / FUSE 3 | FUSE | FUSE |
-| Terrain data | Own base packages (Ortho4XP-derived, ZL16), in-app downloader | Uses X-Plane scenery plus overlay downloads | DSF/TER packages via `xearthlayer packages install` |
-| Map sources | Bing, ArcGIS, Google, Apple (three of them in the free tier) | Bing, Google, Here, Yandex, Apple | Bing, Google, Apple, ArcGIS, MapBox, USGS |
-| Imagery zoom level | Not documented | Up to ZL18 | Provider-dependent |
-| Cache | Not documented (clearable from the UI) | Configurable size, automatic eviction | Three-tier, configurable |
+| Terrain data | Own base packages (Ortho4XP, ZL16) or the X-Plane 12 original mesh | XP12 or XP11 scenery sets, optional overlays | DSF/TER packages via `xearthlayer packages install` |
+| Map sources | ArcGIS, Bing, Google; Pro adds Mapbox, custom URLs, hybrid map and others | Bing, Google, ArcGIS, Firefly, EOX, NAIP and USGS (US), Yandex, Apple, custom map | Bing, Google, Apple, ArcGIS, MapBox, USGS |
+| Imagery zoom level | Not in the manual | Default ZL16 (18 near airports), up to ZL19 | ZL16, ZL17 near airports |
+| Cache | Configurable size, automatic cleanup | Configurable size, automatic eviction | Three-tier, configurable |
 | Configuration | [GUI](../../glossary.md#gui-graphical-user-interface) | GUI | CLI plus `config.ini` |
-| Combinable with Ortho4XP tiles | No — documented conflict | Yes | Yes |
+| Combinable with Ortho4XP tiles | Yes, load order decides | Yes | Yes |
 
 **Which system is a better fit?**
 
-- **Linux users who want maximum control**: XEarthLayer and AutoOrtho are open, free, tunable down to thread counts and cache tiers, and their behaviour can be inspected when something goes wrong. XPME offers none of that — its internals are undocumented and its Linux builds are not guaranteed per release.
+- **Linux users who want maximum control**: XEarthLayer and AutoOrtho are open source and free. XPME is closed source, and its free tier is capped.
 
-- **Users who already keep Ortho4XP tiles**: XPME is the wrong tool. Ortho4XP is a documented conflict and must be removed, whereas [combining static tiles with streaming](static_plus_streaming.md) is a supported workflow for the other two.
-
-- **Users flying several simulators**: XPME is the only one of the three that covers Microsoft Flight Simulator as well. The two sides are separate applications with separate licenses and separate base packages, so it is one vendor and one way of working rather than one installation — but it is still the only option here that spans both simulators.
+- **Users flying several simulators**: XPME also covers Microsoft Flight Simulator. The two sides are separate applications with separate licenses and base packages.
 
 ---
 
@@ -146,7 +152,9 @@ Only what the vendor documents or what the release history shows:
 
 - [X-Plane Map Enhancement Releases](https://github.com/derekhe/xplane-map-enhancement-release/releases)
 - [Download and Installation](https://www.aiflygo.com/docs/xplane-map-enhancement/download/) — AIFlyGo
+- [Feature Guide](https://www.aiflygo.com/docs/xplane-map-enhancement/features/) — AIFlyGo
 - [Software Usage and Configuration](https://www.aiflygo.com/docs/xplane-map-enhancement/usage/) — AIFlyGo
 - [FAQ Guide](https://www.aiflygo.com/docs/xplane-map-enhancement/faq/) — AIFlyGo
 - [License Terms](https://www.aiflygo.com/docs/license/) — AIFlyGo
 - [Order Form](https://k.aiflygo.com/purchase) — AIFlyGo
+- [Install .NET on Debian](https://learn.microsoft.com/en-us/dotnet/core/install/linux-debian) — Microsoft Learn

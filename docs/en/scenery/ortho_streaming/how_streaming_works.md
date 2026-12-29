@@ -167,7 +167,7 @@ FUSE has been part of the Linux kernel since 2005. No third-party driver, no ker
 | Installation | None — already in the kernel | WinFSP or Dokan installer (admin rights required) |
 | Antivirus interference | None | Windows Defender scans FUSE mounts → I/O overhead |
 | Symlinks | Native, trivial | Elevated privileges or Developer Mode required |
-| Stability | Mature, extensively tested | AutoOrtho documentation warns of "filesystem variations" and "intrusive malware detection" |
+| Stability | Mature, extensively tested | AutoOrtho documentation: filesystem variations and intrusive malware detection make it slower and harder to use |
 
 XEarthLayer is a direct consequence of this Linux advantage: its Rust implementation with async Tokio runtime uses the `fuse3` crate for clean, native FUSE 3 integration — without the abstraction layers a Windows port would require (there is none; macOS is served via macFUSE). Combined with X-Plane 12's native Vulkan renderer on Linux, the entire stack runs without compatibility layers.
 
@@ -182,9 +182,9 @@ Ortho streaming delivers satellite imagery in real time — but sometimes tiles 
 | Empty cache (first visit) | No cached tiles exist for this region. Every texture triggers a network download. | Fly the area once at cruise altitude to warm the cache. XEarthLayer supports `--airport` pre-warming. |
 | Slow or overloaded network | Map servers respond slowly, or local bandwidth is insufficient. | Check connection speed. Consider switching map providers. |
 | Settings changed | Changing zoom level or map provider means new tiles have to be downloaded. XEarthLayer keeps a separate cache per provider. | Expect slower loading after settings changes until the cache refills. |
-| Rate limiting (HTTP 429) | Map providers throttle clients that send too many requests in a short period. | Switch to a different map provider or use a VPN. AutoOrtho logs this as `HTTP 429: Too Many Requests`. |
+| Rate limiting (HTTP 429) | Map providers throttle clients that send too many requests in a short period. | Switch to a different map provider or use a VPN. |
 | High zoom level | Higher zoom means exponentially more tiles per area. ZL18 requires 4× more tiles than ZL17. | Reduce maximum zoom level if loading cannot keep up. |
-| CPU contention | DDS compression competes with X-Plane for CPU time, causing both to slow down. | Limit CPU use (XEarthLayer: `prefetch.capacity_share`, AutoOrtho: configuration). See [XEarthLayer CPU Tuning](xearthlayer.md#cpu-tuning). |
+| CPU contention | DDS compression competes with X-Plane for CPU time, causing both to slow down. | Limit CPU use (XEarthLayer: `prefetch.capacity_share`, AutoOrtho: CPU cores under **Settings → Limits**). See [XEarthLayer CPU Tuning](xearthlayer.md#cpu-tuning). |
 | Fast low-level flight | Low altitude + high speed demands more tiles per second than cruise flight at high altitude. | Expected behavior — the cache fills as you fly. Prefetching helps (especially XEarthLayer's speed-scaled adaptive prefetch). |
 | FUSE congestion | The FUSE driver limits concurrent background requests to 12 by default. At DSF boundaries, parallel tile requests hit this ceiling — additional reads block. | Raise `max_background` (XEarthLayer: `[fuse]` section; otherwise patch the FUSE userspace library) — see [FUSE Congestion Bottleneck](#fuse-congestion-bottleneck). |
 
@@ -199,6 +199,7 @@ Ortho streaming delivers satellite imagery in real time — but sometimes tiles 
 |-------|------|-------|
 | AutoOrtho | [AutoOrtho](autoortho.md) | Streaming configuration, fork features, Ortho4XP comparison |
 | XPME | [XPME](xpme.md) | Closed-source freemium alternative with its own base packages |
+| OrthoStudio XP | [OrthoStudio XP](orthostudio_xp.md) | Streaming without FUSE, with ordinary files on disk |
 | XEarthLayer | [XEarthLayer](xearthlayer.md) | Rust-based streaming with adaptive prefetch and CPU tuning |
 | Static + Streaming | [Static + Streaming](static_plus_streaming.md) | Combining local Ortho4XP tiles with streaming |
 | Ortho4XP | [Building Packages for Ortho Streaming](../orthophotography/ortho4xp.md#building-packages-for-ortho-streaming) | Building mesh-only DSF/TER packages for a streaming layer |
@@ -213,5 +214,5 @@ Ortho streaming delivers satellite imagery in real time — but sometimes tiles 
 - [Terrain Type (.ter) File Format](https://developer.x-plane.com/article/terrain-type-ter-file-format-specification/) — Laminar Research Developer Documentation
 - [Three Things You Need for Fast Orthophotos](https://developer.x-plane.com/2011/03/three-things-you-need-for-fast-orthophotos/) — Laminar Research Developer Blog
 - [FUSE — Linux Kernel Documentation](https://www.kernel.org/doc/html/next/filesystems/fuse/fuse.html) — Kernel.org
-- [AutoOrtho Technical Details](https://kubilus1.github.io/autoortho/latest/details/) — AutoOrtho Project Documentation
+- [AutoOrtho Technical Details](https://programmingdinosaur.github.io/autoortho4xplane/details/) — AutoOrtho Project Documentation
 - [XEarthLayer Repository](https://github.com/samsoir/xearthlayer) — GitHub

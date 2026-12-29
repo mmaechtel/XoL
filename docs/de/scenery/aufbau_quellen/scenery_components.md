@@ -48,7 +48,7 @@ Jede Schicht hängt von der darunterliegenden ab. Orthos benötigen das Mesh fü
 Mehrere Add-ons erweitern die Standard-Szenerieschichten:
 
 - **[Ortho4XP](../orthophotography/ortho4xp.md)** — generiert hochauflösende Ortho-Kacheln offline aus Satellitenbildern
-- **[Ortho-Streaming](../orthophotography/orthophotography_intro.md#ortho-streaming)** — AutoOrtho, XEarthLayer und XPME streamen Satellitenbilder bei Bedarf, ohne Vorabgenerierung
+- **[Ortho-Streaming](../orthophotography/orthophotography_intro.md#ortho-streaming)** — AutoOrtho, XEarthLayer, XPME und OrthoStudio XP streamen Satellitenbilder bei Bedarf, ohne Vorabgenerierung
 - **[Custom Sceneries](../../glossary.md#custom-scenery)** — höher aufgelöste Meshes oder regionale Autogen-Objekte (z. B. SimHeaven X-World)
 - **Autogen-Bibliotheken** — zusätzliche Objektsets für vielfältigere Gebäude- und Vegetationsplatzierung
 

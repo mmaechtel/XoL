@@ -37,6 +37,10 @@ Diese Dokumentation ist ein offenes Projekt. Verbesserungen oder Ergänzungen k�
 
 ### 2026-12-29
 
+- Neue Seite: [OrthoStudio XP](scenery/ortho_streaming/orthostudio_xp.md) streamt Orthofotos ohne FUSE und kann auch feste Kacheln bauen
+- [AutoOrtho](scenery/ortho_streaming/autoortho.md): für die aktuelle Version neu geschrieben, mit neuer Linux-Installation und Szenerie-Kacheln statt Regionspaketen
+- [XPME](scenery/ortho_streaming/xpme.md): verträgt sich mit Ortho4XP-Kacheln; Lizenz, Cache und Gelände-Modi aktualisiert
+- [XEarthLayer](scenery/ortho_streaming/xearthlayer.md): Systemanforderungen und CPU-Tuning korrigiert
 - [ToLiss Mods](addon/toliss/mods/index.md): Die Downloads von [RealWings](addon/toliss/mods/realwings.md) und dem [Durantula-Mod](addon/toliss/mods/durantula_wing_mod.md) sind nicht mehr verfügbar, [ToLiss Photon](addon/toliss/mods/toliss_photon.md) gibt es nur noch auf GitHub; die [Carda-Triebwerke](addon/toliss/mods/carda_engines.md) sind von ToLiss ausdrücklich genehmigt
 - [ToLiss-Ökosystem](addon/toliss/toliss_ecosystem.md): neuer Eintrag zum offiziellen [Terrain Data Package](addon/toliss/toliss_ecosystem.md#toliss-terrain-data-package); Skripte auf Basis von X-Airbus brauchen seit den ToLiss-Updates vom Dezember Version 1.17 oder neuer
 - [SimLoad Manager](addon/traffic/simloadmanager.md): Bodenstrom wird jetzt im Profil eingerichtet, fertige Profile gibt es in der Community-Ansicht

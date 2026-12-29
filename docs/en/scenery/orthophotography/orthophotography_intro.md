@@ -27,23 +27,25 @@ With this approach, orthophoto tiles are fully downloaded before the flight, con
 
 ### Ortho Streaming
 
-With this approach, orthophoto textures are downloaded on demand from map servers at runtime and delivered to X-Plane via a virtual file system ([FUSE](../ortho_streaming/how_streaming_works.md)). Once loaded, tiles are stored in a local cache; when the configured limit is reached, older tiles are automatically removed. This approach requires a stable internet connection but enables spontaneous flying without pre-generation.
+With this approach, orthophoto textures are downloaded on demand from map servers at runtime and delivered to X-Plane, in most cases via a virtual file system ([FUSE](../ortho_streaming/how_streaming_works.md)). Once loaded, tiles are stored in a local cache; when the configured limit is reached, older tiles are automatically removed. This approach requires a stable internet connection but enables spontaneous flying without pre-generation.
 
-- **[AutoOrtho](../ortho_streaming/autoortho.md)**: The first and most widely used streaming solution for X-Plane. The active [ProgrammingDinosaur Fork](https://github.com/ProgrammingDinosaur/autoortho4xplane) (version 2.0) offers a C pipeline for faster loading, a modern GUI, and supports Windows, Linux, and macOS.
+- **[AutoOrtho](../ortho_streaming/autoortho.md)**: The first and most widely used streaming solution for X-Plane. The active [ProgrammingDinosaur Fork](https://github.com/ProgrammingDinosaur/autoortho4xplane) runs on Linux, Windows, and macOS, is configured in a GUI, and brings its own scenery set for X-Plane 12.
 
-- **[XEarthLayer](../ortho_streaming/xearthlayer.md)**: A Rust-based alternative with adaptive prefetching that switches between ground-level ring prefetch and cruise-mode track prediction. Currently only available for Linux and X-Plane 12.
+- **[XEarthLayer](../ortho_streaming/xearthlayer.md)**: A Rust-based alternative for Linux and macOS that loads the area around the aircraft in advance. It is operated from the terminal.
 
-- **[X-Plane Map Enhancement](https://github.com/derekhe/xplane-map-enhancement-release)** (XPME): A streaming solution with its own user interface that projects satellite imagery directly onto the terrain. Available for Windows, macOS, and Linux (.deb and AppImage).
+- **[XPME](../ortho_streaming/xpme.md)** (X-Plane Map Enhancement): A closed-source solution with its own user interface. High-resolution textures require a paid license. Available for Windows, macOS, and Linux.
+
+- **[OrthoStudio XP](../ortho_streaming/orthostudio_xp.md)**: Free app for Linux, Windows, and macOS that works without FUSE. It writes the textures to disk ahead of time and can also build permanent tiles.
 
 ### Placement in scenery_packs.ini
 
-All three streaming solutions share a common requirement: their entries belong at the **very bottom** of the `scenery_packs.ini`.
+The streaming solutions share a common requirement: their entries belong at the **very bottom** of the `scenery_packs.ini`.
 
 The reason lies in X-Plane's priority logic. Entries higher up in the file have higher priority and are loaded first. Local scenery — whether custom airports, SimHeaven autogen, or local Ortho4XP tiles — sits higher in the file and is therefore always used first. Only when no local scenery exists for a particular area does X-Plane fall through to the streaming entries further down and load satellite imagery from the internet.
 
 This fallback principle has a key advantage: local tiles that were painstakingly generated at high resolution are never overwritten by streamed images. At the same time, worldwide coverage is provided for all areas where no local data exists.
 
-The following example shows a typical `scenery_packs.ini` using AutoOrtho for Europe:
+The following example shows a typical `scenery_packs.ini` using AutoOrtho:
 
 ```ini
 # Custom Airports and Landmarks
@@ -65,9 +67,7 @@ SCENERY_PACK Custom Scenery/zOrtho4XP_+47+011/
 SCENERY_PACK Custom Scenery/SFD_EDDM_Munich_2_Mesh/
 
 # Ortho Streaming (at the very bottom — fallback for missing local data)
-SCENERY_PACK Custom Scenery/yAutoOrtho_Overlays/
-SCENERY_PACK Custom Scenery/z_ao_eur/
-SCENERY_PACK Custom Scenery/z_autoortho/
+SCENERY_PACK Custom Scenery/z_ao_stream_xp12/
 ```
 
 For **XEarthLayer**, regional packages are installed via the CLI (`xearthlayer packages install eu`). Installed ortho packages appear as one consolidated entry (`zzXEL_ortho`) at the end of the file. The `yzXEL_overlay` line above it only exists when overlays are installed and enabled:

@@ -25,14 +25,12 @@ First, generate Ortho4XP tiles for your preferred flight areas. Recommended sett
 
 ### 2. Configure scenery_packs.ini
 
-The correct order in the `scenery_packs.ini` is crucial — Ortho4XP tiles must be listed **before** the streaming entries so they take priority. The following example shows the configuration using AutoOrtho (for other streaming solutions, adjust the directory names accordingly):
+The correct order in the `scenery_packs.ini` is crucial — Ortho4XP tiles must be listed **before** the streaming entries so they take priority. The following example shows the configuration using AutoOrtho (with the X-Plane 11 set, the folder is `z_ao_stream_xp11`; for other streaming solutions, adjust the directory names accordingly):
 
 ```
-SCENERY_PACK Custom Scenery/yAutoOrtho_Overlays/
 SCENERY_PACK Custom Scenery/zOrtho4XP_+47+011/
 SCENERY_PACK Custom Scenery/zOrtho4XP_+48+011/
-SCENERY_PACK Custom Scenery/z_ao_eur/
-SCENERY_PACK Custom Scenery/z_autoortho/
+SCENERY_PACK Custom Scenery/z_ao_stream_xp12/
 ```
 
 ## Recommended Coverage Strategy
@@ -84,22 +82,17 @@ Ortho4XP generates three directories per tile (e.g., `zOrtho4XP_+51+00`): `Earth
 Therefore, the contents of all tiles are consolidated into a single directory:
 
 ```
-Custom Scenery/z_autoortho/scenery/aa_zortho4xp_meshes/
+Custom Scenery/z_autoortho/scenery/zortho4xp_meshes/
 ```
 
-- The `aa_` prefix ensures the directory is read before the `ao_` directories
-- Name conflicts during copying can be safely overwritten (identical masks)
+AutoOrtho mounts this directory as `Custom Scenery/zortho4xp_meshes` at startup. The fork documentation treats custom scenery there as a feature for experts. Name conflicts during copying can be safely overwritten (identical masks).
 
-The `scenery_packs.ini` is adjusted accordingly:
+The entry in `scenery_packs.ini` must be listed above the streaming scenery so that the Ortho4XP meshes take priority:
 
 ```
-SCENERY_PACK Custom Scenery/yAutoOrtho_Overlays/
-SCENERY_PACK Custom Scenery/z_autoortho/scenery/aa_zortho4xp_meshes/
-SCENERY_PACK Custom Scenery/z_ao_eur/
-SCENERY_PACK Custom Scenery/z_autoortho/
+SCENERY_PACK Custom Scenery/zortho4xp_meshes/
+SCENERY_PACK Custom Scenery/z_ao_stream_xp12/
 ```
-
-The `aa_` directory must be listed **before** the `ao_` directories so that Ortho4XP meshes take priority.
 
 ## Increasing Mesh Resolution with LiDAR Data
 
