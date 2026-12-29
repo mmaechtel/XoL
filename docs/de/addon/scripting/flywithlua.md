@@ -11,7 +11,7 @@ FlyWithLua NG+ ist eine Lua-Scripting-Engine für [X-Plane](../../glossary.md#x-
 - **Entwickler:** X-Friese (Carsten Lynker), Maintainer sparker256 / smoothchat
 - **Repository:** [github.com/X-Friese/FlyWithLua](https://github.com/X-Friese/FlyWithLua) (Open Source, MIT-Lizenz)
 - **Plattformen:** Windows, macOS, Linux (native Binaries)
-- **Kompatibilität:** X-Plane 12 (NG+ Edition), X-Plane 11 (ältere NG-Edition)
+- **Kompatibilität:** X-Plane 11 und 12
 
 Das [Plugin](../../glossary.md#plugin) wird seit X-Plane 9 entwickelt und ist eines der meistverbreiteten X-Plane-Plugins. Viele Plugins und Skripte wie 3jFPS oder SGES benötigen FlyWithLua.
 
@@ -21,10 +21,11 @@ Das [Plugin](../../glossary.md#plugin) wird seit X-Plane 9 entwickelt und ist ei
 - **ImGui-Integration:** Native Dear-ImGui-Fenster für eigene Benutzeroberflächen
 - **[FMOD](../../glossary.md#fmod)-Audio:** Zugriff auf das X-Plane-FMOD-Soundsystem (COM1, Interior, UI, Master-Busse)
 - **HID-Gerätezugriff:** Direkte USB-HID-Kommunikation für Custom-Controller
-- **Script-Quarantine:** Fehlerhafte Skripte werden automatisch in den Ordner `Scripts (Quarantine)/` verschoben und können nach Korrektur über das Plugins-Menü neu geladen werden
+- **Script-Quarantine:** Fehlerhafte Skripte werden automatisch in den Ordner `Scripts (Quarantine)/` verschoben und können nach Korrektur über das Plugins-Menü neu geladen werden; Skriptpakete in Unterordnern werden als Ganzes verschoben
 - **Scripts (disabled):** Skripte in diesem Ordner werden beim Start übersprungen, ohne sie löschen zu müssen
 - **Skript-Unterordner:** Skriptpakete können in einem Unterordner von `Scripts/` liegen und sich mit dem [SkunkCrafts Updater](../tools/skunkcrafts_updater.md) aktuell halten lassen (siehe [Skript-Installation](#skript-installation))
 - **Developer Console:** Log mit Filter, Lua-Eingabezeile, Skripte aus der Quarantäne zurückholen
+- **Script Manager:** Listet in der Developer Console alle geladenen Skripte auf und schaltet einzelne ab, für die Sitzung oder dauerhaft, ohne Dateien zu verschieben
 - **Macros Browser:** Durchsuchbare Liste der Macros
 
 ## Mehrwert in der Flugsimulation

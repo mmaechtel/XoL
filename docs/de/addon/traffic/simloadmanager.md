@@ -20,19 +20,20 @@ Unterstützt werden die Laminar-Standardflotte (737-800, A330-300, MD-82, C750 u
 
 - **Beladungssimulation:** Laden und Entladen von PAX, Cargo und Treibstoff, mit automatischer Einheitenerkennung (kg/lbs)
 - **Variation der Beladung:** No-Shows, Standbys, Fuel Top-up, Tankering, Low-Cost-Modus und Zufallsereignisse
-- **Ground Ops:** Alle Fahrzeuge verwaltet SimLoad Manager selbst — animierte X-Plane-Fahrzeuge sowie 3D-Modelle von Isar Simworks (Treppen, ULD-Loader, Frisch- und Abwasserfahrzeuge); jedes Fahrzeug ist im Profil optional
+- **Ground Ops:** Alle Fahrzeuge verwaltet SimLoad Manager selbst — animierte X-Plane-Fahrzeuge sowie 3D-Modelle von Isar Simworks (unter anderem Treppen, ULD-Loader, Tankwagen und Reinigungsfahrzeug); jedes Fahrzeug ist im Profil optional
 - **Passagiere und Crew:** Animierte Passagiere und Crew
 - **Ground Planner:** Editor für Bodenprofile je Flugzeug — Fahrzeugpositionen, Routen vorwärts und rückwärts, Wartezeiten, Höhenanpassung sowie Test einzelner Fahrzeuge oder ganzer Stages im Simulator
 - **Placement Editor:** Kann einen maßstabsgetreuen Screenshot des Flugzeugs von oben unter den Plan legen und warnt, wenn die Höhe eines Hubfahrzeugs außerhalb seines Arbeitsbereichs liegt
 - **Automatische Türen:** Passagier-, Fracht- und Servicetüren öffnen und schließen sich, wenn die Bodenfahrzeuge ankommen und abfahren; sie werden je Fahrzeugposition im Placement Editor über Commands oder Datarefs eingerichtet. Von Hand bediente Türen bleiben unangetastet
 - **Fahrzeug-Beacons:** An, während der Fahrt oder aus
-- **Ground-Handling-Details:** GPU-Management pro Flugzeugtyp, Checkliste, Busse und Treppen kommen nach dem Catering
+- **Bodenstrom (GPU):** Wird im Bodenprofil über Commands und Datarefs eingerichtet. Ohne diese Einträge schließt SimLoad Manager keinen Bodenstrom an
+- **Ground-Handling-Details:** Checkliste; Busse und Treppen kommen nach dem Catering
 - **Datenquellen:** SimBrief-Import oder angereicherter manueller Flugplan; automatische Flugplanerkennung
 - **Workflows:** Departure- und Arrival-Modus, Turnaround und RON, Crew Briefing, Catering und Cleaning
-- **Geschwindigkeitsmodi:** Realistic, Fast, Very Fast oder Custom
+- **Geschwindigkeitsmodi:** Realistic, Fast, Very Fast oder Custom; die Dauer hängt vom Flugzeug und von den genutzten Türen und Fahrzeugen ab
 - **Sicherheitsstopps:** Alle Operationen stoppen bei aktiviertem Beacon, dazu die Regel „Don't touch the chocks“
 - **Loadsheet:** SLMLS-Loadsheet, auch als ACARS-Uplink über Hoppie oder SayIntentions.ai (adressiert an Flugnummer oder SimBrief-Callsign)
-- **Sound:** Umgebungsgeräusche, KI-Sprachansagen und Boarding-Musik (eigene WAV-Dateien möglich)
+- **Sound:** Fahrzeug- und Umgebungsgeräusche, KI-Sprachhinweise und Boarding-Musik (eigene WAV-Dateien möglich)
 - **Webserver:** Die UI lässt sich auf einem zweiten Bildschirm, einem Tablet oder im AviTab-Browser öffnen
 - **Performance:** Bis zum Druck auf Start fast keine CPU-Last; Fahrzeug- und Figurenmodelle werden im Flug aus dem VRAM entfernt und für den nächsten Turnaround neu geladen
 - **Integrationen:** Custom Commands, Flight Sim Deck, SimChecklist.eu, Auto-Save; UI-Sprachen EN/FR/IT/ES/DE
@@ -48,7 +49,7 @@ Ein Turnaround braucht Zeit und folgt einer Sequenz. SimLoad Manager fügt diese
 Das Archiv entpacken und den kompletten Ordner `SimLoadManager/` nach `Resources/plugins/` kopieren — nicht umbenennen. Nach dem Start von X-Plane steht das Plugin unter **Plugins → SimLoad Manager** bereit.
 
 - **Einstellungen:** Liegen in `Output/preferences/simload_settings.txt` — das Löschen des Plugin-Ordners beim Update setzt sie nicht zurück
-- **Bodenprofile:** Liegen in `Resources/plugins/SimLoadManager/profiles/` und lassen sich teilen; die Builds enthalten keine Profile. Der Entwickler verlinkt auf der Download-Seite fertige Profile mit eingerichteten Türen für ToLiss A319/A320/A321, Zibo und LevelUp 737, Laminar 737 und A330 sowie X-Crafts E-Jets
+- **Bodenprofile:** Liegen in `Resources/plugins/SimLoadManager/profiles/`. Eigene vor dem Löschen des Plugin-Ordners sichern. Fertige Profile gibt es in der Community-Ansicht des Placement Editors
 - **Fahrzeugpakete:** Beim Start prüft SimLoad Manager, ob die Fahrzeugpakete vollständig sind, und bietet fehlende Dateien zum Download an
 - **Updates:** Über den [SkunkCrafts Updater](../tools/skunkcrafts_updater.md)
 

@@ -10,8 +10,8 @@ NOAA Weather ist ein Python-basiertes [Plugin](../../glossary.md#plugin), das X-
 - **Entwickler:** Antonio Golfari (biuti), ursprünglich von Joan Perez i Cauhe
 - **Repository:** [github.com/biuti/XplaneNoaaWeather](https://github.com/biuti/XplaneNoaaWeather) (Open Source, GPLv2 oder später)
 - **Plattformen:** Windows, macOS, Linux
-- **Kompatibilität:** X-Plane 12.4.4 oder neuer (aktuelle Vorabversionen); für X-Plane 12.4.0–12.4.3 das Release NOAA Weather 12.4 verwenden
-- **Voraussetzung:** [XPPython3](../scripting/xppython3.md) 4.8.0+ für die aktuellen Vorabversionen (X-Plane 12.4.4 oder neuer); 4.6.0+ für NOAA Weather 12.4 (X-Plane 12.4.0–12.4.3)
+- **Kompatibilität:** X-Plane 12.4.4 oder neuer; für X-Plane 12.4.0–12.4.3 das Release NOAA Weather 12.4 verwenden
+- **Voraussetzung:** [XPPython3](../scripting/xppython3.md) 4.8.0+; 4.6.0+ für NOAA Weather 12.4
 
 X-Plane 12 baut seine Wetter-Engine bereits auf NOAA-GFS-Daten auf, das Plugin erzeugt deshalb kein eigenes Wetter; nach Angabe des Entwicklers beobachtet es vor allem, was Real Weather tut. Seit X-Plane 12.4.4 enthalten die Real-Weather-Dateien die Schneehöhe, und das Plugin lädt keine GFS-Daten mehr selbst herunter.
 
@@ -54,7 +54,7 @@ X-Planes eigene Schneedarstellung ist noch nicht verlässlich. NOAA Weather setz
 
 **Download:** [GitHub Releases](https://github.com/biuti/XplaneNoaaWeather/releases)
 
-[XPPython3](../scripting/xppython3.md) muss bereits installiert sein. Unter X-Plane 12.4.4 oder neuer das neueste als *Pre-release* markierte Release wählen. Es besteht aus einem einzigen Ordner, der nach `Resources/plugins/PythonPlugins/` kopiert wird:
+[XPPython3](../scripting/xppython3.md) muss bereits installiert sein. Unter X-Plane 12.4.4 oder neuer das neueste Release wählen. Es besteht aus einem einzigen Ordner, der nach `Resources/plugins/PythonPlugins/` kopiert wird:
 
 ```
 Resources/plugins/PythonPlugins/

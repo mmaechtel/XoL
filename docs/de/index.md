@@ -39,6 +39,10 @@ Diese Dokumentation ist ein offenes Projekt. Verbesserungen oder Ergänzungen k�
 
 - [ToLiss Mods](addon/toliss/mods/index.md): Die Downloads von [RealWings](addon/toliss/mods/realwings.md) und dem [Durantula-Mod](addon/toliss/mods/durantula_wing_mod.md) sind nicht mehr verfügbar, [ToLiss Photon](addon/toliss/mods/toliss_photon.md) gibt es nur noch auf GitHub; die [Carda-Triebwerke](addon/toliss/mods/carda_engines.md) sind von ToLiss ausdrücklich genehmigt
 - [ToLiss-Ökosystem](addon/toliss/toliss_ecosystem.md): neuer Eintrag zum offiziellen [Terrain Data Package](addon/toliss/toliss_ecosystem.md#toliss-terrain-data-package); nach den ToLiss-Updates vom Dezember ist X-Airbus 1.17 oder neuer erforderlich
+- [SimLoad Manager](addon/traffic/simloadmanager.md): Bodenstrom wird jetzt im Profil eingerichtet, fertige Profile gibt es in der Community-Ansicht
+- [WXPlane](addon/tools/wxplane.md): setzt Schneedecke und Pistenzustand selbst
+- [FlyWithLua](addon/scripting/flywithlua.md): neuer Script Manager, der Skripte abschaltet, ohne Dateien zu verschieben
+- [NOAA Weather](addon/scenery_addons/noaa_weather.md): Die Version für X-Plane 12.4.4 ist jetzt ein reguläres Release
 
 ### 2026-12-09
 

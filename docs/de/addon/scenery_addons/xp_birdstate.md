@@ -21,6 +21,8 @@ XP BirdState ist ein natives [Plugin](../../glossary.md#plugin) für [X-Plane](.
 - **Formationen und Massenschwärme:** V-Formationen, Thermikkreisen, rüttelnde Turmfalken und Starenschwärme mit Tausenden Vögeln bei geringer CPU-Last
 - **Landen und Rasten:** Schwärme lassen sich auf Wiesen, Ufern oder Wasser nieder und fliegen auf, wenn sich das Flugzeug nähert
 - **Vögel an den Pisten:** Pisten werden aus den Flughafendaten von X-Plane gelesen, Custom Scenery hat Vorrang
+- **Hindernisse:** Die Vögel umfliegen Gebäude und Bäume, auch die aus Overlays wie simHeaven
+- **Vogelbeobachtung:** Die Kamera umkreist einen ausgewählten Schwarm oder folgt ihm
 - **Kartenanzeige:** Jeder Schwarm erscheint auf der X-Plane-Karte mit Art, Anzahl, Höhe und Bird-Strike-Risiko (grün, gelb, rot)
 - **Bird-Strike-Log:** Treffer werden mit Einschlagstelle, Höhe, Geschwindigkeit und geschätzter Vogelmasse protokolliert — das Flugzeug wird nicht beschädigt
 - **Bedienung:** In-Sim-Fenster und WebUI in jedem Browser, auch auf Tablet oder Smartphone
