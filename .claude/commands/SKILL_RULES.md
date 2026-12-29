@@ -13,6 +13,8 @@ Primaerquellen in Reihenfolge der Zuverlaessigkeit:
 3. **Debian-spezifisch** (wiki.debian.org, packages.debian.org, manpages.debian.org)
 4. **Man-Pages** (man7.org)
 
+**Zum Aufspueren von Neuigkeiten** (Hinweisgeber, kein Beleg — die Aussage danach an der Primaerquelle pruefen): flusi.info
+
 **Nicht verwenden:** Foren-Posts, Drittanbieter-Blogposts, YouTube-Transkripte, ChatGPT-generierte Inhalte.
 
 **Quellenaktualitaet:** Nur Quellen ab 2024 aufwaerts. Aeltere nur bei nachweislich stabiler Information (Kernel-Docs, POSIX-Standards).
