@@ -95,17 +95,17 @@ The low FUSE defaults create a bottleneck: only 12 background requests can be in
 
 **Mitigation:**
 
-XEarthLayer overrides the low library defaults: its `[fuse]` section sets `max_background` to 256 and `congestion_threshold` to 192 by default. Both values are configurable; no crate patch or kernel modification is required. (Other FUSE implementations built on the same library can raise the limit through a local crate patch — the kernel module accepts values up to 65535, unprivileged processes up to `max_user_bgreq`, default 256.)
+XEarthLayer overrides the low library defaults: its `[fuse]` section sets `max_background` to 256 and `congestion_threshold` to 192 by default. Both values are configurable; no crate patch or kernel modification is required. The kernel module accepts values up to 65535, unprivileged processes up to `max_user_bgreq` (default 256).
 
 ??? abstract "Technical Background: Why this happens"
-    The Rust `fuse3` crate used by XEarthLayer compiles these limits as constants:
+    The Rust `fuse3` crate used by XEarthLayer defaults to these limits:
 
     ```rust
     pub const DEFAULT_MAX_BACKGROUND: u16 = 12;
     pub const DEFAULT_CONGESTION_THRESHOLD: u16 = DEFAULT_MAX_BACKGROUND * 3 / 4; // = 9
     ```
 
-    These values match the Linux kernel defaults and are the library's defaults. XEarthLayer sets the limits itself through its `[fuse]` section, so no crate patch is needed.
+    These values match the Linux kernel defaults and are the library's defaults. XEarthLayer sets the limits itself through its `[fuse]` section, which the crate supports since version 0.10.0.
 
     AutoOrtho ([ProgrammingDinosaur fork](https://github.com/ProgrammingDinosaur/autoortho4xplane)) is subject to the same kernel defaults. It uses mfusepy, which supports both libfuse2 and libfuse3. Both libfuse versions allow setting `max_background` as a mount option (`-o max_background=N`) or programmatically in the `init()` callback — but AutoOrtho uses neither method and stays at the kernel default of 12.
 
@@ -181,10 +181,10 @@ Ortho streaming delivers satellite imagery in real time — but sometimes tiles 
 |-------|-------------|------------|
 | Empty cache (first visit) | No cached tiles exist for this region. Every texture triggers a network download. | Fly the area once at cruise altitude to warm the cache. XEarthLayer supports `--airport` pre-warming. |
 | Slow or overloaded network | Map servers respond slowly, or local bandwidth is insufficient. | Check connection speed. Consider switching map providers. |
-| Settings changed | Changing zoom level or map provider invalidates existing cache entries. | Expect slower loading after settings changes until the cache refills. |
+| Settings changed | Changing zoom level or map provider means new tiles have to be downloaded. XEarthLayer keeps a separate cache per provider. | Expect slower loading after settings changes until the cache refills. |
 | Rate limiting (HTTP 429) | Map providers throttle clients that send too many requests in a short period. | Switch to a different map provider or use a VPN. AutoOrtho logs this as `HTTP 429: Too Many Requests`. |
 | High zoom level | Higher zoom means exponentially more tiles per area. ZL18 requires 4× more tiles than ZL17. | Reduce maximum zoom level if loading cannot keep up. |
-| CPU contention | DDS compression competes with X-Plane for CPU time, causing both to slow down. | Limit worker threads (XEarthLayer: `generation.threads` and `prefetch.capacity_share`, AutoOrtho: configuration). See [XEarthLayer CPU Tuning](xearthlayer.md#cpu-tuning). |
+| CPU contention | DDS compression competes with X-Plane for CPU time, causing both to slow down. | Limit CPU use (XEarthLayer: `prefetch.capacity_share`, AutoOrtho: configuration). See [XEarthLayer CPU Tuning](xearthlayer.md#cpu-tuning). |
 | Fast low-level flight | Low altitude + high speed demands more tiles per second than cruise flight at high altitude. | Expected behavior — the cache fills as you fly. Prefetching helps (especially XEarthLayer's speed-scaled adaptive prefetch). |
 | FUSE congestion | The FUSE driver limits concurrent background requests to 12 by default. At DSF boundaries, parallel tile requests hit this ceiling — additional reads block. | Raise `max_background` (XEarthLayer: `[fuse]` section; otherwise patch the FUSE userspace library) — see [FUSE Congestion Bottleneck](#fuse-congestion-bottleneck). |
 

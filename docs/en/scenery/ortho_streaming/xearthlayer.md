@@ -67,9 +67,10 @@ XEarthLayer supports the following map providers (selected via `provider.type` o
 | Requirement | Recommendation |
 |---|---|
 | Operating system | Linux x86_64 with FUSE (prebuilt binaries: glibc 2.34 or newer); macOS on Apple Silicon with macFUSE |
-| Simulator | X-Plane 12 |
+| Simulator | X-Plane 12.4.0 or later (required for prefetch) |
+| CPU and RAM | 8 cores and 16 GB minimum, 12 cores and 32 GB recommended |
 | GPU | 8 GB VRAM minimum, 16+ GB recommended (for X-Plane rendering) |
-| Internet connection | ≥ 800 Mbps recommended |
+| Internet connection | 100 Mbit/s minimum, 500 Mbit/s recommended |
 | Storage | SSD/NVMe for disk cache |
 | Build environment | Rust via rustup and FUSE 3 headers (only when building from source) |
 
@@ -78,7 +79,7 @@ XEarthLayer supports the following map providers (selected via `provider.type` o
 
 ## Installation
 
-Release builds are available on the [GitHub Releases page](https://github.com/samsoir/xearthlayer/releases) as `.deb` (Debian/Ubuntu), `.rpm` (Fedora 44 or newer), and `x86_64-linux.tar.gz` tarball; Arch users build from the AUR. Pre-releases ship for Linux as a tarball only.
+Release builds are available on the [GitHub Releases page](https://github.com/samsoir/xearthlayer/releases) as `.deb` (Debian/Ubuntu), `.rpm` (Fedora 44 or newer), and `x86_64-linux.tar.gz` tarball; on Arch, unpack `aur-package.zip` from the release and build it with `makepkg -si`. Pre-releases ship for Linux as a tarball only.
 
 ```bash
 # Run in the download directory. Debian/Ubuntu: install the .deb from the releases page
@@ -142,7 +143,7 @@ xearthlayer
 xearthlayer run --airport KJFK
 ```
 
-Aircraft position, heading, and speed come automatically from the **X-Plane Web API** (port 8086) — no configuration in X-Plane is needed as long as the Web API is not disabled. A non-default port is set via `prefetch.web_api_port`. Without the Web API, XEarthLayer infers the position from FUSE access patterns.
+Aircraft position, heading, and speed come automatically from the **X-Plane Web API** (port 8086) — no configuration in X-Plane is needed as long as the Web API is not disabled. A non-default port is set via `prefetch.web_api_port`. Without the Web API, imagery still loads on request, but nothing is prefetched.
 
 XEarthLayer should only be stopped after X-Plane has exited — with `q` on the dashboard, or Ctrl+C. Terminating XEarthLayer while X-Plane is running crashes the simulator.
 
@@ -192,16 +193,15 @@ X-Plane is heavily main-thread bound. When XEarthLayer saturates all cores, this
 - **Hyperthreading limitation**: Threads on the same physical core share execution units, so additional logical CPUs do not add the throughput of additional physical cores
 - **X-Plane stuttering**: Frame time increases because the X-Plane main thread competes for CPU time
 
-### Relevant Settings
+### Relevant Setting
 
-Two settings in `~/.config/xearthlayer/config.ini` control how much CPU XEarthLayer takes:
+The number of tiles generated at once follows the CPU core count. Only the CPU load of prefetching can be limited in `~/.config/xearthlayer/config.ini`:
 
 | Setting | Section | Default | Function |
 |---|---|---|---|
-| `threads` | `[generation]` | Half the CPU cores | Worker threads for tile generation |
 | `capacity_share` | `[prefetch]` | `0.35` (0.05–0.50) | Prefetch capacity as a fraction of the capacity on-demand requests get |
 
-**Rule of thumb**: When running X-Plane in parallel, `threads` should not exceed half the *physical* cores. If prefetch costs frame rate, `capacity_share` is lowered — prefetch no longer competes with X-Plane's tile requests, but it still competes with the simulator for CPU time.
+If prefetch costs frame rate, `capacity_share` is lowered. The older key `threads` in the `[generation]` section has no effect.
 
 ---
 
@@ -216,7 +216,7 @@ Two settings in `~/.config/xearthlayer/config.ini` control how much CPU XEarthLa
 | X-Plane 12 features | Regional mesh and terrain packages (generated with OXO), plus generated night lighting | Yes (seasons built-in) |
 | Platform | Linux, macOS (Apple Silicon) | Windows, Linux, macOS (Apple Silicon) |
 | Simulator | X-Plane 12 (X-Plane 11 untested) | X-Plane 11.50+ and 12 |
-| Installation | `.deb`/`.rpm`/tarball, AUR, or from source | Binary installer or Python |
+| Installation | `.deb`/`.rpm`/tarball, Arch PKGBUILD, or from source | Binary installer or Python |
 | Regional packages | Integrated package manager (TUI and CLI) | Integrated overlay downloads |
 | GUI | CLI with live dashboard and package manager TUI | GUI with configuration panels |
 

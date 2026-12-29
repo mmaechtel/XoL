@@ -95,17 +95,17 @@ Die niedrigen FUSE-Standardwerte erzeugen einen Engpass: Nur 12 Hintergrund-Anfr
 
 **Abhilfe:**
 
-XEarthLayer überschreibt die niedrigen Bibliotheksdefaults: Die `[fuse]`-Sektion setzt `max_background` standardmäßig auf 256 und `congestion_threshold` auf 192. Beide Werte lassen sich konfigurieren; ein Crate-Patch oder eine Kernel-Modifikation ist nicht erforderlich. (Andere FUSE-Implementierungen auf Basis derselben Bibliothek können das Limit über einen lokalen Crate-Patch anheben — das Kernel-Modul akzeptiert Werte bis 65535, unprivilegierte Prozesse bis `max_user_bgreq`, Standard 256.)
+XEarthLayer überschreibt die niedrigen Bibliotheksdefaults: Die `[fuse]`-Sektion setzt `max_background` standardmäßig auf 256 und `congestion_threshold` auf 192. Beide Werte lassen sich konfigurieren; ein Crate-Patch oder eine Kernel-Modifikation ist nicht erforderlich. Das Kernel-Modul akzeptiert Werte bis 65535, unprivilegierte Prozesse bis `max_user_bgreq` (Standard 256).
 
 ??? abstract "Technischer Hintergrund: Warum das passiert"
-    Das Rust-Crate `fuse3`, das XEarthLayer verwendet, kompiliert diese Limits als Konstanten:
+    Das Rust-Crate `fuse3`, das XEarthLayer verwendet, verwendet standardmäßig diese Limits:
 
     ```rust
     pub const DEFAULT_MAX_BACKGROUND: u16 = 12;
     pub const DEFAULT_CONGESTION_THRESHOLD: u16 = DEFAULT_MAX_BACKGROUND * 3 / 4; // = 9
     ```
 
-    Diese Werte entsprechen den Linux-Kernel-Standardwerten und sind die Bibliotheksdefaults. XEarthLayer setzt die Limits selbst über die `[fuse]`-Sektion, ein Crate-Patch ist daher nicht nötig.
+    Diese Werte entsprechen den Linux-Kernel-Standardwerten und sind die Bibliotheksdefaults. XEarthLayer setzt die Limits selbst über die `[fuse]`-Sektion, was das Crate seit Version 0.10.0 unterstützt.
 
     AutoOrtho ([ProgrammingDinosaur-Fork](https://github.com/ProgrammingDinosaur/autoortho4xplane)) unterliegt denselben Kernel-Standardwerten. Es nutzt mfusepy, das sowohl libfuse2 als auch libfuse3 unterstützt. Beide libfuse-Versionen erlauben `max_background` als Mount-Option (`-o max_background=N`) oder programmatisch im `init()`-Callback — AutoOrtho nutzt jedoch keinen der beiden Wege und bleibt beim Kernel-Default von 12.
 
@@ -181,10 +181,10 @@ Ortho-Streaming liefert Satellitenbilder in Echtzeit — doch manchmal erscheine
 |---------|-----------|---------|
 | Leerer Cache (Erstbesuch) | Für diese Region existieren keine gecachten Tiles. Jede Textur löst einen Netzwerk-Download aus. | Die Region einmal in Reiseflughöhe überfliegen, um den Cache aufzuwärmen. XEarthLayer unterstützt `--airport`-Vorwärmung. |
 | Langsames oder überlastetes Netzwerk | Kartenserver antworten langsam oder die lokale Bandbreite reicht nicht aus. | Verbindungsgeschwindigkeit prüfen. Ggf. Kartenanbieter wechseln. |
-| Einstellungen geändert | Änderungen am Zoom-Level oder Kartenanbieter machen bestehende Cache-Einträge ungültig. | Nach Einstellungsänderungen mit langsameren Ladezeiten rechnen, bis sich der Cache neu füllt. |
+| Einstellungen geändert | Nach einem Wechsel von Zoom-Level oder Kartenanbieter müssen neue Kacheln geladen werden. XEarthLayer führt je Anbieter einen eigenen Cache. | Nach Einstellungsänderungen mit langsameren Ladezeiten rechnen, bis sich der Cache neu füllt. |
 | Rate Limiting (HTTP 429) | Kartenanbieter drosseln Clients, die in kurzer Zeit zu viele Anfragen senden. | Auf einen anderen Kartenanbieter wechseln oder VPN nutzen. AutoOrtho protokolliert dies als `HTTP 429: Too Many Requests`. |
 | Hoher Zoom-Level | Höherer Zoom bedeutet exponentiell mehr Tiles pro Fläche. ZL18 benötigt 4× mehr Tiles als ZL17. | Maximalen Zoom-Level reduzieren, wenn das Laden nicht mitkommt. |
-| CPU-Konkurrenz | DDS-Kompression konkurriert mit X-Plane um CPU-Zeit, was beides verlangsamt. | Worker-Threads begrenzen (XEarthLayer: `generation.threads` und `prefetch.capacity_share`, AutoOrtho: Konfiguration). Siehe [XEarthLayer CPU-Tuning](xearthlayer.md#cpu-tuning). |
+| CPU-Konkurrenz | DDS-Kompression konkurriert mit X-Plane um CPU-Zeit, was beides verlangsamt. | CPU-Nutzung begrenzen (XEarthLayer: `prefetch.capacity_share`, AutoOrtho: Konfiguration). Siehe [XEarthLayer CPU-Tuning](xearthlayer.md#cpu-tuning). |
 | Schneller Tiefflug | Niedrige Höhe + hohe Geschwindigkeit erfordern mehr Tiles pro Sekunde als Reiseflug in großer Höhe. | Erwartetes Verhalten — der Cache füllt sich im Flug. Prefetching hilft (besonders XEarthLayers geschwindigkeitsskaliertes adaptives Prefetch). |
 | FUSE-Congestion | Der FUSE-Treiber begrenzt gleichzeitige Hintergrund-Anfragen standardmäßig auf 12. An DSF-Grenzen erreichen parallele Kachelanfragen diese Obergrenze — weitere Lesezugriffe blockieren. | `max_background` anheben (XEarthLayer: `[fuse]`-Sektion; sonst FUSE-Userspace-Bibliothek patchen) — siehe [FUSE-Congestion-Engpass](#fuse-congestion-engpass). |
 

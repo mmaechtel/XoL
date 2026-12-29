@@ -67,9 +67,10 @@ XEarthLayer unterstützt folgende Kartenanbieter (Auswahl über `provider.type` 
 | Anforderung | Empfehlung |
 |---|---|
 | Betriebssystem | Linux x86_64 mit FUSE (vorkompilierte Binaries: glibc 2.34 oder neuer); macOS auf Apple Silicon mit macFUSE |
-| Simulator | X-Plane 12 |
+| Simulator | X-Plane 12.4.0 oder neuer (für den Prefetch nötig) |
+| CPU und RAM | Mindestens 8 Kerne und 16 GB, empfohlen 12 Kerne und 32 GB |
 | GPU | 8 GB VRAM Minimum, 16+ GB empfohlen (für das X-Plane-Rendering) |
-| Internetverbindung | ≥ 800 Mbps empfohlen |
+| Internetverbindung | Mindestens 100 Mbit/s, empfohlen 500 Mbit/s |
 | Speicher | SSD/NVMe für Disk-Cache |
 | Build-Umgebung | Rust über rustup und FUSE-3-Header (nur bei Build aus Quellcode) |
 
@@ -78,7 +79,7 @@ XEarthLayer unterstützt folgende Kartenanbieter (Auswahl über `provider.type` 
 
 ## Installation
 
-Release-Builds stehen auf der [GitHub Releases-Seite](https://github.com/samsoir/xearthlayer/releases) als `.deb` (Debian/Ubuntu), `.rpm` (Fedora 44 oder neuer) und `x86_64-linux.tar.gz`-Tarball bereit; unter Arch wird aus dem AUR gebaut. Pre-Releases erscheinen für Linux nur als Tarball.
+Release-Builds stehen auf der [GitHub Releases-Seite](https://github.com/samsoir/xearthlayer/releases) als `.deb` (Debian/Ubuntu), `.rpm` (Fedora 44 oder neuer) und `x86_64-linux.tar.gz`-Tarball bereit; unter Arch wird `aur-package.zip` aus dem Release entpackt und mit `makepkg -si` gebaut. Pre-Releases erscheinen für Linux nur als Tarball.
 
 ```bash
 # Im Download-Verzeichnis ausführen. Debian/Ubuntu: .deb von der Releases-Seite installieren
@@ -142,7 +143,7 @@ xearthlayer
 xearthlayer run --airport KJFK
 ```
 
-Position, Kurs und Geschwindigkeit des Flugzeugs bezieht XEarthLayer automatisch über die **X-Plane Web API** (Port 8086) — eine Konfiguration in X-Plane ist nicht nötig, solange die Web API nicht deaktiviert ist. Ein abweichender Port wird über `prefetch.web_api_port` gesetzt. Ohne Web API leitet XEarthLayer die Position aus den FUSE-Zugriffsmustern ab.
+Position, Kurs und Geschwindigkeit des Flugzeugs bezieht XEarthLayer automatisch über die **X-Plane Web API** (Port 8086) — eine Konfiguration in X-Plane ist nicht nötig, solange die Web API nicht deaktiviert ist. Ein abweichender Port wird über `prefetch.web_api_port` gesetzt. Ohne Web API laden die Bilder weiterhin auf Anfrage, es wird aber nichts vorgeladen.
 
 XEarthLayer sollte erst beendet werden, nachdem X-Plane geschlossen wurde — mit `q` im Dashboard oder Strg+C. Wird XEarthLayer bei laufendem X-Plane beendet, stürzt der Simulator ab.
 
@@ -192,16 +193,15 @@ X-Plane ist stark Mainthread-gebunden. Wenn XEarthLayer alle Kerne sättigt, kom
 - **Hyperthreading-Limitierung**: Threads auf demselben physischen Kern teilen sich Ausführungseinheiten, zusätzliche logische CPUs bringen daher nicht den Durchsatz zusätzlicher physischer Kerne
 - **X-Plane-Stuttering**: Die Frametime steigt, weil der X-Plane-Mainthread um CPU-Zeit konkurriert
 
-### Relevante Einstellungen
+### Relevante Einstellung
 
-Zwei Einstellungen in `~/.config/xearthlayer/config.ini` steuern, wie viel CPU XEarthLayer beansprucht:
+Wie viele Kacheln gleichzeitig entstehen, richtet sich nach der Zahl der CPU-Kerne. Begrenzen lässt sich nur die CPU-Last des Prefetch in `~/.config/xearthlayer/config.ini`:
 
 | Einstellung | Sektion | Standard | Funktion |
 |---|---|---|---|
-| `threads` | `[generation]` | Hälfte der CPU-Kerne | Worker-Threads für Tile-Generierung |
 | `capacity_share` | `[prefetch]` | `0.35` (0.05–0.50) | Prefetch-Kapazität als Anteil der Kapazität für On-Demand-Anfragen |
 
-**Faustregel**: Bei parallelem X-Plane-Betrieb sollte `threads` die Hälfte der *physischen* Kerne nicht überschreiten. Kostet Prefetch Framerate, wird `capacity_share` gesenkt — Prefetch konkurriert zwar nicht mehr mit X-Planes Kachelanfragen, aber weiterhin mit dem Simulator um CPU-Zeit.
+Kostet der Prefetch Framerate, wird `capacity_share` gesenkt. Der ältere Schlüssel `threads` in der Sektion `[generation]` ist wirkungslos.
 
 ---
 
@@ -216,7 +216,7 @@ Zwei Einstellungen in `~/.config/xearthlayer/config.ini` steuern, wie viel CPU X
 | X-Plane 12 Features | Regionale Mesh- und Terrain-Pakete (mit OXO erzeugt) sowie generierte Nachtbeleuchtung | Ja (Seasons integriert) |
 | Plattform | Linux, macOS (Apple Silicon) | Windows, Linux, macOS (Apple Silicon) |
 | Simulator | X-Plane 12 (X-Plane 11 ungetestet) | X-Plane 11.50+ und 12 |
-| Installation | `.deb`/`.rpm`/Tarball, AUR oder aus Quellcode | Binary-Installer oder Python |
+| Installation | `.deb`/`.rpm`/Tarball, Arch-PKGBUILD oder aus Quellcode | Binary-Installer oder Python |
 | Regionale Pakete | Integrierter Paketmanager (TUI und CLI) | Integrierte Overlay-Downloads |
 | GUI | CLI mit Live-Dashboard und Paketmanager-TUI | GUI mit Konfigurationspanels |
 
