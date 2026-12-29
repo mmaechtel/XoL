@@ -119,7 +119,7 @@
 
 ### FlyWithLua Scripts
 
-- [FlyWithLua Scripts](https://xol.emvisio.de/en/addon/flylua_scripts/index.html): Nine FlyWithLua scripts for X-Plane 12 — haze correction, turbulence, rain effects, SimBrief integration, screen overlay, FPS recovery, and birds.
+- [FlyWithLua Scripts](https://xol.emvisio.de/en/addon/flylua_scripts/index.html): Eight FlyWithLua scripts for X-Plane 12 — haze correction, turbulence, rain effects, SimBrief integration, screen overlay, and FPS recovery.
 - [3D Rain Stop](https://xol.emvisio.de/en/addon/flylua_scripts/3drainspeedstop.html): 3D Rain Stop for X-Plane 12 — FlyWithLua script that disables distracting 3D rain particles at high speed or altitude while keeping windshield rain.
 - [Dynamic Rain Rate](https://xol.emvisio.de/en/addon/flylua_scripts/rain_rate.html): Dynamic Rain Rate for X-Plane 12 — FlyWithLua script that scales rain intensity based on airspeed for more realistic precipitation effects.
 - [SimBrief Simple OFP](https://xol.emvisio.de/en/addon/flylua_scripts/simbrief_simple_ofp.html): SimBrief Simple OFP for X-Plane — FlyWithLua script that downloads and displays your SimBrief flight plan as an in-simulator overlay.
@@ -128,7 +128,6 @@
 - [SGES](https://xol.emvisio.de/en/addon/flylua_scripts/sges.html): SGES ground equipment for X-Plane — discontinued FlyWithLua script for GPU, fuel trucks, passengers, chocks and pushback; successor SGES NG in testing.
 - [X-ProTurb](https://xol.emvisio.de/en/addon/flylua_scripts/xproturb.html): X-ProTurb — FlyWithLua turbulence engine for X-Plane 12 with physics-based atmospheric models (MIL-F-8785C, ICAO 9625) and an aircraft-specific gust response.
 - [AutoHaze](https://xol.emvisio.de/en/addon/flylua_scripts/autohaze.html): AutoHaze is a FlyWithLua script for X-Plane 12 that replaces the default haze with turbidity derived from real satellite aerosol and weather data.
-- [Bird World](https://xol.emvisio.de/en/addon/flylua_scripts/bird_world.html): Bird World for X-Plane 12 — free FlyWithLua script with 59 animated bird species in 8 world regions, flocks, bird calls and bird strikes; runs on Linux.
 
 ### ToLiss Ecosystem
 
@@ -182,7 +181,8 @@
 
 ### Tools
 
-- [X-Plane Utility Plugins for Linux](https://xol.emvisio.de/en/addon/tools/index.html): Ten X-Plane utilities for Linux: BLU-fx, DataRefTool, Little XpConnect, Navigraph Simlink, SkunkCrafts Updater, XGS, XLinSpeak, WINCTRL, WXPlane live weather, and XOrganizer.
+- [X-Plane Utility Plugins for Linux](https://xol.emvisio.de/en/addon/tools/index.html): Eleven X-Plane utilities for Linux: Bird World, BLU-fx, DataRefTool, Little XpConnect, Navigraph Simlink, SkunkCrafts Updater, XGS, XLinSpeak, WINCTRL, WXPlane live weather, and XOrganizer.
+- [Bird World](https://xol.emvisio.de/en/addon/tools/bird_world.html): Bird World for X-Plane 12 — free FlyWithLua script with 59 animated species in 8 world regions, flocks, bird calls and bird strikes; runs on Linux.
 - [BLU-fx](https://xol.emvisio.de/en/addon/tools/blu_fx.html): BLU-fx for X-Plane 12 on Linux: color grading with brightness, contrast, color balance and presets. Native Linux build, profiles, SkunkCrafts Updater channels.
 - [DataRefTool](https://xol.emvisio.de/en/addon/tools/datareftool.html): DataRefTool (DRT) for X-Plane 12: browse, search, watch, and edit datarefs in real time. Essential for plugin development and debugging on Linux.
 - [Little XpConnect](https://xol.emvisio.de/en/addon/tools/littlexpconnect.html): Little XpConnect bridges X-Plane to Little Navmap on Linux: real-time position, weather, and AI traffic data via shared memory or network forwarding.

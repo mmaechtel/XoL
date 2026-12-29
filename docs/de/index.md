@@ -37,7 +37,7 @@ Diese Dokumentation ist ein offenes Projekt. Verbesserungen oder Erg채nzungen k�
 
 ### 2026-12-29
 
-- Neue Seite: [Bird World](addon/flylua_scripts/bird_world.md), ein kostenloses FlyWithLua-Skript mit 59 Vogelarten, Schw채rmen und Vogelschlag; unter Linux getestet
+- Neue Seite: [Bird World](addon/tools/bird_world.md), ein kostenloses FlyWithLua-Skript mit 59 animierten Arten, Schw채rmen und Vogelschlag; unter Linux getestet
 - Neue Seiten: [ORTHO4XP V4 (Ypsos)](scenery/orthophotography/ortho4xp_ypsos.md) und [XPTerrainBuilder](scenery/orthophotography/xpterrainbuilder.md), zwei auf Ortho4XP aufbauende Programme f체r statische Ortho-Kacheln
 - Neue Seite: [SimHeaven X-World](scenery/autogen/simheaven_xworld.md) beschreibt die kostenlosen Pakete, X-World Pro und die Installation unter Linux; das `scenery_packs.ini`-Beispiel in [Komponenten](scenery/aufbau_quellen/scenery_components.md) zeigt jetzt die Pro-Layer
 - Neue Seite: [XPAIS-Traffic](addon/traffic/xpais_traffic.md) zeigt echten Schiffsverkehr; die Seite zu XPAIS Marine Traffic entf채llt, weil es das Plugin nicht mehr gibt

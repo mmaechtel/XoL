@@ -1,5 +1,5 @@
 ---
-description: "Bird World für X-Plane 12 — kostenloses FlyWithLua-Skript mit 59 animierten Vogelarten in 8 Weltregionen, Schwärmen, Vogelrufen und Vogelschlag; läuft unter Linux."
+description: "Bird World für X-Plane 12 — kostenloses FlyWithLua-Skript mit 59 animierten Arten in 8 Weltregionen, Schwärmen, Vogelrufen und Vogelschlag; läuft unter Linux."
 ---
 # Bird World
 
@@ -15,6 +15,7 @@ Bird World ist ein kostenloses [FlyWithLua](../scripting/flywithlua.md)-Skript, 
 
 ## Funktionsumfang
 
+- **59 Arten in 8 Regionen:** Europa, Mittelmeerraum, Afrika, Asien, Australien, Neuseeland, Nordamerika und Südamerika; welche Arten erscheinen, hängt von Ort, Jahreszeit und Tageszeit ab — Flughunde zum Beispiel nachts
 - **Verhalten:** Flug, Schwarmbildung, Picken am Boden, Vogelzug und Vogelrufe
 - **Flugplätze:** In der Nähe von Flugplätzen sammeln sich mehr Vögel
 - **Vogelschlag:** Vögel können Triebwerke, Cockpit, Rumpf oder Tragflächen treffen

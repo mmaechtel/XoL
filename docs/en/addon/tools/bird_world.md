@@ -1,5 +1,5 @@
 ---
-description: "Bird World for X-Plane 12 — free FlyWithLua script with 59 animated bird species in 8 world regions, flocks, bird calls and bird strikes; runs on Linux."
+description: "Bird World for X-Plane 12 — free FlyWithLua script with 59 animated species in 8 world regions, flocks, bird calls and bird strikes; runs on Linux."
 ---
 # Bird World
 
@@ -15,6 +15,7 @@ Bird World is a free [FlyWithLua](../scripting/flywithlua.md) script that brings
 
 ## Features
 
+- **59 species in 8 regions:** Europe, Mediterranean, Africa, Asia, Australia, New Zealand, North America, and South America; which species appear depends on location, season, and time of day — flying foxes, for example, at night
 - **Behavior:** Flight, flocking, pecking on the ground, migration, and bird calls
 - **Airfields:** More birds gather near airfields
 - **Bird strikes:** Birds can hit the engines, cockpit, fuselage, or wings

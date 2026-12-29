@@ -37,7 +37,7 @@ This documentation is an open project. Improvements or additions can be contribu
 
 ### 2026-12-29
 
-- New page: [Bird World](addon/flylua_scripts/bird_world.md), a free FlyWithLua script with 59 bird species, flocks, and bird strikes; tested on Linux
+- New page: [Bird World](addon/tools/bird_world.md), a free FlyWithLua script with 59 animated species, flocks, and bird strikes; tested on Linux
 - New pages: [ORTHO4XP V4 (Ypsos)](scenery/orthophotography/ortho4xp_ypsos.md) and [XPTerrainBuilder](scenery/orthophotography/xpterrainbuilder.md), two programs based on Ortho4XP for static ortho tiles
 - New page: [SimHeaven X-World](scenery/autogen/simheaven_xworld.md) covers the free packages, X-World Pro, and installation on Linux; the `scenery_packs.ini` example in [Components](scenery/aufbau_quellen/scenery_components.md) now shows the Pro layers
 - New page: [XPAIS-Traffic](addon/traffic/xpais_traffic.md) shows real ship traffic; the page on XPAIS Marine Traffic has been removed because the plugin is no longer available
