@@ -105,7 +105,7 @@ Die vollständige Liste steht im [README](https://github.com/domvid2005/WXPlane#
 - **Radar:** Die Radarbilder selbst lassen sich nicht ans Bordwetterradar übergeben; WXPlane baut die Zellen als Wolken nach, ihre Basishöhe ist geschätzt. Echos werden nur angewandt, wenn eine METAR-Station im Suchradius liegt.
 - **Vorhersage statt Beobachtung:** Wolken in der Höhe und Wetter über offenem Wasser stammen aus dem GFS-Modell.
 - **Offline:** Ohne Internet bleibt das zuletzt gesetzte Wetter stehen. Ist Open-Meteo nicht erreichbar, gelten die alten Höhenwinde noch drei Stunden, danach gelten wieder die Werte von X-Plane.
-- **Turbulenz-Konflikte:** Läuft ein anderes Turbulenz-Addon — [X-ProTurb](../flylua_scripts/xproturb.md), Active Sky XP oder XPRealistic —, überlässt WXPlane ihm die Turbulenz und zeigt „TURBULENCE CONFLICT“.
+- **Turbulenz-Konflikte:** Läuft ein anderes Turbulenz-Addon — [X-ProTurb](../flylua_scripts/xproturb.md) oder XPRealistic —, überlässt WXPlane ihm die Turbulenz und zeigt „TURBULENCE CONFLICT“.
 
 ## Quellen
 

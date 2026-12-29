@@ -3,7 +3,7 @@ description: "AutoOrtho streamt Satellitenbilder in Echtzeit per FUSE in X-Plane
 ---
 # AutoOrtho
 
-**AutoOrtho** lädt Satellitenbilder während des Fluges nach und ersetzt damit die Standard-Bodentexturen von X-Plane durch [Orthophotos](../../glossary.md#orthofotos). Davon profitieren vor allem Sichtflüge (VFR).
+**AutoOrtho** lädt Satellitenbilder während des Fluges nach und ersetzt damit die Standard-Bodentexturen von X-Plane durch [Orthofotos](../../glossary.md#orthofotos). Davon profitieren vor allem Sichtflüge (VFR).
 
 Das ursprüngliche Projekt von kubilus1 hat zuletzt im Januar 2024 ein Release veröffentlicht. Weiterentwickelt wird AutoOrtho im [ProgrammingDinosaur Fork](https://github.com/ProgrammingDinosaur/autoortho4xplane), auf den sich diese Seite bezieht.
 
@@ -11,7 +11,7 @@ Das ursprüngliche Projekt von kubilus1 hat zuletzt im Januar 2024 ein Release v
 
 AutoOrtho mountet ein [FUSE-basiertes virtuelles Dateisystem](how_streaming_works.md). Fordert X-Plane eine [DDS](../../glossary.md#dds-directdraw-surface)-Textur an, liefert AutoOrtho sie mit Bildern eines Online-Kartendienstes aus. Vorgeladen wird entlang des tatsächlich geflogenen Tracks, auf Wunsch auch entlang einer SimBrief-Route. Den allgemeinen Aufbau beschreibt [Wie Ortho-Streaming funktioniert](how_streaming_works.md).
 
-Die Bilder sind flach, 3D-Objekte gibt es nicht. Für Gebäude und Vegetation empfiehlt sich [SimHeaven (X-World)](../../glossary.md#simheaven-x-world).
+Die Bilder selbst sind flach. Gebäude und Vegetation kommen aus Overlays. Das Szenerie-Set für X-Plane 12 enthält keine, dafür empfiehlt sich [SimHeaven (X-World)](../../glossary.md#simheaven-x-world).
 
 ### Der ProgrammingDinosaur Fork
 
@@ -46,7 +46,7 @@ Die Kartenquelle wird in den Einstellungen gewählt:
 
 | Anforderung | Details |
 |---|---|
-| Betriebssystem | Linux mit FUSE; außerdem Windows (WinFSP oder Dokan) und macOS auf Apple Silicon |
+| Betriebssystem | Linux mit FUSE; außerdem Windows (WinFsp oder Dokan) und macOS auf Apple Silicon |
 | Simulator | X-Plane 11.50+ oder X-Plane 12 |
 | Hardware | Kein festes Minimum, das Projekt verlangt eine halbwegs schnelle CPU |
 | Internetverbindung | Breitband |
@@ -108,7 +108,9 @@ Für jede Kachel braucht AutoOrtho ein [Mesh](../../glossary.md#mesh). Das Set w
 | [Overlays](../../glossary.md#overlay-szenerie) (Straßen, Wälder, Gebäude) | Keine, dafür SimHeaven X-World | Enthalten |
 | Größe pro Kachel | Etwa 12 MB | Etwa 3 MB |
 
-Die Kacheln werden beim Fliegen geladen oder vorher auf der Karte ausgewählt. Was auf der Karte geladen wurde, bleibt auf der Platte und funktioniert offline.
+Die Kacheln werden beim Fliegen geladen oder vorher auf der Karte ausgewählt. Auf der Karte geladene Kacheln bleiben auf der Platte; für [Orthofotos](../../glossary.md#orthofotos) ohne Internet beim Download **Imagery** mitwählen.
+
+AutoOrtho texturiert nur eigene Szenerie-Kacheln, nicht X-Planes Standard-Mesh. Wo keine solche Kachel vorhanden ist, zeigt X-Plane seine normale Szenerie ohne Orthofotos. Eigene Ortho4XP-Kacheln behandelt [Statisch + Streaming](static_plus_streaming.md).
 
 Regionen aus früheren Versionen übernimmt AutoOrtho beim ersten Start. Sie bleiben X-Plane-11-Szenerie und lassen sich in der Scenery Library ersetzen oder entfernen.
 
@@ -126,16 +128,16 @@ Alles lässt sich in der [GUI](../../glossary.md#gui-graphical-user-interface) e
 |---|---|
 | Image cache folder | Speicherort der Bilder (Standard `~/.autoortho-data/cache`, am besten auf einer SSD) |
 | Disk cache limit | Standard 30 GB, mindestens 10 GB |
-| Maximum zoom | Standardmäßig [Zoomstufe](../../glossary.md#zl-zoom-level) 16, an Flughäfen 18; fest oder höhenabhängig |
+| Maximum zoom | Standardmäßig [Zoomstufe](../../glossary.md#zl-zoom-level) 16, an Flughäfen 18; maximal 17, an Flughäfen und mit eigenen Kacheln 19; fest oder höhenabhängig |
 | When scenery is not ready | Auf volle Qualität warten, ausgewogen (Standard) oder im Flug nie warten |
-| Limits | Obergrenzen für RAM, Grafikspeicher, Download-Rate und CPU-Kerne |
+| Limits | Budgets für RAM und Grafikspeicher, Limits für Download-Rate und CPU-Kerne |
 
 Für Szenerie-Kacheln, die beim Fliegen geladen werden, gilt ein eigenes Limit (Standard 20 GB). Downloads über die Karte zählen bei keinem der beiden Limits mit und werden nicht gelöscht.
 
 !!! warning "Update von älteren Versionen"
     Die aktuelle Version wandelt den Bild-Cache in ein neues Format um, das ältere Versionen nicht lesen können. Nach einem Downgrade werden die Bilder erneut geladen. Wer sich den Rückweg offenhalten will, kopiert vorher den Cache-Ordner.
 
-Den Vergleich mit der in Rust geschriebenen Linux-Alternative enthält die Seite [XEarthLayer](xearthlayer.md#vergleich-mit-autoortho).
+Den Vergleich mit XEarthLayer enthält der Abschnitt [Vergleich mit AutoOrtho](xearthlayer.md#vergleich-mit-autoortho).
 
 ---
 
@@ -146,20 +148,14 @@ AutoOrtho streamt zur Laufzeit, [Ortho4XP](../../glossary.md#ortho4xp) erzeugt d
 | Dimension | AutoOrtho | Ortho4XP |
 |---|---|---|
 | Datenbeschaffung | On-Demand-Streaming zur Laufzeit | Vorab generiert (offline) |
-| Speicherbedarf | Cache mit einstellbarem Limit; Karten-Downloads bleiben erhalten | Dauerhaft pro Region (1–8 GB bei ZL17) |
-| Internetbedarf | Ja, außer bei vorab geladenen Gebieten | Nein (nach Generierung) |
-| Max. Zoomstufe | ZL17, an Flughäfen bis ZL19 | Bis ZL19 |
-| Spontanität | Sofort fliegbar, weltweit | Vorab-Generierung erforderlich (30 Min. bis Stunden) |
+| Speicherbedarf | Cache mit einstellbarem Limit; Karten-Downloads bleiben erhalten | Dauerhaft; mehrere GB pro Kachel bei ZL17 |
+| Internetbedarf | Ja, außer bei vorab geladener Szenerie samt Bildern | Nein (nach Generierung) |
+| Max. Zoomstufe | ZL17, an Flughäfen und mit eigenen Kacheln bis ZL19 | ZL19 mit Standard-Mesh, konfigurierbar bis ZL20 |
+| Vorbereitung für neue Gebiete | Keine | Kacheln erzeugen (30 Min. bis Stunden) |
 | Visuelle Konsistenz | Neue Gebiete anfangs teils unscharf | Sofort volle Qualität |
-| Offline-Fähigkeit | Vorab geladene Gebiete | Vollständig |
+| Offline-Fähigkeit | Vorab geladene Szenerie samt Bildern | Vollständig |
 
-**Welches System passt besser?**
-
-- **Habitueller Spieler** (wiederkehrende Stammflughäfen): Hier liegt Ortho4XP vorn. Nach einmaliger Generierung sind alle Daten lokal vorhanden, Netzwerk und Kartenserver spielen keine Rolle mehr.
-
-- **Explorativer Spieler** (ständig neue Destinationen): AutoOrtho ist die bessere Wahl, weil nichts vorab erzeugt werden muss. Mit Ortho4XP würde der Datenbestand stetig wachsen und kaum wiederverwendet.
-
-- **Hybrider Spieler**: Beide Systeme lassen sich [kombinieren](static_plus_streaming.md).
+Welcher Ansatz zu welchem Flugverhalten passt, steht unter [Welches System passt zu welchem Spielerprofil?](../orthophotography/orthophotography_intro.md#welches-system-passt-zu-welchem-spielerprofil). Beide Systeme lassen sich auch [kombinieren](static_plus_streaming.md).
 
 ---
 
@@ -168,18 +164,18 @@ AutoOrtho streamt zur Laufzeit, [Ortho4XP](../../glossary.md#ortho4xp) erzeugt d
 | Problem | Lösung |
 |---|---|
 | FUSE-Fehler beim Start | `user_allow_other` in `/etc/fuse.conf` prüfen |
-| Meldung über zu viele offene Dateien | Vor dem Start im Terminal `ulimit -n 524288` ausführen |
+| Meldung über zu viele offene Dateien | `ulimit -Hn` prüfen, dann im Terminal `ulimit -Sn 8192` ausführen und AutoOrtho daraus starten |
 | Absturz beim Start mit einer `libxkbcommon`-Assertion ([gemeldet für EndeavourOS](https://github.com/ProgrammingDinosaur/autoortho4xplane/issues/543)) | Mit `LD_PRELOAD=/usr/lib/libxkbcommon.so.0 ./autoortho` starten |
 | Fehlende oder defekte Texturen | Unter **Settings → Advanced → Cached Textures** den Haken bei **Also answer texture opens in native code** entfernen; reicht das nicht, auch bei **Read cached textures in native code** |
 | Hoher Speicherverbrauch auf langen Flügen | RAM-Limit unter **Settings → Limits** senken |
-| `HTTP 429: Too Many Requests` | Der Anbieter drosselt; Kartenquelle wechseln |
-| Unebenes Gelände am Flughafen | Ortho4XP-Patches oder `flatten 1` in der `apt.dat` verwenden und die Szenerie-Reihenfolge prüfen |
+| HTTP 429 (zu viele Anfragen) | Der Anbieter drosselt; Kartenquelle wechseln |
+| Unebenes Gelände am Flughafen | `1302 flatten 1` im Flughafendatensatz der `apt.dat` ergänzen oder eine eigene, gepatchte Ortho4XP-Kachel über AutoOrtho legen; Szenerie-Reihenfolge prüfen |
 
 Weitere Fälle behandelt die [FAQ des Forks](https://programmingdinosaur.github.io/autoortho4xplane/faq/).
 
 ### Log-Analyse
 
-Die Logdatei schreibt standardmäßig auf DEBUG-Level mit:
+AutoOrtho protokolliert standardmäßig auf DEBUG-Level:
 
 ```bash
 # Log mitlesen
@@ -195,8 +191,7 @@ grep -i "error" ~/.autoortho-data/logs/autoortho.log
 
 | Thema | Seite | Schwerpunkt |
 |---|---|---|
-| XPME | [XPME](xpme.md) | Closed-Source-Freemium-Alternative, hochauflösende Stufe kostenpflichtig |
-| XEarthLayer | [XEarthLayer](xearthlayer.md) | Rust-basierte Streaming-Alternative mit adaptivem Prefetch |
+| Ortho-Streaming | [Übersicht](index.md) | Die Ortho-Streamer für Linux |
 | Ortho4XP | [Ortho4XP](../orthophotography/ortho4xp.md) | Statische Ortho-Kachel-Generierung für Offline-Nutzung |
 | Statisch + Streaming | [Statisch + Streaming](static_plus_streaming.md) | Kombination lokaler Kacheln mit Streaming |
 | Szenerie-Komponenten | [Wie X-Plane die Welt aufbaut](../aufbau_quellen/scenery_components.md) | scenery_packs.ini-Ladereihenfolge und Schicht-Interaktion |

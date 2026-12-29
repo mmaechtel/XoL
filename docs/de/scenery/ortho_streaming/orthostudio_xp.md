@@ -3,23 +3,39 @@ description: "OrthoStudio XP unter Linux: Ortho-Streaming und Kachelbau für X-P
 ---
 # OrthoStudio XP
 
-**OrthoStudio XP** bringt [Orthofotos](../../glossary.md#orthofotos) in X-Plane 12, auch unter Linux. Die App kennt zwei Betriebsarten. **Live** streamt die Bilder während des Flugs. **Build** erzeugt vorab feste Kacheln nach den Regeln von [Ortho4XP](../../glossary.md#ortho4xp). Anders als [AutoOrtho](autoortho.md) und [XEarthLayer](xearthlayer.md) kommt sie ohne virtuelles Dateisystem aus. Das Programm ist kostenlos und steht unter der GPL v3 oder später.
+**OrthoStudio XP** bringt [Orthofotos](../../glossary.md#orthofotos) in X-Plane 12 und läuft unter Linux. Die App kennt zwei Betriebsarten: **Live** streamt die Bilder während des Flugs, **Build** erzeugt vorab feste Kacheln nach den Regeln von [Ortho4XP](../../glossary.md#ortho4xp). Ein virtuelles Dateisystem braucht sie nicht. Das Programm ist kostenlos und steht unter der GPL v3 oder später.
 
 !!! note "Junges Projekt"
     OrthoStudio XP gibt es erst seit September 2026, neue Versionen erscheinen in kurzen Abständen. Verhalten und Einstellungen können sich noch ändern.
 
 ## Funktionsweise
 
-AutoOrtho und XEarthLayer mounten ein [FUSE](../../glossary.md#fuse-filesystem-in-userspace)-Dateisystem und erzeugen eine Textur erst dann, wenn X-Plane sie liest. Live arbeitet im Voraus. Die [DDS](../../glossary.md#dds-directdraw-surface)-Texturen entstehen, bevor X-Plane sie anfordert, und liegen als normale Dateien auf der Platte, per Link in [Custom Scenery](../../glossary.md#custom-scenery) eingehängt. Ein kleines X-Plane-[Plugin](../../glossary.md#plugin) hält den Ladebildschirm an, bis der Boden rund um den Startort fertig ist.
+Die anderen [Ortho-Streamer](index.md) liefern Texturen unter Linux über ein [FUSE](../../glossary.md#fuse-filesystem-in-userspace)-Dateisystem. Die Betriebsart Live erzeugt die [DDS](../../glossary.md#dds-directdraw-surface)-Texturen dagegen, bevor X-Plane sie anfordert. Sie liegen als normale Dateien auf der Platte und sind in [Custom Scenery](../../glossary.md#custom-scenery) verlinkt. Ein kleines X-Plane-[Plugin](../../glossary.md#plugin) hält den Ladebildschirm an, bis der Boden rund um den Startort fertig ist.
 
-Im Flug wartet X-Plane nicht. Kommt eine Textur zu spät, erscheint sie zunächst etwas unscharf und wird später scharf. Wird Live beendet, fliegt der Simulator mit dem weiter, was auf der Platte liegt.
+Im normalen Flug wartet X-Plane nicht; nach einem Sprung oder Ortswechsel wartet es wie beim Flugstart. Kommt eine Textur zu spät, erscheint sie zunächst etwas unscharf und wird später scharf. Wird Live beendet, fliegt der Simulator mit dem weiter, was auf der Platte liegt.
 
 | Betriebsart | Ablauf | Internet im Flug |
 |---|---|---|
 | **Live** | Lädt und baut den Boden vor dem Flugzeug, bei geflogenem SimBrief-Plan entlang der Route | erforderlich |
 | **Build** | Erzeugt ausgewählte Kacheln vor dem Flug und installiert sie in Custom Scenery | für diese Kacheln nicht nötig |
 
-Die Oberfläche ist eine Seite, die die App lokal auf dem Rechner ausliefert. Unter Linux öffnet sie sich im Browser statt in einem eigenen Fenster.
+Bedient wird die App unter Linux im Browser, ein eigenes Fenster gibt es nicht. Die Seite dafür liefert sie lokal auf dem Rechner aus.
+
+## Kartenquellen und Zoomstufen
+
+Standard ist Bing Maps. Dazu kommen Esri/ArcGIS, EOX, mehrere nationale Dienste wie PNOA (Spanien) oder PDOK (Niederlande) sowie selbst eingetragene Quellen. Google, Yandex und Apple werden nicht angeboten. Fällt die gewählte Quelle aus, springt Bing Maps ein, bis sie wieder antwortet.
+
+Live arbeitet mit zwei [Zoomstufen](../../glossary.md#zl-zoom-level), eine für die Fläche und eine für die Umgebung von Flughäfen:
+
+| Einstellung | Wirkung |
+|---|---|
+| 15/17 | Weniger scharf, kleinster Download |
+| 16/16 | Flughäfen nicht schärfer als die Umgebung |
+| **16/18** (Standard) | Schärfere Flughäfen |
+| 16/19 | Flughäfen mit 8192-px-Texturen |
+| 17/19 | Überall 8192-px-Texturen |
+
+Eine neue Zoomstufe gilt ab dem nächsten Start von Live.
 
 ## Systemanforderungen
 
@@ -48,9 +64,9 @@ tar xzf OrthoStudio-XP-*-linux-x86_64.tar.gz
 ./orthostudio-xp    # oder direkt starten
 ```
 
-X-Plane sucht die App über die Umgebungsvariable `OSXP_XPLANE_DIR`, die Datei `~/.x-plane/x-plane_install_12.txt` und den Ordner `~/X-Plane 12`. Liegt der Simulator woanders, wird der Pfad in den Einstellungen eingetragen. Bei einer neuen Version ersetzt *Install and relaunch* den Programmordner, sofern er beschreibbar ist.
+Die App sucht X-Plane über die Umgebungsvariable `OSXP_XPLANE_DIR`, die Datei `~/.x-plane/x-plane_install_12.txt` und den Ordner `~/X-Plane 12`. Liegt der Simulator woanders, wird der Pfad in den Einstellungen eingetragen. Bei einer neuen Version ersetzt *Install and relaunch* den Programmordner, sofern er beschreibbar ist.
 
-## Einrichtung und Verwendung
+## Verwendung
 
 Beim ersten Start fragt die App, ob Kacheln gebaut oder mit Live geflogen werden soll. Ein Wechsel ist jederzeit möglich. Vor dem ersten Flug mit Live:
 
@@ -60,13 +76,13 @@ Beim ersten Start fragt die App, ob Kacheln gebaut oder mit Live geflogen werden
 
 Die Reihenfolge bei jedem Flug:
 
-1. *Start Live* klicken.
+1. *Start Live* klicken, sofern *Prepare* Live nicht schon gestartet hat.
 2. X-Plane starten und den Flug laden. Beim ersten Besuch einer Gegend dauert der Ladebildschirm länger.
 3. Nach dem Flug zuerst X-Plane beenden, dann *Stop* klicken.
 
 Die Flugzeugposition bezieht Live über UDP, und zwar über den Port, den X-Plane in den Netzwerkeinstellungen *Port we receive on (legacy)* nennt. Ein geänderter Port wirkt nach einem Neustart von Live.
 
-Im Flug versetzt *Jump ahead* das Flugzeug auf der Route nach vorn, *Pause* hält Download und Bau für eine Weile an. Solange der Client eines Online-Netzwerks (xPilot, swift) geladen ist, bleibt der Sprung gesperrt.
+Im Flug versetzt *Jump ahead* das Flugzeug auf der Route nach vorn, *Pause* stellt erst den geladenen Boden fertig und hält dann Download und Bau an. Solange der Client eines Online-Netzwerks (xPilot, swift) geladen ist, bleibt der Sprung gesperrt.
 
 ## Basisszenerie und Overlays
 
@@ -75,50 +91,34 @@ Live braucht ein [Mesh](../../glossary.md#mesh), also die Geländeform unter den
 | Mesh | Eigenschaften |
 |---|---|
 | **X-Plane** (Standard bei Neuinstallation) | Gelände und Flughäfen von X-Plane 12, kein Download |
-| **Live** | Eigenes, feineres Mesh in sechs Regionen mit je mehreren GB, vor dem Flug zu installieren |
+| **Live** | Optional: eigenes, feineres Mesh in sechs Regionen mit je 4 bis 35 GB, vor dem Flug zu installieren |
 | **Another tool's** | Ein vorhandenes Mesh im Format von AutoOrtho oder XPME |
 
-Straßen, Wälder und Gebäude bringt Live als [Overlays](../../glossary.md#overlay-szenerie) wieder mit. SimHeaven X-World lässt sich weiter nutzen, wenn dessen Pakete über Live einsortiert sind.
+Straßen, Wälder und Gebäude bringt Live als [Overlays](../../glossary.md#overlay-szenerie) wieder mit, außer über eigenen Kacheln und wo ein fremdes Overlay-Paket aktiv ist. SimHeaven X-World lässt sich weiter nutzen, wenn dessen Pakete über Live einsortiert sind.
 
-Das von Live geladene Mesh und die Masken stehen nicht unter der GPL, eine Weitergabe ist nur mit schriftlicher Zustimmung erlaubt. Für die Bilder gelten die Bedingungen des jeweiligen Kartendienstes.
+Mesh, Wassermasken, Overlays und Nachtdateien, die Live herunterlädt, stehen nicht unter der GPL; eine Weitergabe ist nur mit schriftlicher Zustimmung erlaubt. Für die Bilder gelten die Bedingungen des jeweiligen Kartendienstes.
 
 ### Zusammenspiel mit Ortho4XP
 
-Vorhandene Ortho4XP-Kacheln lassen sich in die *Library* importieren. In deren Ordner schreibt OrthoStudio XP nicht. Was Vorrang hat, legt die Einstellung *Your own tiles* fest:
+Vorhandene Ortho4XP-Kacheln lassen sich mit *Find tiles in a folder…* in die *Library* importieren. In deren Ordner schreibt OrthoStudio XP nicht. Was Vorrang hat, legt die Einstellung *Your own tiles* fest:
 
 - *Yours first* (Standard): eigene und importierte Kacheln bleiben sichtbar, dort lädt Live nichts
 - *Live everywhere*: Live liegt über den eigenen Kacheln, solange es läuft
 
 Am Rand zwischen eigenen Kacheln und dem Live-Mesh kann eine kleine Stufe im Gelände sichtbar sein. Auch andere Ortho-Szenerien, die in der `scenery_packs.ini` über Live stehen, haben Vorrang.
 
-Build selbst benötigt kein Ortho4XP. Es baut nur für X-Plane 12 und bringt weniger Kartenquellen mit als Ortho4XP. Relief und Overlays stammen aus der lokalen X-Plane-Installation, die Region muss dort also installiert sein.
+Build selbst benötigt kein Ortho4XP. Es baut nur für X-Plane 12 und bringt weniger Kartenquellen mit als Ortho4XP. Das Relief kommt standardmäßig von X-Plane; möglich sind auch Copernicus, USGS, Kanada-LiDAR, ANADEM oder eigene Höhendaten, etwa Sonnys Modelle für Europa. Die Region muss trotzdem in X-Plane installiert sein, von dort stammen Straßen, Wälder und Gebäude.
 
 !!! warning "Fremde Meshes ohne ihr Programm"
     Steht ein aktives Mesh von AutoOrtho oder XPME in Custom Scenery über Live, ohne dass das zugehörige Programm läuft, bricht X-Plane beim Laden ab. Solche Pakete sollten deaktiviert oder aus Custom Scenery verschoben und stattdessen unter *Mesh* ausgewählt werden.
 
-## Kartenquellen und Zoomstufen
-
-Standard ist Bing Maps. Dazu kommen Esri, EOX, mehrere nationale Dienste wie PNOA (Spanien) oder PDOK (Niederlande) sowie selbst eingetragene Quellen. Google, Yandex und Apple werden nicht angeboten. Fällt die gewählte Quelle aus, springt Bing Maps ein, bis sie wieder antwortet.
-
-Live arbeitet mit zwei [Zoomstufen](../../glossary.md#zl-zoom-level), eine für die Fläche und eine für die Umgebung von Flughäfen:
-
-| Einstellung | Wirkung |
-|---|---|
-| 15/17 | Weniger scharf, kleinster Download |
-| 16/16 | Flughäfen nicht schärfer als die Umgebung |
-| **16/18** (Standard) | Schärfere Flughäfen |
-| 16/19 | Flughäfen mit 8192-px-Texturen |
-| 17/19 | Überall 8192-px-Texturen |
-
-Eine neue Zoomstufe gilt ab dem nächsten Start von Live.
-
 ## Jahreszeiten, Nacht und Wasser
 
-**Jahreszeiten:** Live passt die Farben der Fotos an das in X-Plane gewählte Flugdatum an. Schnee gibt es nicht. Helligkeit, Kontrast, Sättigung, Farbtemperatur und Vegetation lassen sich je Jahreszeit nachregeln.
+**Jahreszeiten:** Standardmäßig passt Live außerhalb der Tropen die Farben der Fotos an das in X-Plane gewählte Flugdatum an; alternativ lässt sich eine feste Jahreszeit wählen. Schnee gibt es nicht. Helligkeit, Kontrast, Sättigung, Farbtemperatur und Vegetation lassen sich je Jahreszeit nachregeln.
 
 **Nacht:** Ortschaften auf den Fotos bekommen Straßenlampen und beleuchtete Flächen. Die Uhrzeit sollte vor dem Laden des Flugs eingestellt sein. Nach einem Wechsel von Tag auf Nacht im Flug bleiben bereits geladene Städte dunkel.
 
-**Wasser:** An der Küste läuft das Foto in das Wasser von X-Plane aus. Die Option *Soft banks* macht das auch bei Flüssen und Seen und kostet mehr Grafikspeicher und Plattenplatz.
+**Wasser:** Beim Live-Mesh läuft das Foto an Meer und großen Seen weich in das Wasser von X-Plane aus. Beim X-Plane-Mesh endet es ohne die Option *Soft banks* an der Uferlinie. Die Option macht auch die Ufer von Flüssen und Seen weich und kostet mehr Grafikspeicher und Plattenplatz. Bei fremden Meshes wirkt sie nicht.
 
 ## Cache und Pfade
 
@@ -130,16 +130,15 @@ Eine neue Zoomstufe gilt ab dem nächsten Start von Live.
 | Log der App | `~/.orthostudio/log/serve.log` |
 | Log von Live | `LogLive.txt` im X-Plane-Ordner |
 
-Texturen und heruntergeladene Bilder teilen sich bei Live ein Limit. Voreingestellt sind 20 GB, das Minimum liegt bei 10 GB für 16/18 und bei 20 GB für 16/19 und 17/19. Ist das Limit erreicht, räumt Live weg, was am längsten nicht gebraucht wurde. Die Variable `OSXP_HOME` verlegt `~/.orthostudio`.
+Texturen und heruntergeladene Bilder teilen sich bei Live ein Limit. Voreingestellt sind 20 GB, das Minimum liegt bei 10 GB für 16/18 und bei 20 GB für 16/19 und 17/19. Ist das Limit erreicht, räumt Live weg, was am längsten nicht gebraucht wurde, nie aber das, was X-Plane gerade anzeigen könnte. Die Variable `OSXP_HOME` verlegt `~/.orthostudio`.
 
 Zum Entfernen von Live aus X-Plane zuerst den Simulator beenden. Danach den Ordner `Resources/plugins/OrthoStudio XP Live` sowie in Custom Scenery die Links `z_osxp_live`, `y_osxp_live_overlays` und `y_osxp_live_lights` löschen.
 
 ## Bekannte Einschränkungen
 
-- Es darf nur ein Ortho-Programm gleichzeitig laufen. AutoOrtho, XEarthLayer oder XPME sind vor dem Start von Live zu beenden.
+- Es darf nur ein Ortho-Programm gleichzeitig laufen. Andere Ortho-Streamer sind vor dem Start von Live zu beenden.
 - Laut Projekt schreibt Live mehr auf die Platte als andere Streamer, weil jede Textur beim Schärfen komplett neu geschrieben wird.
 - Weit entfernte Außenkameras zeigen unscharfen Boden.
-- Mit dem X-Plane-Mesh und ohne *Soft banks* enden die Fotos an der Uferlinie.
 - Bei abgeschaltetem IPv6 startete in einem gemeldeten Fall unter Linux das Netzwerk von X-Plane nicht, und Live bekam keine Position ([Issue #31](https://github.com/radioharris/orthostudio-xp/issues/31)).
 
 ---
@@ -148,8 +147,9 @@ Zum Entfernen von Live aus X-Plane zuerst den Simulator beenden. Danach den Ordn
 
 | Thema | Seite | Schwerpunkt |
 |---|---|---|
-| AutoOrtho | [AutoOrtho](autoortho.md) | Streaming über FUSE |
-| XEarthLayer | [XEarthLayer](xearthlayer.md) | Rust-basiertes Streaming über FUSE |
+| Ortho-Streaming | [Ortho-Streaming](index.md) | Übersicht der Ortho-Streamer |
+| Funktionsweise Streaming | [Wie Ortho-Streaming funktioniert](how_streaming_works.md) | Texturkette, FUSE und Cache |
+| Statisch + Streaming | [Statisch + Streaming](static_plus_streaming.md) | Lokale Kacheln mit Streaming kombinieren |
 | Ortho4XP | [Ortho4XP](../orthophotography/ortho4xp.md) | Eigene Kacheln erzeugen |
 | Szenerie-Komponenten | [Wie X-Plane die Welt aufbaut](../aufbau_quellen/scenery_components.md) | scenery_packs.ini-Ladereihenfolge |
 

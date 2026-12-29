@@ -58,24 +58,21 @@ XEarthLayer unterstützt folgende Kartenanbieter (Auswahl über `provider.type` 
 - Google über GO2 (öffentliche Tile-Server, kein API-Key)
 - Google Maps API (kostenpflichtiger API-Key)
 - Apple Maps
-- ArcGIS
-- MapBox (Access-Token erforderlich)
+- Esri/ArcGIS
+- Mapbox (Access-Token erforderlich)
 - USGS (nur USA)
 
 ## Systemanforderungen
 
 | Anforderung | Empfehlung |
 |---|---|
-| Betriebssystem | Linux x86_64 mit FUSE (vorkompilierte Binaries: glibc 2.34 oder neuer); macOS auf Apple Silicon mit macFUSE |
+| Betriebssystem | Linux x86_64 mit FUSE (vorkompilierte Binaries: glibc 2.34 oder neuer); macOS auf Apple Silicon mit macFUSE; kein Windows-Build |
 | Simulator | X-Plane 12.4.0 oder neuer (für den Prefetch nötig) |
 | CPU und RAM | Mindestens 8 Kerne und 16 GB, empfohlen 12 Kerne und 32 GB |
 | GPU | 8 GB VRAM Minimum, 16+ GB empfohlen (für das X-Plane-Rendering) |
-| Internetverbindung | Mindestens 100 Mbit/s, empfohlen 500 Mbit/s |
+| Internetverbindung | Mindestens 300 Mbit/s, empfohlen 500 Mbit/s |
 | Speicher | SSD/NVMe für Disk-Cache |
 | Build-Umgebung | Rust über rustup und FUSE-3-Header (nur bei Build aus Quellcode) |
-
-!!! note "Plattformen"
-    XEarthLayer läuft unter Linux und unter macOS (Apple Silicon). Einen Windows-Build gibt es nicht.
 
 ## Installation
 
@@ -104,7 +101,7 @@ make install                    # Baut und installiert nach ~/.local/bin (GPU-Ba
 ```
 
 !!! warning "Umstieg von der vorherigen Paketgeneration"
-    Die aktuelle Bibliothek ist eine neu gebaute Welt mit neuen Regionscodes. Alte und neue Pakete überlappen sich und dürfen nicht parallel installiert sein. Alle alten Pakete müssen **vor** der Installation neuer Pakete entfernt werden — auch bevor der Setup-Wizard den Paketmanager anbietet. Nach dem Aktualisieren des Programms ausführen:
+    Die Pakete der aktuellen Bibliothek wurden weltweit neu gebaut und haben neue Regionscodes. Alte und neue Pakete überlappen sich und dürfen nicht parallel installiert sein. Alle alten Pakete müssen **vor** der Installation neuer Pakete entfernt werden — auch bevor der Setup-Wizard den Paketmanager anbietet. Nach dem Aktualisieren des Programms ausführen:
 
     ```bash
     xearthlayer config upgrade
@@ -118,7 +115,7 @@ Anschließend den Setup-Wizard starten:
 xearthlayer setup
 ```
 
-Der Setup-Wizard führt durch den [Custom Scenery](../../glossary.md#custom-scenery)-Ordner von X-Plane, den Paket-Speicherort, den Bildanbieter, die Netzwerkstufe (`network.connections`), die Cache-Dimensionierung und das Encoding-Backend (inklusive GPU-Adapter-Auswahl), erkennt SimHeaven X-World Pro und bietet zum Schluss an, den Paketmanager zu öffnen.
+Der Setup-Wizard fragt den [Custom Scenery](../../glossary.md#custom-scenery)-Ordner von X-Plane, den Speicherort der Pakete und den Kartenanbieter ab. Danach folgen Netzwerkstufe (`network.connections`), Cache-Größe und Encoding-Backend, bei GPU-Encoding auch der Adapter. SimHeaven X-World Pro erkennt er selbst. Zum Schluss bietet er an, den Paketmanager zu öffnen.
 
 XEarthLayer folgt den XDG-Konventionen:
 
@@ -168,6 +165,23 @@ Bei Nutzung von SimHeaven X-World Pro wird `packages.xworld_pro = true` gesetzt:
 
 Die Pakete stammen aus dem [XEarthLayer Regional Scenery Repository](https://github.com/samsoir/xearthlayer-regional-scenery) und werden mit OXO (Ortho4 XEarthLayer Orchestrator) erzeugt, einer Ortho4XP-basierten Build-Pipeline.
 
+## Eigene Ortho4XP-Kacheln
+
+Selbst gebaute Ortho4XP-Kacheln gehören in das Patch-Verzeichnis von XEarthLayer, ein Ordner je Patch:
+
+```
+~/.local/share/xearthlayer/patches/<Name>/
+├── Earth nav data/
+├── terrain/
+└── textures/
+```
+
+- Ein eigener Eintrag in `scenery_packs.ini` ist nicht nötig, die Kacheln laufen über `zzXEL_ortho`. Bei einer 1°-Kachel mit eigenem DSF hat der Patch Vorrang vor dem Regionspaket.
+- Vorhandene DDS-Dateien werden unverändert ausgeliefert. Wo sie fehlen, streamt XEarthLayer Bilder auf das eigene Mesh, allerdings erst auf Anforderung, ohne Prefetch.
+- So lassen sich eigene Meshes nutzen, etwa in Ortho4XP mit [Sonnys LiDAR-Höhendaten](../orthophotography/ortho4xp.md#integration-von-lidar-daten) gebaut.
+- Overlays kommen nicht aus dem Patch. Ortho4XP-Overlays werden wie gewohnt in Custom Scenery eingebunden.
+- Mindestens ein XEarthLayer-Ortho-Paket muss installiert sein, sonst startet `xearthlayer run` nicht.
+
 ## Netzwerk
 
 Die Einstellung `network.connections` in der `[network]`-Sektion von `config.ini` legt fest, wie viele Verbindungen XEarthLayer für Szenerie, Prefetch und Paket-Downloads öffnet:
@@ -180,14 +194,14 @@ Die Einstellung `network.connections` in der `[network]`-Sektion von `config.ini
 
 ## CPU-Tuning
 
-Auch mit dem effizienten ISPC-Backend bleibt die DDS-Komprimierung CPU-intensiv. XEarthLayer leitet seine interne Parallelität (Download-, Encoding- und Disk-I/O-Pools) aus der Zahl der logischen Kerne ab; diese Pool-Größen sind nicht konfigurierbar. Ältere Schlüssel wie `cpu_concurrent` oder `max_concurrent_jobs` in der `[executor]`-Sektion sind wirkungslos und werden von `xearthlayer config upgrade` entfernt.
+Auch mit dem effizienten ISPC-Backend bleibt die DDS-Komprimierung CPU-intensiv. XEarthLayer leitet seine interne Parallelität (Download-, Encoding- und Disk-I/O-Pools) aus der Zahl der logischen Kerne ab; diese Pool-Größen sind nicht konfigurierbar. Ältere Schlüssel wie `cpu_concurrent` oder `max_concurrent_jobs` in der `[executor]`-Sektion sind wirkungslos und werden von `xearthlayer config upgrade` entfernt. Auch `threads` in der Sektion `[generation]` hat keine Wirkung mehr.
 
 !!! tip "GPU-Encoding als Alternative"
     Für Systeme mit einer zweiten GPU siehe [DDS-Komprimierungs-Backends](#dds-komprimierungs-backends).
 
 ### Das Problem
 
-X-Plane ist stark Mainthread-gebunden. Wenn XEarthLayer alle Kerne sättigt, kommt es zu:
+X-Plane hängt stark von einem einzelnen Thread ab, dem Mainthread. Lastet XEarthLayer alle Kerne aus, hat das diese Folgen:
 
 - **Thread-Überbelegung**: Mehr aktive Threads als verfügbare Kerne erzwingen ständige Context-Switches
 - **Hyperthreading-Limitierung**: Threads auf demselben physischen Kern teilen sich Ausführungseinheiten, zusätzliche logische CPUs bringen daher nicht den Durchsatz zusätzlicher physischer Kerne
@@ -195,13 +209,13 @@ X-Plane ist stark Mainthread-gebunden. Wenn XEarthLayer alle Kerne sättigt, kom
 
 ### Relevante Einstellung
 
-Wie viele Kacheln gleichzeitig entstehen, richtet sich nach der Zahl der CPU-Kerne. Begrenzen lässt sich nur die CPU-Last des Prefetch in `~/.config/xearthlayer/config.ini`:
+Einstellbar ist nur die CPU-Last des Prefetch, und zwar in `~/.config/xearthlayer/config.ini`:
 
 | Einstellung | Sektion | Standard | Funktion |
 |---|---|---|---|
 | `capacity_share` | `[prefetch]` | `0.35` (0.05–0.50) | Prefetch-Kapazität als Anteil der Kapazität für On-Demand-Anfragen |
 
-Kostet der Prefetch Framerate, wird `capacity_share` gesenkt. Der ältere Schlüssel `threads` in der Sektion `[generation]` ist wirkungslos.
+Kostet der Prefetch Framerate, wird `capacity_share` gesenkt.
 
 ---
 
@@ -211,9 +225,9 @@ Kostet der Prefetch Framerate, wird `capacity_share` gesenkt. Der ältere Schlü
 |---|---|---|
 | Programmiersprache | Rust (+ optionale GPU Compute Shaders) | Python + native C-Pipeline |
 | DDS-Komprimierung | ISPC SIMD (Standard) oder GPU-beschleunigt | C-basiert mit dediziertem Decode-Pool |
-| Prefetch-Strategie | Geschwindigkeitsskalierte Box vor dem Flugzeug, eigene Prefetch-Spur | Positionsbasiert, optional entlang der SimBrief-Route |
+| Prefetch-Strategie | Geschwindigkeitsskalierte Box vor dem Flugzeug, eigene Prefetch-Spur | Entlang des geflogenen Tracks, optional entlang der SimBrief-Route |
 | Cache-Eviction | Automatisch (ältere Kacheln werden entfernt) | Automatisch (Karten-Downloads bleiben erhalten) |
-| X-Plane 12 Features | Regionale Mesh- und Terrain-Pakete (mit OXO erzeugt) sowie generierte Nachtbeleuchtung | Ja (Seasons integriert) |
+| X-Plane 12 Features | Jahreszeiten über die Season-Raster von X-Plane 12 in den Regionalpaketen (mit OXO erzeugt) sowie generierte Nachtbeleuchtung | Ja (Seasons integriert) |
 | Plattform | Linux, macOS (Apple Silicon) | Windows, Linux, macOS (Apple Silicon) |
 | Simulator | X-Plane 12 (X-Plane 11 ungetestet) | X-Plane 11.50+ und 12 |
 | Installation | `.deb`/`.rpm`/Tarball, Arch-PKGBUILD oder aus Quellcode | Release-Download (Linux: Tarball) oder aus Quellcode |
@@ -228,8 +242,7 @@ XEarthLayer richtet sich an Linux-Nutzer, die maximale Streaming-Performance dur
 
 | Thema | Seite | Schwerpunkt |
 |---|---|---|
-| XPME | [XPME](xpme.md) | Closed-Source-Freemium-Alternative, hochauflösende Stufe kostenpflichtig |
-| AutoOrtho | [AutoOrtho](autoortho.md) | Alternative Streaming-Lösung mit breiterer Plattformunterstützung |
+| Ortho-Streaming | [Ortho Streaming](index.md) | Die Streamer im Überblick |
 | Ortho4XP | [Ortho4XP](../orthophotography/ortho4xp.md#pakete-fur-ortho-streaming-bauen) | Bau der Mesh-only-DSF/TER-Pakete, auf die dieser Layer aufsetzt |
 | Statisch + Streaming | [Statisch + Streaming](static_plus_streaming.md) | Kombination lokaler Kacheln mit Streaming |
 | Szenerie-Komponenten | [Wie X-Plane die Welt aufbaut](../aufbau_quellen/scenery_components.md) | scenery_packs.ini-Ladereihenfolge |

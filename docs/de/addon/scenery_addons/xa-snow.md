@@ -7,7 +7,7 @@ xa-snow ist ein eigenständiges [Plugin](../../glossary.md#plugin) von hotbso, d
 
 !!! warning "Eingestellt"
 
-    Der Entwickler hat xa-snow für überholt erklärt und das Repository archiviert: X-Plane 12.4.4 unterstützt liegenden Schnee nativ. Die letzte Version bleibt verfügbar, weitere Updates gibt es nicht. Laminar Research bittet darum, xa-snow vor dem Einsatz von X-Plane 12.4.4 zu entfernen, weil es X-Planes globale Schneeparameter überschreibt. Der Entwickler von [XP SnowState](xp_snowstate.md) (Beta) bittet um dasselbe.
+    Der Entwickler hat xa-snow für überholt erklärt und das Repository archiviert: X-Plane 12.4.4 unterstützt liegenden Schnee nativ. Die letzte Version bleibt verfügbar, weitere Updates gibt es nicht. Laminar Research bittet darum, xa-snow vor dem Einsatz von X-Plane 12.4.4 zu entfernen, weil es X-Planes globale Schneeparameter überschreibt. Der Entwickler von [XP SnowState](xp_snowstate.md) bittet um dasselbe.
 
 ## Hintergrund
 

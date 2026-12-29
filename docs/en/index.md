@@ -40,7 +40,7 @@ This documentation is an open project. Improvements or additions can be contribu
 - New page: [OrthoStudio XP](scenery/ortho_streaming/orthostudio_xp.md) streams orthophotos without FUSE and can also build permanent tiles
 - [AutoOrtho](scenery/ortho_streaming/autoortho.md): rewritten for the current version, with the new Linux installation and scenery tiles instead of regional packages
 - [XPME](scenery/ortho_streaming/xpme.md): can be used alongside Ortho4XP tiles; license, cache, and terrain modes updated
-- [XEarthLayer](scenery/ortho_streaming/xearthlayer.md): system requirements and CPU tuning corrected
+- [XEarthLayer](scenery/ortho_streaming/xearthlayer.md): new section on using your own Ortho4XP tiles and custom meshes
 - [ToLiss Mods](addon/toliss/mods/index.md): the downloads of [RealWings](addon/toliss/mods/realwings.md) and the [Durantula mod](addon/toliss/mods/durantula_wing_mod.md) are no longer available, and [ToLiss Photon](addon/toliss/mods/toliss_photon.md) is now only available on GitHub; the [Carda engines](addon/toliss/mods/carda_engines.md) are explicitly approved by ToLiss
 - [ToLiss Ecosystem](addon/toliss/toliss_ecosystem.md): new entry for the official [Terrain Data Package](addon/toliss/toliss_ecosystem.md#toliss-terrain-data-package); scripts based on X-Airbus need version 1.17 or later after the December ToLiss updates
 - [SimLoad Manager](addon/traffic/simloadmanager.md): ground power is now set up in the profile, ready-made profiles are in the Community view

@@ -31,7 +31,7 @@ SimHeaven X-World stellt eine Szenerie-Erweiterung dar, die die Standard-Szeneri
 
 Die Erweiterung deckt verschiedene Regionen ab: X-World Europe bietet detaillierte europäische Städte und Landschaften, X-World America umfasst nord- und südamerikanische Regionen, X-World Asia präsentiert asiatische Städte und Landschaften, X-World Africa zeigt afrikanische Regionen, und X-World Oceania stellt Australien und Ozeanien dar.
 
-Die Installation erfolgt manuell im Custom Scenery Verzeichnis. Die Erweiterung ist kompatibel mit Ortho4XP und AutoOrtho, optimiert für X-Plane 12 und wird durch regelmäßige Updates und Verbesserungen kontinuierlich weiterentwickelt.
+Die Installation erfolgt manuell im Custom Scenery Verzeichnis. Die Erweiterung ist kompatibel mit Ortho4XP und Ortho-Streaming, optimiert für X-Plane 12 und wird durch regelmäßige Updates und Verbesserungen kontinuierlich weiterentwickelt.
 
 Die klassischen X-World-Pakete für X-Plane 11 und X-Plane 12 bleiben kostenlose Downloads auf [simheaven.com](https://simheaven.com/xp12-sceneries/) und werden weiterhin gepflegt. Daneben bietet SimHeaven inzwischen eine kommerzielle Linie an: [X-World Pro](https://simheaven.com/x-world-pro/).
 
@@ -78,7 +78,7 @@ Pro und die freie Linie schließen sich gegenseitig aus: pro Kontinent läuft en
 
 Auf [x-plane.org](https://forums.x-plane.org/) findet sich eine umfangreiche Auswahl an kostenlosen und günstigen Szenerien. Die Community bietet eine Vielzahl von Flughäfen an, darunter verbesserte Versionen von Standard-Flughäfen und historische Flughäfen. Im Bereich der Landschaften stehen verbesserte Geländedaten, detailliertere Vegetation und spezielle Regionen zur Verfügung.
 
-Für die Erstellung und Verwaltung von Szenerien stehen verschiedene Tools zur Verfügung. [Ortho4XP](../orthophotography/ortho4xp.md) ermöglicht die Erstellung eigener Orthofoto-Szenerien, während [AutoOrtho](../ortho_streaming/autoortho.md) automatische Orthofoto-Szenerien bereitstellt. [XRoad](../../addon/scenery_addons/xroad.md) bietet verbesserte Straßennetze für eine realistischere Darstellung der Infrastruktur.
+Für die Erstellung und Verwaltung von Szenerien stehen verschiedene Tools zur Verfügung. [Ortho4XP](../orthophotography/ortho4xp.md) ermöglicht die Erstellung eigener Orthofoto-Szenerien, während [Ortho-Streaming](../ortho_streaming/index.md) Orthofoto-Szenerien automatisch bereitstellt. [XRoad](../../addon/scenery_addons/xroad.md) bietet verbesserte Straßennetze für eine realistischere Darstellung der Infrastruktur.
 
 ## Payware-Szenerien
 
@@ -105,7 +105,6 @@ Zur besseren Übersicht und Planung der Flugsimulation stehen zwei selbst erstel
 |---|---|---|
 | Szenerie-Komponenten | [Wie X-Plane die Welt aufbaut](scenery_components.md) | Mesh, Ortho, Autogen und scenery_packs.ini-Ladereihenfolge |
 | Orthofotografie | [Konzepte & Methoden](../orthophotography/orthophotography_intro.md) | Statische vs. Streaming-Ansätze für Bodentexturen |
-| AutoOrtho | [AutoOrtho](../ortho_streaming/autoortho.md) | Echtzeit-Ortho-Streaming mit globaler Abdeckung |
-| XEarthLayer | [XEarthLayer](../ortho_streaming/xearthlayer.md) | Rust-basiertes Streaming mit adaptivem Prefetch |
+| Ortho-Streaming | [Ortho Streaming](../ortho_streaming/index.md) | Die Streamer im Überblick |
 | XOrganizer | [XOrganizer](../../addon/tools/xorganizer.md) | Szenerie-Verwaltung und scenery_packs.ini-Editor |
 | GPU & VRAM | [GPU & VRAM](../../fundamentals/performance/gpu_vram.md) | VRAM-Auswirkungen der Szeneriequalität |

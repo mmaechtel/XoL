@@ -7,7 +7,7 @@ xa-snow is a standalone [plugin](../../glossary.md#plugin) by hotbso that sets X
 
 !!! warning "Discontinued"
 
-    The developer has declared xa-snow obsolete and archived the repository: X-Plane 12.4.4 supports accumulated snow natively. The last release remains available, but there will be no further updates. Laminar Research asks users to remove xa-snow before using X-Plane 12.4.4, because it overrides X-Plane's global snow parameters. The developer of [XP SnowState](xp_snowstate.md) (beta) asks for the same.
+    The developer has declared xa-snow obsolete and archived the repository: X-Plane 12.4.4 supports accumulated snow natively. The last release remains available, but there will be no further updates. Laminar Research asks users to remove xa-snow before using X-Plane 12.4.4, because it overrides X-Plane's global snow parameters. The developer of [XP SnowState](xp_snowstate.md) asks for the same.
 
 ## Background
 

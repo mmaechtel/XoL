@@ -31,7 +31,7 @@ Diese Transparenz hat konkrete Auswirkungen auf die Flugsimulation:
 - **Display-Server-Wahl:** [Wayland oder X11](linux/optimizations/displayserver.md) lassen sich je nach GPU und Compositor-Verhalten auswählen
 - **Treiber-Kontrolle:** GPU-Treiberversion, Persistence Mode und Energieverwaltung sind frei konfigurierbar — siehe [Nvidia-Treiber](linux/optimizations/nvidia.md)
 - **Dateisystem-Optimierung:** Mount-Optionen, I/O-Scheduler und TRIM lassen sich für schnelles Szenerie-Laden anpassen — siehe [Dateisystem](linux/optimizations/filesystem.md)
-- **Szenerie-Streaming:** Tools wie [AutoOrtho](scenery/ortho_streaming/autoortho.md) und [XEarthLayer](scenery/ortho_streaming/xearthlayer.md) streamen Satellitenbilder on demand über virtuelle FUSE-Dateisysteme — ein Linux-Kernel-Feature, das die Lücke schließt, wo X-Planes SDK keine Hooks für das Textur-Laden bietet
+- **Szenerie-Streaming:** [Ortho-Streamer](scenery/ortho_streaming/index.md) laden Satellitenbilder on demand, die meisten über virtuelle FUSE-Dateisysteme — ein Linux-Kernel-Feature, das die Lücke schließt, wo X-Planes SDK keine Hooks für das Textur-Laden bietet
 - **Nachvollziehbarkeit:** Wenn Mikroruckler auftreten, lässt sich die Ursache bis auf Kernel-Ebene zurückverfolgen — Scheduler-Entscheidungen, Interrupt-Timing, Treiber-Verhalten. Nichts ist eine Black Box.
 - **Stabilität:** Debian Stable bietet eine vorhersagbare Basis ohne überraschende OS-Upgrades, erzwungene Neustarts oder Breaking Changes während einer Session.
 

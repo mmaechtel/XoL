@@ -3,11 +3,11 @@ description: "ToLiss Photon reworks exterior and cockpit lighting on the ToLiss 
 ---
 # ToLiss Photon
 
+ToLiss Photon reworks the lighting of the ToLiss Airbus fleet in [X-Plane](../../../glossary.md#x-plane) 12. Every exterior light is re-authored in the aircraft's OBJ files, a native plugin takes over the beacon and strobe flashing, and an optional cockpit lighting set by Gus Rodrigues is installed alongside it. Which lamp technology the aircraft uses — halogen and Xenon, LED, or a mix — is switchable in the simulator and saved per livery.
+
 !!! note "Available on GitHub only"
 
     The download page on forums.x-plane.org has not been accessible since December 2026; GitHub remains the only source. The latest GitHub release predates version 1.3 of the ToLiss A330-900 with its reworked cockpit — compatibility with that version is unconfirmed.
-
-ToLiss Photon reworks the lighting of the ToLiss Airbus fleet in [X-Plane](../../../glossary.md#x-plane) 12. Every exterior light is re-authored in the aircraft's OBJ files, a native plugin takes over the beacon and strobe flashing, and an optional cockpit lighting set by Gus Rodrigues is installed alongside it. Which lamp technology the aircraft uses — halogen and Xenon, LED, or a mix — is switchable in the simulator and saved per livery.
 
 ## Background
 

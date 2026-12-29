@@ -9,9 +9,9 @@ The original project by kubilus1 published its last release in January 2024. Dev
 
 ## How It Works
 
-AutoOrtho mounts a [FUSE-based virtual file system](how_streaming_works.md) and answers X-Plane's requests for [DDS](../../glossary.md#dds-directdraw-surface) textures with imagery from an online map provider. It downloads ahead along the track the aircraft actually flies, optionally along a SimBrief route. The general architecture is described in [How Ortho Streaming Works](how_streaming_works.md).
+AutoOrtho mounts a [FUSE-based virtual file system](how_streaming_works.md) and answers X-Plane's requests for [DDS](../../glossary.md#dds-directdraw-surface) textures with imagery from an online map provider. It downloads imagery ahead of the aircraft based on its current track or, optionally, a SimBrief route. The general architecture is described in [How Ortho Streaming Works](how_streaming_works.md).
 
-The imagery is flat: there are no 3D objects. For buildings and vegetation, [SimHeaven (X-World)](../../glossary.md#simheaven-x-world) is recommended.
+The imagery itself is flat. Buildings and vegetation come from overlays. The X-Plane 12 scenery set includes none, so add [SimHeaven (X-World)](../../glossary.md#simheaven-x-world) for them.
 
 ### The ProgrammingDinosaur Fork
 
@@ -46,7 +46,7 @@ The map source is selected in the settings:
 
 | Requirement | Details |
 |---|---|
-| Operating system | Linux with FUSE; also Windows (WinFSP or Dokan) and macOS on Apple Silicon |
+| Operating system | Linux with FUSE; also Windows (WinFsp or Dokan) and macOS on Apple Silicon |
 | Simulator | X-Plane 11.50+ or X-Plane 12 |
 | Hardware | No fixed minimum; the project asks for a reasonably fast CPU |
 | Internet connection | Broadband |
@@ -95,7 +95,7 @@ python -m autoortho
 
 ## Usage
 
-On first start, a setup wizard asks for the X-Plane folder, the scenery set, the cache folder, the quality target and resource limits. After that, **Start Streaming** mounts the file system. X-Plane is started afterwards, so that it sees the mounted folders.
+On first start, a setup wizard asks for the X-Plane folder, the scenery set, the cache folder, the quality target and resource limits. After that, **Start Streaming** mounts the file system. Start X-Plane only after that, or it will not see the mounted folders.
 
 ### Scenery Sets
 
@@ -108,9 +108,11 @@ AutoOrtho needs a base [mesh](../../glossary.md#mesh) for each tile. The set is 
 | [Overlays](../../glossary.md#overlay-scenery) (roads, forests, buildings) | None, use SimHeaven X-World | Included |
 | Size per tile | About 12 MB | About 3 MB |
 
-Tiles download as you fly, or you select them on the map beforehand. Tiles downloaded on the map stay on disk and work offline.
+Tiles download as you fly, or you select them on the map beforehand. Tiles downloaded on the map stay on disk; for offline [orthophotos](../../glossary.md#orthophotos), include **Imagery** in the download.
 
-Regions installed with earlier versions are moved over on first start and remain X-Plane 11 scenery. The Scenery Library offers to replace or remove them.
+AutoOrtho textures only its own scenery tiles, not X-Plane's default mesh. Where there is no such tile, X-Plane shows its normal scenery without orthophotos. Own Ortho4XP tiles are covered in [Static + Streaming](static_plus_streaming.md).
+
+On first start, AutoOrtho migrates regions installed with earlier versions. They remain X-Plane 11 scenery. The Scenery Library offers to replace or remove them.
 
 ### scenery_packs.ini
 
@@ -126,40 +128,34 @@ All settings are available in the [GUI](../../glossary.md#gui-graphical-user-int
 |---|---|
 | Image cache folder | Where imagery is stored (default `~/.autoortho-data/cache`, preferably on an SSD) |
 | Disk cache limit | Default 30 GB, minimum 10 GB |
-| Maximum zoom | [Zoom level](../../glossary.md#zl-zoom-level) 16 by default, 18 near airports; fixed or altitude-based |
+| Maximum zoom | [Zoom level](../../glossary.md#zl-zoom-level) 16 by default, 18 near airports; up to 17, or 19 near airports and with custom tiles; fixed or altitude-based |
 | When scenery is not ready | Wait for full quality, balanced (default) or never wait in flight |
-| Limits | Caps for RAM, graphics memory, download speed and CPU cores |
+| Limits | Budgets for RAM and graphics memory, limits for download speed and CPU cores |
 
 Scenery tiles downloaded while flying have their own limit (default 20 GB). Downloads made on the map do not count towards either limit and are not removed.
 
 !!! warning "Updating from older versions"
     The current version converts the imagery cache to a new format that older versions cannot read. Going back means downloading the imagery again, so copy the cache folder first if you want that option.
 
-For a comparison with the Rust-based Linux alternative, see [XEarthLayer](xearthlayer.md#comparison-with-autoortho).
+For a comparison with XEarthLayer, see [Comparison with AutoOrtho](xearthlayer.md#comparison-with-autoortho).
 
 ---
 
 ## Comparison with Ortho4XP
 
-AutoOrtho streams at runtime, [Ortho4XP](../../glossary.md#ortho4xp) generates tiles in advance.
+AutoOrtho streams imagery while you fly; [Ortho4XP](../../glossary.md#ortho4xp) generates tiles in advance.
 
 | Dimension | AutoOrtho | Ortho4XP |
 |---|---|---|
 | Data acquisition | On-demand streaming at runtime | Pre-generated (offline) |
-| Storage requirements | Cache with a configurable limit; map downloads are kept | Permanent per region (1–8 GB at ZL17) |
-| Internet required | Yes, unless downloaded in advance | No (after generation) |
-| Max zoom level | ZL17, up to ZL19 near airports | Up to ZL19 |
-| Spontaneity | Instantly flyable, worldwide | Pre-generation required (30 min to hours) |
+| Storage requirements | Cache with a configurable limit; map downloads are kept | Permanent; several GB per tile at ZL17 |
+| Internet required | Yes, unless scenery and imagery were downloaded in advance | No (after generation) |
+| Max zoom level | ZL17, up to ZL19 near airports or with custom tiles | ZL19 with the default mesh, configurable up to ZL20 |
+| Preparing new areas | None | Generate tiles first (30 min to hours) |
 | Visual consistency | New areas may load blurry at first | Immediate full quality |
-| Offline capability | Areas downloaded in advance | Full |
+| Offline capability | Scenery and imagery downloaded in advance | Full |
 
-**Which system is a better fit?**
-
-- **Habitual player** (recurring home airports): Ortho4XP has the advantage here. After one-time generation, the data is stored locally and there is no dependency on network or map servers.
-
-- **Explorative player** (constantly new destinations): AutoOrtho is the better choice, with no pre-generation. With Ortho4XP the dataset would keep growing and rarely be reused.
-
-- **Hybrid player**: [Combine both systems](static_plus_streaming.md).
+Which approach suits which way of flying is covered under [Which System Suits Which Player Profile?](../orthophotography/orthophotography_intro.md#which-system-suits-which-player-profile). Both systems can also be [combined](static_plus_streaming.md).
 
 ---
 
@@ -168,12 +164,12 @@ AutoOrtho streams at runtime, [Ortho4XP](../../glossary.md#ortho4xp) generates t
 | Problem | Solution |
 |---|---|
 | FUSE error at startup | Check `user_allow_other` in `/etc/fuse.conf` |
-| Error about too many open files | Run `ulimit -n 524288` in the terminal before starting AutoOrtho |
+| Error about too many open files | Check `ulimit -Hn`, then run `ulimit -Sn 8192` in the terminal and start AutoOrtho from it |
 | Crash at startup with a `libxkbcommon` assertion ([reported for EndeavourOS](https://github.com/ProgrammingDinosaur/autoortho4xplane/issues/543)) | Start with `LD_PRELOAD=/usr/lib/libxkbcommon.so.0 ./autoortho` |
 | Missing or broken textures | **Settings → Advanced → Cached Textures**: untick **Also answer texture opens in native code**; if that is not enough, also **Read cached textures in native code** |
 | High memory use on long flights | Lower the RAM limit under **Settings → Limits** |
-| `HTTP 429: Too Many Requests` | The provider is throttling; switch to another map source |
-| Uneven terrain at airports | Use Ortho4XP patches or `flatten 1` in `apt.dat`, and check the scenery order |
+| HTTP 429 (too many requests) | The provider is throttling; switch to another map source |
+| Uneven terrain at airports | Add `1302 flatten 1` to the airport's `apt.dat` record or place an own patched Ortho4XP tile above AutoOrtho; check the scenery order |
 
 Further cases are covered in the [fork's FAQ](https://programmingdinosaur.github.io/autoortho4xplane/faq/).
 
@@ -195,8 +191,7 @@ grep -i "error" ~/.autoortho-data/logs/autoortho.log
 
 | Topic | Page | Focus |
 |---|---|---|
-| XPME | [XPME](xpme.md) | Closed-source freemium alternative, paid high-resolution tier |
-| XEarthLayer | [XEarthLayer](xearthlayer.md) | Rust-based streaming alternative with adaptive prefetch |
+| Ortho Streaming | [Overview](index.md) | The ortho streamers for Linux |
 | Ortho4XP | [Ortho4XP](../orthophotography/ortho4xp.md) | Static ortho tile generation for offline use |
 | Static + Streaming | [Static + Streaming](static_plus_streaming.md) | Combining local tiles with streaming |
 | Scenery Components | [How X-Plane Builds the World](../aufbau_quellen/scenery_components.md) | scenery_packs.ini load order and layer interaction |

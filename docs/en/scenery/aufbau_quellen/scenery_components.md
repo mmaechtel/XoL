@@ -48,7 +48,7 @@ Each layer depends on the one below it. Orthos need the mesh to be projected cor
 Several add-ons extend the default scenery layers:
 
 - **[Ortho4XP](../orthophotography/ortho4xp.md)** — generates high-resolution ortho tiles offline from satellite imagery
-- **[Ortho Streaming](../orthophotography/orthophotography_intro.md#ortho-streaming)** — AutoOrtho, XEarthLayer, XPME, and OrthoStudio XP stream satellite imagery on demand, no pre-generation needed
+- **[Ortho Streaming](../ortho_streaming/index.md)** — streams satellite imagery on demand, no pre-generation needed
 - **[Custom Sceneries](../../glossary.md#custom-scenery)** — higher-resolution meshes or regional autogen objects (e.g., SimHeaven X-World)
 - **Autogen Libraries** — additional object sets for more varied building and vegetation placement
 
@@ -133,7 +133,7 @@ SCENERY_PACK Custom Scenery/SFD_EDDM_Munich_2_Mesh/
 |---|---|---|
 | Scenery Sources | [Scenery](scenery_sources.md) | Standard scenery, SimHeaven, freeware, and payware options |
 | Orthophotography | [Concepts & Methods](../orthophotography/orthophotography_intro.md) | Static vs. streaming approaches for ortho textures |
-| AutoOrtho | [AutoOrtho](../ortho_streaming/autoortho.md) | Real-time ortho streaming via FUSE |
+| Ortho Streaming | [Ortho Streaming](../ortho_streaming/index.md) | Overview of the streamers |
 | XOrganizer | [XOrganizer](../../addon/tools/xorganizer.md) | Scenery management and load order optimization |
 | Filesystem | [Filesystem](../../linux/optimizations/filesystem.md) | I/O tuning for scenery loading performance |
 | GPU & VRAM | [GPU & VRAM](../../fundamentals/performance/gpu_vram.md) | VRAM considerations for scenery layers |

@@ -32,7 +32,7 @@ X-Plane zeichnet die Nachtbeleuchtung in zwei Schichten: nahe am Flugzeug als ei
 
 !!! tip "Ortho für Nachtflüge abschalten"
 
-    Die Empfehlung des Entwicklers lautet, Ortho-Szenerien für Nachtflüge generell zu deaktivieren — im Dunkeln sind Ortho-Bodentexturen ohnehin kaum sichtbar, während die entfernte Lichtschicht bis zum Horizont reicht. Für [Ortho-Streaming](../../scenery/ortho_streaming/index.md)-Setups bedeutet das, die Streaming-Schicht vor dem Abflug abzuschalten, statt Einstellungen des Mods zu ändern.
+    Die Empfehlung des Entwicklers lautet, Ortho-Szenerien für Nachtflüge generell zu deaktivieren — im Dunkeln sind Ortho-Bodentexturen ohnehin kaum sichtbar, während die entfernte Lichtschicht bis zum Horizont reicht. Bei [Ortho-Streaming](../../scenery/ortho_streaming/index.md) gilt das für Streamer ohne eigene Nachttexturen.
 
 ## Mehrwert in der Flugsimulation
 

@@ -113,6 +113,5 @@ Docker ist nun erfolgreich auf Debian installiert. Mit dieser Installation lasse
 | Thema | Seite | Schwerpunkt |
 |---|---|---|
 | KVM | [KVM](kvm.md) | Vollständige Virtualisierung für Windows-Gastsysteme |
-| AutoOrtho | [AutoOrtho](../../scenery/ortho_streaming/autoortho.md) | Ortho-Streaming-Tool mit Docker-Unterstützung |
 | pyenv | [pyenv](pyenv.md) | Python-Versionsverwaltung für Entwicklung |
 | Wine | [Wine](wine.md) | Windows-Programme ohne vollständige VM |

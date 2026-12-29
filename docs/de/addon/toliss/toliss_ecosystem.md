@@ -40,7 +40,7 @@ Ein zentraler Datenprovider, der den aktuellen SimBrief OFP (Operational Flight 
 - **Kompatibilität:** X-Plane 12.4.4 oder neuer
 - **Download:** [GitHub Releases](https://github.com/hotbso/simbrief_hub/releases)
 
-**Funktionsumfang:**
+**Funktionsumfang**
 
 - OFP-Auto-Fetch beim Start, gespeichert als Byte-Arrays in Datarefs
 - Status-Datarefs: `sbh/seqno` (Sequenznummer für OFP-Updates) und `sbh/stale` (Indikator für fehlgeschlagenen Download)

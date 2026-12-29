@@ -561,10 +561,7 @@ Bei Problemen:
 
 | Thema | Seite | Schwerpunkt |
 |---|---|---|
-| AutoOrtho | [AutoOrtho](../ortho_streaming/autoortho.md) | Streaming-Alternative zur statischen Generierung |
-| XEarthLayer | [XEarthLayer](../ortho_streaming/xearthlayer.md) | Rust-basierte Streaming-Alternative |
-| XPME | [XPME](../ortho_streaming/xpme.md) | Closed-Source-Freemium-Streaming |
-| OrthoStudio XP | [OrthoStudio XP](../ortho_streaming/orthostudio_xp.md) | Streaming ohne FUSE, baut und importiert Kacheln |
+| Ortho-Streaming | [Ortho Streaming](../ortho_streaming/index.md) | Die Streamer im Überblick |
 | Funktionsweise Streaming | [Wie Ortho-Streaming funktioniert](../ortho_streaming/how_streaming_works.md) | Was der Streaming-Layer zur Laufzeit beisteuert |
 | Statisch + Streaming | [Statisch + Streaming](../ortho_streaming/static_plus_streaming.md) | Kombination von Ortho4XP mit Streaming-Lösungen |
 | Szenerie-Komponenten | [Wie X-Plane die Welt aufbaut](../aufbau_quellen/scenery_components.md) | scenery_packs.ini-Ladereihenfolge |

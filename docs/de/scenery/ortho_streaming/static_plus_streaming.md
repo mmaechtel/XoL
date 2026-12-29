@@ -1,11 +1,11 @@
 ---
-description: "Ortho4XP-Tiles mit AutoOrtho-Streaming in X-Plane kombinieren. Anleitung für scenery_packs.ini-Priorität, Mesh-Generierung und LiDAR-Daten."
+description: "Ortho4XP-Kacheln mit Ortho-Streaming in X-Plane kombinieren. Anleitung für scenery_packs.ini-Priorität, Mesh-Generierung und LiDAR-Daten."
 ---
 # Statische Orthofotos + Streaming kombinieren
 
-Diese Kombination ist besonders für **hybride Spieler** geeignet — Nutzer, die ihre Stammflughäfen in höchster Qualität genießen möchten, aber auch gelegentlich neue Regionen erkunden. Einen Überblick über die verschiedenen Spielerprofile bietet die [Einführung in die Orthofotographie](../orthophotography/orthophotography_intro.md#welches-system-passt-zu-welchem-spielerprofil).
+Diese Kombination ist besonders für **hybride Spieler** geeignet — Nutzer, die ihre Stammflughäfen in höchster Qualität genießen möchten, aber auch gelegentlich neue Regionen erkunden. Einen Überblick über die verschiedenen Spielerprofile bietet die [Einführung in die Orthofotografie](../orthophotography/orthophotography_intro.md#welches-system-passt-zu-welchem-spielerprofil).
 
-Das Prinzip ist einfach: **Ortho4XP** generiert hochauflösende, lokale Kacheln (bis ZL19) für die bevorzugten Fluggebiete, während eine **Streaming-Lösung** (z. B. AutoOrtho) die globale Abdeckung für alle übrigen Regionen übernimmt. X-Planes Szenerie-Priorisierung sorgt dafür, dass die lokalen Ortho4XP-Kacheln automatisch Vorrang vor den gestreamten Texturen erhalten.
+Das Prinzip ist einfach: **Ortho4XP** generiert hochauflösende, lokale Kacheln (bis ZL19) für die bevorzugten Fluggebiete, während ein **[Ortho-Streamer](index.md)** die globale Abdeckung für alle übrigen Regionen übernimmt. X-Planes Szenerie-Priorisierung sorgt dafür, dass die lokalen Ortho4XP-Kacheln automatisch Vorrang vor den gestreamten Texturen erhalten.
 
 Die Vorteile dieser Kombination:
 
@@ -15,17 +15,19 @@ Die Vorteile dieser Kombination:
 
 ## Einrichtung
 
+Eigene Ortho4XP-Kacheln lassen sich auf zwei Wegen nutzen. Fertige Kacheln mit eigenen Bildern werden wie hier beschrieben eingebunden. Ein eigenes Mesh, dessen Bilder gestreamt werden, behandelt [Ortho4XP-Meshes für Streaming nutzen](#ortho4xp-meshes-fur-streaming-nutzen).
+
 ### 1. Ortho4XP-Kacheln generieren
 
 Für die bevorzugten Fluggebiete werden zunächst Ortho4XP-Kacheln generiert. Empfohlene Einstellungen:
 
-- **Zoom-Level 17–19** für maximale Qualität
+- **Zoomstufe 17–19** für maximale Qualität
 - **Overlays aktivieren**, sofern nicht [SimHeaven](../aufbau_quellen/scenery_sources.md) verwendet wird
 - Als Bildquelle stehen u. a. **Bing** und **Google** zur Verfügung
 
 ### 2. scenery_packs.ini konfigurieren
 
-Die korrekte Reihenfolge in der `scenery_packs.ini` ist entscheidend — die Ortho4XP-Kacheln müssen **vor** den Streaming-Einträgen stehen, damit sie Vorrang erhalten. Das folgende Beispiel zeigt die Konfiguration am Beispiel von AutoOrtho (beim X-Plane-11-Set heißt der Ordner `z_ao_stream_xp11`, bei anderen Streaming-Lösungen sind die Verzeichnisnamen entsprechend anzupassen):
+Die korrekte Reihenfolge in der `scenery_packs.ini` ist entscheidend — die Ortho4XP-Kacheln müssen **vor** den Streaming-Einträgen stehen, damit sie Vorrang erhalten. Das folgende Beispiel zeigt die Konfiguration am Beispiel von AutoOrtho (beim X-Plane-11-Set heißt der Ordner `z_ao_stream_xp11`, andere Ortho-Streamer verwenden eigene Ordnernamen):
 
 ```
 SCENERY_PACK Custom Scenery/zOrtho4XP_+47+011/
@@ -35,7 +37,7 @@ SCENERY_PACK Custom Scenery/z_ao_stream_xp12/
 
 ## Empfohlene Abdeckungsstrategie
 
-| Gebiet | Ortho-Quelle | Zoom-Level | Hinweis |
+| Gebiet | Ortho-Quelle | Zoomstufe | Hinweis |
 |---|---|---|---|
 | Stammflughäfen (50 km Radius) | Ortho4XP | ZL17–19 | Maximale Qualität für Anflug und Umgebung |
 | Hauptflugrouten | Ortho4XP | ZL16–17 | Korridore entlang der Route |
@@ -45,14 +47,14 @@ SCENERY_PACK Custom Scenery/z_ao_stream_xp12/
 
 **Überlappende Kacheln**: Wenn mehrere Ortho-Quellen für dieselbe Region vorhanden sind, entscheidet die Reihenfolge in der `scenery_packs.ini` über die Priorität. Ortho4XP-Einträge sollten immer vor den Streaming-Einträgen stehen.
 
-**Performance-Probleme**: Zu viele hochauflösende Ortho4XP-Kacheln können die Ladezeiten erhöhen. In diesem Fall die Abdeckung auf die wichtigsten Regionen reduzieren oder niedrigere Zoom-Level verwenden.
+**Performance-Probleme**: Zu viele hochauflösende Ortho4XP-Kacheln können die Ladezeiten erhöhen. In diesem Fall die Abdeckung auf die wichtigsten Regionen reduzieren oder niedrigere Zoomstufen verwenden.
 
 ## Ortho4XP-Meshes für Streaming nutzen
 
 Ortho4XP kann nicht nur Texturen, sondern auch **Meshes** generieren — also präzisere Höhenmodelle. Diese Meshes lassen sich mit gestreamten Texturen kombinieren, um eine bessere Geländedarstellung zu erreichen, ohne lokale Texturdaten vorhalten zu müssen.
 
 !!! note "Beispiele am Beispiel AutoOrtho"
-    Die folgenden Verzeichnisstrukturen und `scenery_packs.ini`-Einträge beziehen sich auf AutoOrtho. Das Prinzip ist bei anderen Streaming-Lösungen identisch — die Verzeichnisnamen sind entsprechend anzupassen.
+    Die folgenden Verzeichnisstrukturen und `scenery_packs.ini`-Einträge beziehen sich auf AutoOrtho. Andere [Ortho-Streamer](index.md) binden eigene Kacheln auf ihre Weise ein.
 
 ### Vorteile
 
@@ -62,22 +64,20 @@ Ortho4XP kann nicht nur Texturen, sondern auch **Meshes** generieren — also pr
 
 ### Ortho4XP-Einstellungen für reine Mesh-Generierung
 
-Um nur Meshes ohne Texturen zu erzeugen, werden in Ortho4XP folgende Parameter gesetzt:
+Um nur Meshes ohne Texturen zu erzeugen, gilt in Ortho4XP Folgendes:
 
 | Parameter | Wert | Beschreibung |
 |---|---|---|
-| `skip_downloads` | Aktiviert | Überspringt den Bilddownload |
-| `skip_converts` | Aktiviert | Überspringt das DDS-Rendering |
-| Build Mesh | Aktiviert | Erzeugt das Höhenmodell |
-| Build Overlays | Deaktiviert | Keine Overlays nötig |
-| Build Imagery | Deaktiviert | Keine Texturen nötig |
-| Mesh-Level | 1–2 | Höherer Wert = detaillierteres Gelände |
+| `skip_downloads` | `True` | Überspringt Bilddownload und DDS-Konvertierung |
+| Draw Water Masks | Ausführen | Erzeugt die Wassermasken-PNGs |
+| Build Imagery/DSF | Ausführen | Schreibt die DSF- und `.ter`-Dateien |
+| `mesh_zl` | `19` | Auflösung des Mesh |
 
 Die übrigen Parameter werden im [Ortho4XP-Kapitel](../orthophotography/ortho4xp.md#wichtige-parameter) erläutert; die speziell für Mesh-only-Builds nötigen Einstellungen behandelt [Pakete für Ortho-Streaming bauen](../orthophotography/ortho4xp.md#pakete-fur-ortho-streaming-bauen).
 
 ### Verzeichnisstruktur
 
-Ortho4XP erzeugt pro Kachel (z. B. `zOrtho4XP_+51+00`) drei Verzeichnisse: `Earth Nav Data`, `terrain` und `textures`. Da AutoOrtho beim Start jedes Verzeichnis einzeln mountet, würde das separate Einbinden die Initialisierungszeit erhöhen.
+Ortho4XP erzeugt pro Kachel (z. B. `zOrtho4XP_+51+00`) drei Verzeichnisse: `Earth nav data` (DSF), `terrain` (`.ter`) und `textures` (Wassermasken-PNGs). DDS-Dateien sind nicht nötig: AutoOrtho liest eigene nicht, sondern erzeugt sie immer neu. Fertige Kacheln mit eigenen Bildern gehören deshalb nicht hierher. Da AutoOrtho beim Start jedes Verzeichnis einzeln mountet, würde das separate Einbinden die Initialisierungszeit erhöhen.
 
 Daher werden die Inhalte aller Kacheln in einem einzigen Verzeichnis konsolidiert:
 
@@ -85,7 +85,7 @@ Daher werden die Inhalte aller Kacheln in einem einzigen Verzeichnis konsolidier
 Custom Scenery/z_autoortho/scenery/zortho4xp_meshes/
 ```
 
-AutoOrtho mountet dieses Verzeichnis beim Start als `Custom Scenery/zortho4xp_meshes`. Die Dokumentation des Forks sieht eigene Szenerie an dieser Stelle als Funktion für Experten. Namenskonflikte beim Kopieren können bedenkenlos überschrieben werden (identische Masken).
+AutoOrtho mountet beim Start jeden Unterordner von `z_autoortho/scenery/` nach `Custom Scenery`, hier als `Custom Scenery/zortho4xp_meshes`, und streamt die Bilder dazu. In den Settings dafür **Enable custom Ortho4XP tiles** einschalten; die eigene maximale Zoomstufe an Flughäfen entfällt dann. Die Dokumentation des Forks sieht eigene Szenerie als Funktion für Experten. Gleichnamige Dateien vor dem Überschreiben vergleichen.
 
 In der `scenery_packs.ini` muss der Eintrag über der Streaming-Szenerie stehen, damit die Ortho4XP-Meshes Vorrang haben:
 
@@ -96,7 +96,7 @@ SCENERY_PACK Custom Scenery/z_ao_stream_xp12/
 
 ## Mesh-Auflösung mit LiDAR-Daten erhöhen
 
-Wie im [Ortho4XP-Kapitel](../orthophotography/ortho4xp.md) beschrieben, können LiDAR-Daten die Auflösung und Genauigkeit der Geländedarstellung weiter verbessern. Die LiDAR-Daten von [sonny.4lima.de](https://sonny.4lima.de) bieten eine hohe Auflösung für verschiedene Regionen.
+Eigene Höhendaten, zum Beispiel Sonnys LiDAR-Modelle für Europa von [sonny.4lima.de](https://sonny.4lima.de), können die Genauigkeit des eigenen Mesh weiter verbessern.
 
 Siehe [LiDAR-Daten Integration](../orthophotography/ortho4xp.md#integration-von-lidar-daten) im Ortho4XP-Kapitel.
 
@@ -110,8 +110,7 @@ Die Kombination aus statischer Generierung und Streaming bietet eine flexible L�
 
 | Thema | Seite | Schwerpunkt |
 |---|---|---|
-| AutoOrtho | [AutoOrtho](autoortho.md) | Streaming-Konfiguration und Cache-Verwaltung |
-| XEarthLayer | [XEarthLayer](xearthlayer.md) | Alternative Streaming-Lösung |
+| Ortho-Streaming | [Übersicht](index.md) | Die Ortho-Streamer für Linux |
 | Ortho4XP | [Ortho4XP](../orthophotography/ortho4xp.md#pakete-fur-ortho-streaming-bauen) | Parameter-Referenz, Mesh-only-Pakete und LiDAR-Integration |
 | Szenerie-Komponenten | [Wie X-Plane die Welt aufbaut](../aufbau_quellen/scenery_components.md) | scenery_packs.ini-Ladereihenfolge und Prioritätsregeln |
 | Dateisystem | [Dateisystem](../../linux/optimizations/filesystem.md) | Speicheroptimierung für lokale Kacheln und Cache |

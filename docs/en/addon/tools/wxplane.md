@@ -105,7 +105,7 @@ The full list is in the [README](https://github.com/domvid2005/WXPlane#config-ke
 - **Radar:** The radar images themselves cannot be passed to the aircraft's weather radar; WXPlane rebuilds the cells as clouds, and their base height is estimated. Echoes are only applied if a METAR station lies within the search radius.
 - **Forecast, not observation:** Clouds aloft and weather over open water come from the GFS model.
 - **Offline:** Without internet, the last weather set stays in place. If Open-Meteo is unavailable, the old winds aloft remain valid for three hours, after which X-Plane's own values take over.
-- **Turbulence conflicts:** If another turbulence addon is running — [X-ProTurb](../flylua_scripts/xproturb.md), Active Sky XP, or XPRealistic — WXPlane leaves the turbulence to it and shows "TURBULENCE CONFLICT".
+- **Turbulence conflicts:** If another turbulence addon is running — [X-ProTurb](../flylua_scripts/xproturb.md) or XPRealistic — WXPlane leaves the turbulence to it and shows "TURBULENCE CONFLICT".
 
 ## Sources
 

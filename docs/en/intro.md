@@ -31,7 +31,7 @@ This transparency has concrete consequences for flight simulation:
 - **Display server choice:** [Wayland or X11](linux/optimizations/displayserver.md) can be selected based on GPU and compositor behavior
 - **Driver control:** GPU driver version, persistence mode, and power management are fully configurable — see [Nvidia Drivers](linux/optimizations/nvidia.md)
 - **Filesystem optimization:** Mount options, I/O scheduler, and TRIM can be tuned for fast scenery loading — see [Filesystem](linux/optimizations/filesystem.md)
-- **Scenery streaming:** Tools like [AutoOrtho](scenery/ortho_streaming/autoortho.md) and [XEarthLayer](scenery/ortho_streaming/xearthlayer.md) stream satellite imagery on demand through FUSE virtual filesystems — a Linux kernel feature that bridges the gap where X-Plane's SDK provides no texture loading hooks
+- **Scenery streaming:** [Ortho streamers](scenery/ortho_streaming/index.md) load satellite imagery on demand, most of them through FUSE virtual filesystems — a Linux kernel feature that bridges the gap where X-Plane's SDK provides no texture loading hooks
 - **Debuggability:** When micro-stutters occur, the cause can be traced down to the kernel level — scheduler decisions, interrupt timing, driver behavior. Nothing is a black box.
 - **Stability:** Debian Stable provides a predictable base with no surprise OS upgrades, no forced reboots, no breaking changes mid-session.
 

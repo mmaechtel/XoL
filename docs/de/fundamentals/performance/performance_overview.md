@@ -87,7 +87,7 @@ Ein praxisrelevantes Problem bei großen Szenerie-Installationen: Wenn X-Plane m
 
 Netzwerk-I/O spielt in X-Plane eine wachsende Rolle. Drei typische Szenarien erzeugen kontinuierlichen Datenverkehr:
 
-- **Ortho-Streaming:** [AutoOrtho](../../glossary.md#autoortho) streamt [Orthofotos](../../glossary.md#orthofotos) in Echtzeit vom Server, statt sie lokal vorzuhalten. Der Datenstrom muss schnell genug fließen, damit Texturen vor dem Überflug geladen sind.
+- **Ortho-Streaming:** Ein [Ortho-Streamer](../../scenery/ortho_streaming/index.md) lädt [Orthofotos](../../glossary.md#orthofotos) in Echtzeit vom Server, statt sie dauerhaft lokal vorzuhalten. Der Datenstrom muss schnell genug fließen, damit Texturen vor dem Überflug geladen sind.
 - **Wetterdaten:** Echtzeit-Wetterservices liefern Windfelder, Wolkenschichten und Niederschlagsdaten über das Netzwerk.
 - **VATSIM/Online-ATC:** Multiplayer-Netzwerke erzeugen bidirektionalen Datenverkehr für Positionsmeldungen und Sprachkommunikation.
 
@@ -101,13 +101,13 @@ Streaming-Software setzt voraus, dass Daten gleichmäßig fließen. In der Praxi
 
 ### Auswirkungen auf die Simulation
 
-Stockt der Netzwerk-Stream, fehlen X-Plane die Texturdaten für den aktuellen Sichtbereich. Das Ergebnis: unscharfe oder fehlende Bodentexturen, Nachladeruckler und [Frame-Time](../../glossary.md#frame-time)-Spikes. Beim Ortho-Streaming macht sich jede Unterbrechung sofort visuell bemerkbar, da [AutoOrtho](../../glossary.md#autoortho) die Texturen über ein [FUSE](../../glossary.md#fuse-filesystem-in-userspace)-Dateisystem bereitstellt — X-Plane sieht einen I/O-Zugriff, der auf Netzwerkdaten wartet.
+Stockt der Netzwerk-Stream, fehlen X-Plane die Texturdaten für den aktuellen Sichtbereich. Das Ergebnis: unscharfe oder fehlende Bodentexturen, Nachladeruckler und [Frame-Time](../../glossary.md#frame-time)-Spikes. Beim Ortho-Streaming macht sich jede Unterbrechung sofort visuell bemerkbar, da die meisten Streamer die Texturen über ein [FUSE](../../glossary.md#fuse-filesystem-in-userspace)-Dateisystem bereitstellen — X-Plane sieht einen I/O-Zugriff, der auf Netzwerkdaten wartet.
 
 ## Wechselwirkungen zwischen den Dimensionen
 
 ### Ressourcenkonkurrenz
 
-Die drei Lastdimensionen teilen sich CPU-Zyklen und Memory-Bandbreite. Ein Beispiel: X-Plane berechnet Physik auf den Kernen 0–11, gleichzeitig laden Szenerie-Daten von der NVMe-SSD, und AutoOrtho empfängt Texturen aus dem Netzwerk. Ohne explizites IRQ-Pinning landen beide I/O-Pfade auf denselben Kernen. Der TCP-Stack interpretiert die Verarbeitungsverzögerung als Congestion und drosselt — der Stream stockt.
+Die drei Lastdimensionen teilen sich CPU-Zyklen und Memory-Bandbreite. Ein Beispiel: X-Plane berechnet Physik auf den Kernen 0–11, gleichzeitig laden Szenerie-Daten von der NVMe-SSD, und der Ortho-Streamer empfängt Texturen aus dem Netzwerk. Ohne explizites IRQ-Pinning landen beide I/O-Pfade auf denselben Kernen. Der TCP-Stack interpretiert die Verarbeitungsverzögerung als Congestion und drosselt — der Stream stockt.
 
 ### PCIe-Bandbreitenverteilung
 
@@ -141,10 +141,10 @@ Die folgenden Strategien adressieren die beschriebenen Lastdimensionen. Jede wir
 
 **Caching und Prefetching**
 
-- AutoOrtho puffert gestreamte Texturen lokal auf der [NVMe](../../glossary.md#nvme-non-volatile-memory-express)-SSD, bevor X-Plane sie anfordert — der wichtigste Schutz gegen Streaming-Aussetzer
-- Cache-Größe und Prefetch-Verhalten lassen sich in AutoOrtho konfigurieren
+- Ortho-Streamer puffern Texturen lokal auf der [NVMe](../../glossary.md#nvme-non-volatile-memory-express)-SSD und laden dem Flugzeug voraus — der wichtigste Schutz gegen Streaming-Aussetzer
+- Cache-Größe und Prefetch-Verhalten lassen sich meist im Streamer konfigurieren
 - Dateisystem mit [noatime](../../glossary.md#noatime) und passendem [I/O-Scheduler](../../glossary.md#io-scheduler) entlasten den I/O-Pfad zusätzlich
-- Siehe [AutoOrtho](../../scenery/ortho_streaming/autoortho.md) und [Dateisystem](../../linux/optimizations/filesystem.md)
+- Siehe [Ortho Streaming](../../scenery/ortho_streaming/index.md) und [Dateisystem](../../linux/optimizations/filesystem.md)
 
 **IRQ-Pinning und Thread-Affinität**
 

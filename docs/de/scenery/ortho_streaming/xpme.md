@@ -4,20 +4,18 @@ description: "XPME streamt Satellitenbilder über ein virtuelles Dateisystem in 
 ---
 # XPME (X-Plane Map Enhancement)
 
-**X-Plane Map Enhancement (XPME)** ist neben [AutoOrtho](autoortho.md) und [XEarthLayer](xearthlayer.md) die dritte Möglichkeit, [Orthofoto](../../glossary.md#orthofotos)-Texturen erst im Flug zu laden, ohne vorher Kacheln zu erzeugen. Hinter dem Projekt steht der Entwickler `derekhe`; Dokumentation und Bestellformular liegen auf `aiflygo.com`. Der Quellcode ist nicht offen, auf GitHub finden sich nur die Release-Binaries und der Issue-Tracker.
+**X-Plane Map Enhancement (XPME)** lädt [Orthofoto](../../glossary.md#orthofotos)-Texturen erst im Flug, ohne dass vorher Kacheln erzeugt werden müssen. Hinter dem Projekt steht der Entwickler `derekhe`; Dokumentation und Bestellformular liegen auf `aiflygo.com`. Der Quellcode ist nicht offen, GitHub dient für die Release-Binaries und als Issue-Tracker.
 
-XPME gibt es auch für den Microsoft Flight Simulator. Hier geht es allein um die X-Plane-Variante mit eigener Dokumentation, eigenen Basispaketen und eigener Lizenz.
+Für den Microsoft Flight Simulator bietet der Entwickler ebenfalls Map Enhancement an, als eigene Anwendung mit eigener Lizenz. Hier geht es allein um X-Plane.
 
-Im Unterschied zu AutoOrtho und XEarthLayer ist XPME Freemium. Die kostenlose Stufe funktioniert, ist aber beschnitten: Hochauflösende Bodentexturen und Preloading gibt es nur mit einer kostenpflichtigen Pro-Lizenz. Das sollte vor der Einrichtung klar sein.
+Im Unterschied zu anderen [Ortho-Streamern](index.md) ist XPME Freemium. Die kostenlose Stufe ist beschnitten: Hochauflösende Bodentexturen und Preloading gibt es nur mit einer kostenpflichtigen Pro-Lizenz. Das sollte vor der Einrichtung klar sein.
 
 !!! warning "Pro ist eine zeitlich begrenzte Lizenz"
-    Laut Bestellformular unter `k.aiflygo.com/purchase` kostet die Lizenz für X-Plane 12 **5 $ für 30 Tage** und **40 $ für 365 Tage**. Das Formular baut die Preisanzeige dynamisch auf, vor dem Bezahlen also dort die aktuellen Beträge prüfen. Bezahlt wird einmalig für die gewählte Laufzeit, ohne Abonnement und ohne automatische Verlängerung. Eine dauerhafte Lizenz wird nicht angeboten.
-
-    Jede Lizenz gilt für genau einen PC und ist an dessen Hardware gebunden. Ein neuer Datenträger, andere Umbauten oder eine Neuinstallation können die Geräte-ID ändern. Laut Anbieter lässt sich die Lizenz mit Benutzernamen und Kauf-E-Mail umziehen, das alte Gerät ist danach für sie dauerhaft gesperrt. Kommerzielle Nutzung braucht eine ausdrückliche schriftliche Genehmigung. Bezahlt wird über PayPal (Karte, sofern verfügbar). Zur Rückgabe heißt es in den Lizenzbedingungen: *„The refund period is 7 days after I sent out the license."*
+    Die Pro-Lizenz für X-Plane 12 kostet **5 $ für 30 Tage** oder **40 $ für 365 Tage**, gilt für einen PC und verlängert sich nicht automatisch. Eine dauerhafte Lizenz wird nicht angeboten; den aktuellen Preis zeigt das [Bestellformular](https://k.aiflygo.com/purchase).
 
 ## Funktionsweise
 
-XPME bindet ein virtuelles Dateisystem in den Szenerie-Ordner von X-Plane ein und bedient Texturzugriffe aus dem Netz statt von der Platte. Das Prinzip erklärt [Wie Ortho-Streaming funktioniert](how_streaming_works.md). Für den Mount sorgt unter Linux [FUSE](../../glossary.md#fuse-filesystem-in-userspace) 3, unter Windows WinFSP und unter macOS FUSE-T. Die geladenen Bilder werden nach [DDS](../../glossary.md#dds-directdraw-surface) komprimiert an den Simulator übergeben. Diese Verarbeitung nennt die Dokumentation als wesentliche Ursache der CPU-Last.
+XPME bindet ein virtuelles Dateisystem in den Szenerie-Ordner von X-Plane ein, wie unter [Wie Ortho-Streaming funktioniert](how_streaming_works.md) beschrieben. Texturzugriffe beantwortet es mit Texturen aus dem Cache oder erzeugt sie aus Bildern, die es bei Bedarf lädt. Für den Mount sorgt unter Linux [FUSE](../../glossary.md#fuse-filesystem-in-userspace) 3, unter Windows WinFsp und unter macOS FUSE-T. An den Simulator gehen die Texturen als [DDS](../../glossary.md#dds-directdraw-surface); diese Verarbeitung nennt die Dokumentation als wesentliche Ursache der CPU-Last.
 
 Beim Gelände-[Mesh](../../glossary.md#mesh) stehen zwei Modi zur Wahl, die sich gegenseitig ausschließen:
 
@@ -30,11 +28,11 @@ Ordner und Größe des Bild-Caches sind frei wählbar. Das Minimum liegt bei 5 G
 
 ### Zoomstufen
 
-Zu den Zoomstufen der gestreamten Bilder schweigt das Handbuch. Im [Issue-Tracker](https://github.com/derekhe/xplane-map-enhancement-release/issues/340) nannte der Entwickler im Januar 2026 aus dem Gedächtnis ZL16 bei normaler und ZL17 bei hoher Auflösung, an Flughäfen ZL18 und ZL19. Das kann inzwischen überholt sein.
+Die Zoomstufen der gestreamten Bilder stehen nicht im Handbuch. Im [Issue-Tracker](https://github.com/derekhe/xplane-map-enhancement-release/issues/340) nannte der Entwickler im Januar 2026 aus dem Gedächtnis ZL16 bei normaler und ZL17 bei hoher Auflösung, an Flughäfen ZL18 und ZL19. Das kann inzwischen überholt sein.
 
 ## Kartenquellen
 
-Kostenlos stehen ArcGIS, Bing und Google zur Verfügung. Pro bringt weitere Quellen wie Mapbox, eigene Karten-URLs und eine Hybridkarte mit. Eine zweite Quelle kann als Fallback dienen. Wer die Quelle im Flug wechselt, sieht den Unterschied erst, nachdem X-Plane die Szenerie neu geladen hat.
+Kostenlos stehen Esri/ArcGIS, Bing und Google zur Verfügung. Pro bringt weitere Quellen wie Mapbox, eigene Karten-URLs und eine Hybridkarte mit. Eine zweite Quelle kann als Fallback dienen. Nach einem Wechsel der Quelle im Flug nutzen neue Kacheln die neue Quelle; bereits geladene Bereiche ändern sich erst nach einem Neuladen der Szenerie.
 
 ## Kostenlose Stufe und Pro-Lizenz
 
@@ -42,37 +40,39 @@ So teilt der Anbieter die Funktionen auf:
 
 | Aspekt | Kostenlos | Pro |
 |---|---|---|
-| Kartenquellen | ArcGIS, Bing, Google Maps | Weitere Quellen, höhere Bildqualität, häufigere Aktualisierungen |
+| Kartenquellen | Esri/ArcGIS, Bing, Google Maps | Weitere Quellen, höhere Bildqualität, häufigere Aktualisierungen |
 | Einstellung der Bildqualität | Nur mittel | Hohe Qualitätsstufen verfügbar |
 | Farbanpassung der Karte | Nein | Ja |
 | Preloading | Nein | Ja |
 | Hochauflösende Bodentexturen | Nein | Ja |
-| Jahreszeiten und Nachttexturen | Nein | Ja |
+| Jahreszeiten und Nachttexturen | Nein | Ja (Nachttexturen brauchen zusätzlich Zugriff auf Esri/ArcGIS) |
 | Photogrammetrie (Beta) | Nein | Ja |
-| Neue Funktionen | Später | Zuerst |
+| Neue Funktionen | Ohne festen Termin | Meist zuerst |
 | Preis | Kostenlos | 5 $ / 30 Tage, 40 $ / 365 Tage, eine Lizenz pro PC |
 
-Gegen Ruckler durch verspätete Kacheln empfiehlt der Anbieter Preloading, also eine Pro-Funktion. Vor einem Kauf soll laut Bestellformular die kostenlose Version getestet werden.
+Gegen Ruckler durch verspätete Kacheln empfiehlt der Anbieter Preloading, also eine Pro-Funktion. Vor einem Kauf soll laut Bestellformular die kostenlose Version getestet werden und funktionieren.
 
-Das Geld gilt den Funktionen der Software, nicht den Bildern. Die Rechte an den Kartendaten liegen bei den Kartenanbietern, und die Pro-Version ist laut Anbieter nur zur Unterhaltung gedacht.
+Bezahlt werden die Funktionen der Software, nicht die Bilder. Die Rechte an den Kartendaten liegen bei den Kartenanbietern, und die Pro-Version ist laut Anbieter nur zur Unterhaltung gedacht.
+
+Die Pro-Lizenz ist an die Hardware eines PCs gebunden. Ein neuer Datenträger, andere Umbauten oder eine Neuinstallation können die Geräte-ID ändern. Laut Anbieter lässt sich die Lizenz mit dem Namen und der E-Mail-Adresse vom Kauf auf einen neuen Rechner umziehen, das alte Gerät ist danach gesperrt. Die Lizenz gilt für persönliche, nicht-kommerzielle Nutzung; kommerzielle Nutzung braucht eine schriftliche Genehmigung. Bezahlt wird über PayPal (Karte, sofern verfügbar). Zur Rückgabe heißt es in den Lizenzbedingungen: *„The refund period is 7 days after I sent out the license."*
 
 ## Systemanforderungen
 
 | Anforderung | Detail |
 |---|---|
 | Betriebssystem | Linux x86_64 mit FUSE 3 |
-| Simulator | X-Plane 12 (X-Plane 11 wird nicht offiziell unterstützt und läuft nur mit älteren Basispaketen) |
+| Simulator | X-Plane 12 (X-Plane 11 wird nicht offiziell unterstützt; höchstens mit Basispaket 3.1.0) |
 | Laufzeitumgebung | .NET-10-Runtime und ASP.NET-Core-10-Runtime |
 | Download-Hilfsprogramm | `aria2` |
 | Speicher | SSD für Basispakete und Cache; von Festplatten und externen Laufwerken rät die Dokumentation ab |
 | Internetverbindung | Schnell und latenzarm; vorgabemäßig bis zu 200 Verbindungen je Server |
 | Arbeitsspeicher | Reichlich Reserve; laut Dokumentation speicherintensiv, in den erweiterten Einstellungen gibt es „Memory Optimization" |
 
-Zuerst ist .NET 10 zu klären. Debian liefert es nicht mit, dort muss vorher der [Paketfeed von Microsoft](https://learn.microsoft.com/en-us/dotnet/core/install/linux-debian) eingerichtet werden.
+Debian liefert .NET 10 nicht mit, dort muss vor der Installation der [Paketfeed von Microsoft](https://learn.microsoft.com/en-us/dotnet/core/install/linux-debian) eingerichtet werden.
 
 ## Installation
 
-Am Anfang stehen die Abhängigkeiten. Für Debian-basierte Systeme dokumentiert der Anbieter diesen Befehl:
+Zuerst die Abhängigkeiten installieren. Für Debian-basierte Systeme nennt der Anbieter diesen Befehl:
 
 ```bash
 sudo apt install libfuse3-dev aria2 dotnet-runtime-10.0 aspnetcore-runtime-10.0
@@ -89,17 +89,17 @@ chmod +x xplane-map-enhancement-<version>.AppImage
 ./xplane-map-enhancement-<version>.AppImage
 ```
 
-Neuere Releases enthalten fast immer beide Dateien, ein Blick in die Dateiliste lohnt trotzdem. Auf eine alte Version ist kein Verlass, denn Builds können ablaufen oder gesperrt werden.
+Neuere Releases enthalten fast immer beide Dateien, ein Blick in die Dateiliste lohnt trotzdem. Alte Versionen funktionieren möglicherweise nicht mehr, weil Builds ablaufen oder gesperrt werden können.
 
 ## Verwendung
 
-Zuerst in XPME auf „Start" drücken, dann X-Plane starten. Beim Beenden gilt die umgekehrte Reihenfolge: X-Plane schließen, danach „Stop".
+Zuerst in XPME auf „Start Service" klicken, dann X-Plane starten. Beim Beenden gilt die umgekehrte Reihenfolge: X-Plane schließen, danach „Stop Service".
 
 ## Regionale Basispakete
 
-Nach dem ersten Start gehört der Pfad für die Basispakete in den Einstellungen auf eine schnelle SSD. Die benötigten Regionen werden dann in der Ansicht „Downloader" ausgewählt und installiert. Die Downloads laufen nacheinander über `aria2` und können groß werden.
+Nach dem ersten Start in den Einstellungen einen Ordner auf einer schnellen SSD für die Basispakete wählen. Die benötigten Regionen werden dann in der Ansicht „Downloader" ausgewählt und installiert. Die Downloads laufen nacheinander über `aria2` und können groß werden.
 
-Die ZIP-Dateien lassen sich auch separat herunterladen („Offline package download" im Downloader). Sie kommen unentpackt in das Basispaket-Verzeichnis. Eine Internetverbindung braucht die Installation trotzdem.
+Die ZIP-Dateien lassen sich auch separat herunterladen („Offline package download" im Downloader). Sie kommen unentpackt und mit ihren Regions-Unterordnern in das Basispaket-Verzeichnis, danach im Downloader „Install/Update Selected" wählen. Eine Internetverbindung braucht die Installation trotzdem.
 
 ## Bekannte Einschränkungen unter Linux
 
@@ -118,10 +118,10 @@ Die ZIP-Dateien lassen sich auch separat herunterladen („Offline package downl
 |---|---|---|---|
 | Quellcode | Geschlossen | Offen (Apache-2.0) | Offen (GPL-3.0-or-later) |
 | Kosten | Kostenlose Stufe gedeckelt, Pro als Lizenz auf Zeit | Kostenlos | Kostenlos |
-| Plattform | Windows, macOS, Linux | Windows, Linux, macOS (Apple Silicon) | Linux, macOS (Apple Silicon) |
-| Mount-Schicht | WinFSP / FUSE-T / FUSE 3 | FUSE | FUSE |
+| Plattform | Windows, macOS (Apple Silicon), Linux | Windows, Linux, macOS (Apple Silicon) | Linux, macOS (Apple Silicon) |
+| Mount-Schicht | WinFsp / FUSE-T / FUSE 3 | Dokan oder WinFsp / macFUSE oder FUSE-T / FUSE | FUSE |
 | Geländedaten | Eigene Basispakete (Ortho4XP, ZL16) oder das Original-Mesh von X-Plane 12 | Szenerie-Sets für XP12 oder XP11, Overlays optional | DSF/TER-Pakete über `xearthlayer packages install` |
-| Kartenquellen | ArcGIS, Bing, Google; mit Pro u. a. Mapbox, eigene URLs, Hybridkarte | Bing, Google, ArcGIS, Firefly, EOX, NAIP und USGS (USA), Yandex, Apple, eigene Karte | Bing, Google, Apple, ArcGIS, MapBox, USGS |
+| Kartenquellen | Esri/ArcGIS, Bing, Google; mit Pro u. a. Mapbox, eigene URLs, Hybridkarte | Bing, Google, Esri/ArcGIS, Firefly, EOX, NAIP und USGS (USA), Yandex, Apple, eigene Karte | Bing, Google, Apple, Esri/ArcGIS, Mapbox, USGS |
 | Zoomstufe der Bilddaten | Nicht im Handbuch | Vorgabe ZL16 (an Flughäfen 18), bis ZL19 | ZL16, an Flughäfen ZL17 |
 | Cache | Größe einstellbar, automatische Bereinigung | Größe einstellbar, automatische Verdrängung | Dreistufig, konfigurierbar |
 | Konfiguration | [GUI](../../glossary.md#gui-graphical-user-interface) | GUI | CLI und `config.ini` |
@@ -129,9 +129,9 @@ Die ZIP-Dateien lassen sich auch separat herunterladen („Offline package downl
 
 **Welches System passt besser?**
 
-- **Linux-Nutzer, die maximale Kontrolle wollen**: XEarthLayer und AutoOrtho sind quelloffen und kostenlos. XPME ist Closed Source, und die kostenlose Stufe ist gedeckelt.
+- **Kostenlose Open-Source-Software gesucht**: XEarthLayer oder AutoOrtho. XPME ist Closed Source, und die kostenlose Stufe ist gedeckelt.
 
-- **Nutzer mehrerer Simulatoren**: XPME deckt auch den Microsoft Flight Simulator ab. Beide Seiten sind getrennte Anwendungen mit eigenen Lizenzen und Basispaketen.
+- **Auch im Microsoft Flight Simulator unterwegs**: Dafür hat der Entwickler eine eigene Anwendung mit eigener Lizenz.
 
 ---
 
@@ -139,8 +139,7 @@ Die ZIP-Dateien lassen sich auch separat herunterladen („Offline package downl
 
 | Thema | Seite | Schwerpunkt |
 |---|---|---|
-| AutoOrtho | [AutoOrtho](autoortho.md) | Kostenloses Streaming mit breiter Plattformunterstützung |
-| XEarthLayer | [XEarthLayer](xearthlayer.md) | Rust-basiertes Linux-Streaming mit GPU-Encoding |
+| Ortho-Streaming | [Ortho-Streaming](index.md) | Übersicht der Ortho-Streamer |
 | Funktionsweise Streaming | [Wie Ortho-Streaming funktioniert](how_streaming_works.md) | Kette DSF → .ter → DDS, FUSE-Abfangen, Caching |
 | Ortho4XP | [Ortho4XP](../orthophotography/ortho4xp.md) | Statische Ortho-Kacheln offline erzeugen |
 | Statisch + Streaming | [Statisch + Streaming](static_plus_streaming.md) | Lokale Kacheln mit Streaming kombinieren |

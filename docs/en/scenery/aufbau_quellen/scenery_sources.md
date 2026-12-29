@@ -31,7 +31,7 @@ SimHeaven X-World represents a scenery extension that significantly improves X-P
 
 The extension covers various regions: X-World Europe offers detailed European cities and landscapes, X-World America encompasses North and South American regions, X-World Asia presents Asian cities and landscapes, X-World Africa shows African regions, and X-World Oceania represents Australia and Oceania.
 
-Installation is done manually in the Custom Scenery directory. The extension is compatible with Ortho4XP and AutoOrtho, optimized for X-Plane 12, and is continuously developed through regular updates and improvements.
+Installation is done manually in the Custom Scenery directory. The extension is compatible with Ortho4XP and ortho streaming, optimized for X-Plane 12, and is continuously developed through regular updates and improvements.
 
 The classic X-World packages for X-Plane 11 and X-Plane 12 remain free downloads on [simheaven.com](https://simheaven.com/xp12-sceneries/) and continue to receive updates. Alongside them, SimHeaven now offers a commercial line, [X-World Pro](https://simheaven.com/x-world-pro/).
 
@@ -78,7 +78,7 @@ Pro and the free line are mutually exclusive: run one or the other per continent
 
 [x-plane.org](https://forums.x-plane.org/) offers an extensive selection of free and affordable scenery. The community provides a variety of airports, including improved versions of standard airports and historical airports. In the area of landscapes, improved terrain data, more detailed vegetation, and special regions are available.
 
-Various tools are available for creating and managing scenery. [Ortho4XP](../orthophotography/ortho4xp.md) enables the creation of custom orthophoto scenery, while [AutoOrtho](../ortho_streaming/autoortho.md) provides automatic orthophoto scenery. [XRoad](../../addon/scenery_addons/xroad.md) offers improved road networks for a more realistic representation of infrastructure.
+Various tools are available for creating and managing scenery. [Ortho4XP](../orthophotography/ortho4xp.md) enables the creation of custom orthophoto scenery, while [ortho streaming](../ortho_streaming/index.md) provides orthophoto scenery automatically. [XRoad](../../addon/scenery_addons/xroad.md) offers improved road networks for a more realistic representation of infrastructure.
 
 ## Payware Scenery
 
@@ -105,7 +105,6 @@ For better overview and planning of flight simulation, two self-created WorldMap
 |---|---|---|
 | Scenery Components | [How X-Plane Builds the World](scenery_components.md) | Mesh, ortho, autogen layers and scenery_packs.ini load order |
 | Orthophotography | [Concepts & Methods](../orthophotography/orthophotography_intro.md) | Static vs. streaming approaches for ground textures |
-| AutoOrtho | [AutoOrtho](../ortho_streaming/autoortho.md) | Real-time ortho streaming with global coverage |
-| XEarthLayer | [XEarthLayer](../ortho_streaming/xearthlayer.md) | Rust-based streaming with adaptive prefetch |
+| Ortho Streaming | [Ortho Streaming](../ortho_streaming/index.md) | Overview of the streamers |
 | XOrganizer | [XOrganizer](../../addon/tools/xorganizer.md) | Scenery management and scenery_packs.ini editor |
 | GPU & VRAM | [GPU & VRAM](../../fundamentals/performance/gpu_vram.md) | VRAM impact of scenery quality settings |

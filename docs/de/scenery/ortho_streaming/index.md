@@ -1,5 +1,5 @@
 ---
-description: "Ortho-Streaming für X-Plane unter Linux: AutoOrtho, XEarthLayer, XPME und OrthoStudio XP laden Satellitenbilder bei Bedarf, kombinierbar mit Ortho4XP-Tiles."
+description: "Ortho-Streaming für X-Plane unter Linux: AutoOrtho, XEarthLayer, XPME und OrthoStudio XP laden Satellitenbilder bei Bedarf, kombinierbar mit Ortho4XP-Kacheln."
 ---
 # Ortho Streaming
 
@@ -14,8 +14,8 @@ Lokale Ortho4XP-Kacheln lassen sich daneben nutzen: eigene Kacheln für bevorzug
 - **[OrthoStudio XP](orthostudio_xp.md)** — Kostenlos und quelloffen, kommt ohne FUSE aus
 - **[Statisch + Streaming](static_plus_streaming.md)** — Lokale Kacheln mit Streaming kombinieren
 
-Ein weiterer Streamer, [OrthoStreamXP](https://github.com/flysimdev/OrthoStreamXP), läuft nur unter Windows, weil er WinFsp voraussetzt. Für X-Plane 12 unter Linux gibt es keinen Build, deshalb hat er hier keine eigene Seite. Ein [inoffizieller Port](https://github.com/atcs183/OrthoStreamXP-XP11) zielt auf X-Plane 11 unter Proton und ist laut seinem README im Flug ungetestet.
+Ein weiterer Streamer, [OrthoStreamXP](https://github.com/flysimdev/OrthoStreamXP), setzt WinFsp voraus und läuft deshalb nur unter Windows. Eine eigene Seite hat er hier nicht. Ein [inoffizieller Port](https://github.com/atcs183/OrthoStreamXP-XP11) zielt auf X-Plane 11 unter Proton und ist laut seinem README im Flug ungetestet.
 
 !!! note "Nachtflüge"
 
-    Ortho-Kacheln ersetzen die Bodentexturen, die X-Planes entfernte Nachtbeleuchtung tragen. Liefert der Streamer keine Nachttexturen, enden die Lichter abrupt rund ums Flugzeug. XEarthLayer und OrthoStudio XP erzeugen eine eigene Nachtbeleuchtung, XPME hat Nachttexturen in der Pro-Stufe. Für AutoOrtho ist keine eigene dokumentiert; wird es für Nachtflüge abgeschaltet, reicht die Beleuchtung wieder bis zum Horizont. Siehe [Bay's Lighting Mod](../../addon/scenery_addons/bays_lighting_mod.md).
+    Ortho-Kacheln ersetzen die Bodentexturen, die in X-Plane nachts die Lichter in der Ferne zeigen. Liefert der Streamer keine Nachttexturen, enden die Lichter abrupt rund ums Flugzeug. XEarthLayer und OrthoStudio XP erzeugen eine eigene Nachtbeleuchtung, XPME hat Nachttexturen in der Pro-Stufe, die zusätzlich Zugriff auf Esri/ArcGIS brauchen. Für AutoOrtho ist keine Nachtbeleuchtung dokumentiert. Ohne AutoOrtho nutzt X-Plane seine Standard-Szenerie, die oft die bessere Nachtbeleuchtung hat. Siehe [Bay's Lighting Mod](../../addon/scenery_addons/bays_lighting_mod.md).
