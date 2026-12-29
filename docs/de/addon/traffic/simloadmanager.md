@@ -20,14 +20,14 @@ Unterstützt werden die Laminar-Standardflotte (737-800, A330-300, MD-82, C750 u
 
 - **Beladungssimulation:** Laden und Entladen von PAX, Cargo und Treibstoff, mit automatischer Einheitenerkennung (kg/lbs)
 - **Variation der Beladung:** No-Shows, Standbys, Fuel Top-up, Tankering, Low-Cost-Modus und Zufallsereignisse
-- **Ground Ops:** Alle Fahrzeuge verwaltet SimLoad Manager selbst — animierte X-Plane-Fahrzeuge sowie 3D-Modelle von Isar Simworks (unter anderem Treppen, ULD-Loader, Tankwagen und Reinigungsfahrzeug); jedes Fahrzeug ist im Profil optional
+- **Ground Ops:** Alle Fahrzeuge verwaltet SimLoad Manager selbst, die meisten mit eigenen 3D-Modellen (unter anderem Tankwagen und Reinigungsfahrzeug); Fahrzeuge sind im Profil optional
 - **Passagiere und Crew:** Animierte Passagiere und Crew
 - **Ground Planner:** Editor für Bodenprofile je Flugzeug — Fahrzeugpositionen, Routen vorwärts und rückwärts, Wartezeiten, Höhenanpassung sowie Test einzelner Fahrzeuge oder ganzer Stages im Simulator
 - **Placement Editor:** Kann einen maßstabsgetreuen Screenshot des Flugzeugs von oben unter den Plan legen und warnt, wenn die Höhe eines Hubfahrzeugs außerhalb seines Arbeitsbereichs liegt
 - **Automatische Türen:** Passagier-, Fracht- und Servicetüren öffnen und schließen sich, wenn die Bodenfahrzeuge ankommen und abfahren; sie werden je Fahrzeugposition im Placement Editor über Commands oder Datarefs eingerichtet. Von Hand bediente Türen bleiben unangetastet
 - **Fahrzeug-Beacons:** An, während der Fahrt oder aus
 - **Bodenstrom (GPU):** Wird im Bodenprofil über Commands und Datarefs eingerichtet. Ohne diese Einträge schließt SimLoad Manager keinen Bodenstrom an
-- **Ground-Handling-Details:** Checkliste; Busse und Treppen kommen nach dem Catering
+- **Ground-Handling-Details:** Checkliste; zum Boarding kommen Busse und Treppen, wenn das Catering abfährt
 - **Datenquellen:** SimBrief-Import oder angereicherter manueller Flugplan; automatische Flugplanerkennung
 - **Workflows:** Departure- und Arrival-Modus, Turnaround und RON, Crew Briefing, Catering und Cleaning
 - **Geschwindigkeitsmodi:** Realistic, Fast, Very Fast oder Custom; die Dauer hängt vom Flugzeug und von den genutzten Türen und Fahrzeugen ab

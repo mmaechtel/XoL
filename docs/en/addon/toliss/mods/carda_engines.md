@@ -7,7 +7,7 @@ High-detail 3D engine replacements by Carda Jowol with 4K textures, animated thr
 
 Available engines: CFM56-5A, CFM56-5B, IAE V2500 (CEO variants), CFM LEAP-1A, PW1100G (NEO variants).
 
-Installation requires two steps: downloading the engine OBJ files from the Threshold Forums, then patching the `.acf` file to reference the new models. The **Carda Engine Mod Installer** by iy4vet automates the patching step. It also includes the fixes by Chris E for N1 speed, fan rotation and the LEAP blade direction, so no separate fix package is needed.
+Installation takes three steps: download the engine OBJ files from the Threshold Forums, copy them into the aircraft folder, then patch the aircraft files to use the new models. The **Carda Engine Mod Installer** by iy4vet automates the patching step. It also includes the fixes by Chris E for N1 speed, fan rotation and the LEAP blade direction, so no separate fix package is needed.
 
 The A320 uses the same engine files as the A321; the FF A320 variants included in some archives belong to a different aircraft. ToLiss lists the Carda engines as a [specifically approved exception](https://forums.x-plane.org/forums/topic/355298-toliss-community-mods-rules-updated-december-9-2026/) to its restrictions on replacing 3D models.
 

@@ -20,14 +20,14 @@ Supported aircraft include the Laminar default fleet (737-800, A330-300, MD-82, 
 
 - **Loading simulation:** Loading and unloading of passengers, cargo, and fuel, with automatic kg/lbs detection
 - **Load variation:** No-shows, standbys, fuel top-up, tankering, a low-cost mode, and random events
-- **Ground Ops:** All vehicles are managed by SimLoad Manager itself — animated X-Plane vehicles plus 3D models by Isar Simworks (including stairs, ULD loaders, fuel truck, and cleaning van); every vehicle is optional per profile
+- **Ground Ops:** All vehicles are managed by SimLoad Manager itself, most of them with its own 3D models (including fuel truck and cleaning van); vehicles are optional per profile
 - **Passengers and crew:** Animated passengers and crew
 - **Ground Planner:** Editor for per-aircraft ground profiles — vehicle positions, forward and reverse routes, wait times, height adjustment, and in-sim testing of single vehicles or whole stages
 - **Placement Editor:** Can show a to-scale top-down screenshot of the aircraft under the plan and warns when a lifting vehicle's height is out of range
 - **Automatic doors:** Passenger, cargo and service doors open and close as the ground vehicles arrive and leave; set up per vehicle position in the Placement Editor via commands or datarefs. Doors operated by hand are left alone
 - **Vehicle beacons:** On, while driving, or off
 - **Ground power (GPU):** Set up in the ground profile via commands and datarefs. Without these entries, SimLoad Manager does not connect external power
-- **Ground handling details:** A checklist; buses and stairs arrive after catering
+- **Ground handling details:** A checklist; for boarding, buses and stairs arrive as catering leaves
 - **Data sources:** SimBrief import or an enriched manual flight plan; automatic flight plan detection
 - **Workflows:** Departure and Arrival modes, Turnaround and RON, Crew Briefing, Catering and Cleaning
 - **Speed modes:** Realistic, Fast, Very Fast, or Custom; the duration depends on the aircraft and on the doors and vehicles in use

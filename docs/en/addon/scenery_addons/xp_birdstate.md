@@ -22,7 +22,7 @@ XP BirdState is a native [plugin](../../glossary.md#plugin) for [X-Plane](../../
 - **Landing and resting:** Flocks settle on meadows, shores, or water and take off when the aircraft approaches
 - **Birds at the runways:** Runways are read from X-Plane's airport data, with custom scenery taking priority
 - **Obstacles:** Birds avoid buildings and trees, including those from overlays such as simHeaven
-- **Bird watching:** The camera orbits or follows a selected flock
+- **Bird watching:** The camera orbits or follows a bird from the selected flock
 - **Map display:** Every flock appears on the X-Plane map with species, number, altitude, and bird-strike risk (green, yellow, red)
 - **Bird-strike log:** Hits are logged with impact location, altitude, speed, and estimated bird mass — the aircraft is not damaged
 - **Controls:** In-sim window and a WebUI in any browser, also on a tablet or phone

@@ -21,7 +21,7 @@ Das [Plugin](../../glossary.md#plugin) wird seit X-Plane 9 entwickelt und ist ei
 - **ImGui-Integration:** Native Dear-ImGui-Fenster für eigene Benutzeroberflächen
 - **[FMOD](../../glossary.md#fmod)-Audio:** Zugriff auf das X-Plane-FMOD-Soundsystem (COM1, Interior, UI, Master-Busse)
 - **HID-Gerätezugriff:** Direkte USB-HID-Kommunikation für Custom-Controller
-- **Script-Quarantine:** Fehlerhafte Skripte werden automatisch in den Ordner `Scripts (Quarantine)/` verschoben und können nach Korrektur über das Plugins-Menü neu geladen werden; Skriptpakete in Unterordnern werden als Ganzes verschoben
+- **Script-Quarantine:** Fehlerhafte Skripte werden automatisch in den Ordner `Scripts (Quarantine)/` verschoben und können nach Korrektur über das Plugins-Menü neu geladen werden; Skriptpakete in einem eigenen Unterordner direkt unter `Scripts/` werden als Ganzes verschoben
 - **Scripts (disabled):** Skripte in diesem Ordner werden beim Start übersprungen, ohne sie löschen zu müssen
 - **Skript-Unterordner:** Skriptpakete können in einem Unterordner von `Scripts/` liegen und sich mit dem [SkunkCrafts Updater](../tools/skunkcrafts_updater.md) aktuell halten lassen (siehe [Skript-Installation](#skript-installation))
 - **Developer Console:** Log mit Filter, Lua-Eingabezeile, Skripte aus der Quarantäne zurückholen

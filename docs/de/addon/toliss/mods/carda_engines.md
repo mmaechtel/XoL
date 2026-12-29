@@ -7,7 +7,7 @@ Hochdetaillierte 3D-Triebwerksmodelle von Carda Jowol mit 4K-Texturen, animierte
 
 Verfügbare Triebwerke: CFM56-5A, CFM56-5B, IAE V2500 (CEO-Varianten), CFM LEAP-1A, PW1100G (NEO-Varianten).
 
-Die Installation erfordert zwei Schritte: Die Engine-OBJ-Dateien von den Threshold-Foren herunterladen und anschließend die `.acf`-Datei patchen, damit sie auf die neuen Modelle verweist. Der **Carda Engine Mod Installer** von iy4vet automatisiert das Patching. Er enthält auch die Korrekturen von Chris E für N1-Drehzahl, Fan-Rotation und die Drehrichtung der LEAP-Schaufeln, ein separates Fix-Paket ist also nicht nötig.
+Die Installation erfordert drei Schritte: Die Engine-OBJ-Dateien von den Threshold-Foren herunterladen, in den Flugzeugordner kopieren und anschließend die Flugzeugdateien patchen, damit sie die neuen Modelle verwenden. Der **Carda Engine Mod Installer** von iy4vet automatisiert das Patching. Er enthält auch die Korrekturen von Chris E für N1-Drehzahl, Fan-Rotation und die Drehrichtung der LEAP-Schaufeln, ein separates Fix-Paket ist also nicht nötig.
 
 Die A320 verwendet dieselben Triebwerksdateien wie die A321; die in manchen Archiven enthaltenen FF-A320-Varianten gehören zu einem anderen Flugzeug. ToLiss führt die Carda-Triebwerke als [ausdrücklich genehmigte Ausnahme](https://forums.x-plane.org/forums/topic/355298-toliss-community-mods-rules-updated-december-9-2026/) von den Einschränkungen beim Ersetzen von 3D-Modellen.
 

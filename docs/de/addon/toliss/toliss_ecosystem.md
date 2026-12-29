@@ -26,9 +26,9 @@ Die X-Airbus Library ist eine Lua-Bibliothek, die als Fundament für viele ToLis
 
     Die X-Airbus Library gehört in den Ordner `Modules/` von FlyWithLua — nicht in `Scripts/`. Skripte, die X-Airbus voraussetzen, funktionieren ohne die Library nicht.
 
-!!! warning "Aktuelle ToLiss-Versionen brauchen X-Airbus 1.17 oder neuer"
+!!! warning "Skripte für aktuelle ToLiss-Versionen brauchen X-Airbus 1.17 oder neuer"
 
-    ToLiss-Updates ab Dezember 2026, beginnend mit Version 1.3 der A330-900, erfordern X-Airbus 1.17 oder neuer. Mit einer älteren Version verschiebt FlyWithLua die abhängigen Skripte in die Quarantäne. Nach dem Update der Library lassen sie sich über die Developer Console von [FlyWithLua](../scripting/flywithlua.md) aus der Quarantäne zurückholen.
+    Seit den ToLiss-Updates vom Dezember 2026, beginnend mit Version 1.3 der A330-900, brauchen Skripte auf Basis von X-Airbus Version 1.17 oder neuer. Mit einer älteren Version verschiebt FlyWithLua sie in die Quarantäne. Nach dem Update der Library lassen sie sich über die Developer Console von [FlyWithLua](../scripting/flywithlua.md) aus der Quarantäne zurückholen.
 
 ## simbrief_hub
 
