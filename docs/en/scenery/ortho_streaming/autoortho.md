@@ -87,7 +87,8 @@ cd autoortho4xplane
 python3.14 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-make aopipeline
+make -C autoortho/aopipeline -f Makefile.linux release-bundle
+make -B -C autoortho/aoimage -f Makefile.lin64 aoimage.so
 python -m autoortho
 ```
 
@@ -127,10 +128,12 @@ All settings are available in the [GUI](../../glossary.md#gui-graphical-user-int
 | Setting | Effect |
 |---|---|
 | Image cache folder | Where imagery is stored (default `~/.autoortho-data/cache`, preferably on an SSD) |
-| Disk cache limit | Default 30 GB, minimum 10 GB |
+| Disk cache limit | Default 30 GB; older data is removed in the background |
 | Maximum zoom | [Zoom level](../../glossary.md#zl-zoom-level) 16 by default, 18 near airports; up to 17, or 19 near airports and with custom tiles; fixed or altitude-based |
+| Seasons | Adjusts the saturation of the imagery to the current date (off by default) |
+| Night exclusion | Shows X-Plane's own scenery with its lights at night instead of orthophotos (off by default) |
 | When scenery is not ready | Wait for full quality, balanced (default) or never wait in flight |
-| Limits | Budgets for RAM and graphics memory, limits for download speed and CPU cores |
+| Limits | Budgets for RAM and graphics memory, limits for download speed and CPU cores; all set automatically by default, download speed unlimited |
 
 Scenery tiles downloaded while flying have their own limit (default 20 GB). Downloads made on the map do not count towards either limit and are not removed.
 
@@ -168,7 +171,7 @@ Which approach suits which way of flying is covered under [Which System Suits Wh
 | Crash at startup with a `libxkbcommon` assertion ([reported for EndeavourOS](https://github.com/ProgrammingDinosaur/autoortho4xplane/issues/543)) | Start with `LD_PRELOAD=/usr/lib/libxkbcommon.so.0 ./autoortho` |
 | Missing or broken textures | **Settings → Advanced → Cached Textures**: untick **Also answer texture opens in native code**; if that is not enough, also **Read cached textures in native code** |
 | High memory use on long flights | Lower the RAM limit under **Settings → Limits** |
-| HTTP 429 (too many requests) | The provider is throttling; switch to another map source |
+| HTTP 429 (too many requests) | AutoOrtho slows down and retries on its own; if the error persists, switch to another map source |
 | Uneven terrain at airports | Add `1302 flatten 1` to the airport's `apt.dat` record or place an own patched Ortho4XP tile above AutoOrtho; check the scenery order |
 
 Further cases are covered in the [fork's FAQ](https://programmingdinosaur.github.io/autoortho4xplane/faq/).

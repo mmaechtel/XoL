@@ -85,7 +85,7 @@ Therefore, the contents of all tiles are consolidated into a single directory:
 Custom Scenery/z_autoortho/scenery/zortho4xp_meshes/
 ```
 
-AutoOrtho mounts each subfolder of `z_autoortho/scenery/` into `Custom Scenery` at startup, here as `Custom Scenery/zortho4xp_meshes`, and streams the imagery for it. Enable **Enable custom Ortho4XP tiles** in the settings; the separate maximum zoom near airports then no longer applies. The fork documentation treats own scenery as a feature for experts. Compare files with identical names before overwriting them.
+AutoOrtho mounts each subfolder of `z_autoortho/scenery/` into `Custom Scenery` at startup, here as `Custom Scenery/zortho4xp_meshes`, and streams the imagery for it. Enable **Enable custom Ortho4XP tiles** in the settings; the general maximum zoom then applies near airports too, so ZL16 instead of ZL18 unless it is raised. The fork documentation treats own scenery as a feature for experts. Compare files with identical names before overwriting them.
 
 The entry in `scenery_packs.ini` must be listed above the streaming scenery so that the Ortho4XP meshes take priority:
 

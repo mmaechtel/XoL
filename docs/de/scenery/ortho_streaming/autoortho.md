@@ -87,7 +87,8 @@ cd autoortho4xplane
 python3.14 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-make aopipeline
+make -C autoortho/aopipeline -f Makefile.linux release-bundle
+make -B -C autoortho/aoimage -f Makefile.lin64 aoimage.so
 python -m autoortho
 ```
 
@@ -127,10 +128,12 @@ Alles lässt sich in der [GUI](../../glossary.md#gui-graphical-user-interface) e
 | Einstellung | Wirkung |
 |---|---|
 | Image cache folder | Speicherort der Bilder (Standard `~/.autoortho-data/cache`, am besten auf einer SSD) |
-| Disk cache limit | Standard 30 GB, mindestens 10 GB |
+| Disk cache limit | Standard 30 GB; ältere Daten werden im Hintergrund entfernt |
 | Maximum zoom | Standardmäßig [Zoomstufe](../../glossary.md#zl-zoom-level) 16, an Flughäfen 18; maximal 17, an Flughäfen und mit eigenen Kacheln 19; fest oder höhenabhängig |
+| Seasons | Passt die Sättigung der Bilder an das aktuelle Datum an (standardmäßig aus) |
+| Night exclusion | Zeigt nachts statt der Orthofotos die Szenerie von X-Plane mit ihren Lichtern (standardmäßig aus) |
 | When scenery is not ready | Auf volle Qualität warten, ausgewogen (Standard) oder im Flug nie warten |
-| Limits | Budgets für RAM und Grafikspeicher, Limits für Download-Rate und CPU-Kerne |
+| Limits | Budgets für RAM und Grafikspeicher, Limits für Download-Rate und CPU-Kerne; standardmäßig automatisch, Download-Rate unbegrenzt |
 
 Für Szenerie-Kacheln, die beim Fliegen geladen werden, gilt ein eigenes Limit (Standard 20 GB). Downloads über die Karte zählen bei keinem der beiden Limits mit und werden nicht gelöscht.
 
@@ -168,7 +171,7 @@ Welcher Ansatz zu welchem Flugverhalten passt, steht unter [Welches System passt
 | Absturz beim Start mit einer `libxkbcommon`-Assertion ([gemeldet für EndeavourOS](https://github.com/ProgrammingDinosaur/autoortho4xplane/issues/543)) | Mit `LD_PRELOAD=/usr/lib/libxkbcommon.so.0 ./autoortho` starten |
 | Fehlende oder defekte Texturen | Unter **Settings → Advanced → Cached Textures** den Haken bei **Also answer texture opens in native code** entfernen; reicht das nicht, auch bei **Read cached textures in native code** |
 | Hoher Speicherverbrauch auf langen Flügen | RAM-Limit unter **Settings → Limits** senken |
-| HTTP 429 (zu viele Anfragen) | Der Anbieter drosselt; Kartenquelle wechseln |
+| HTTP 429 (zu viele Anfragen) | AutoOrtho drosselt und wiederholt selbst; bleibt der Fehler, Kartenquelle wechseln |
 | Unebenes Gelände am Flughafen | `1302 flatten 1` im Flughafendatensatz der `apt.dat` ergänzen oder eine eigene, gepatchte Ortho4XP-Kachel über AutoOrtho legen; Szenerie-Reihenfolge prüfen |
 
 Weitere Fälle behandelt die [FAQ des Forks](https://programmingdinosaur.github.io/autoortho4xplane/faq/).

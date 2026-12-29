@@ -151,9 +151,9 @@ A warm cache (filled after the first visit to a region) makes subsequent flights
 The DDS format uses GPU-native block compression:
 
 - **BC1 (DXT1)**: 4 bits/pixel, RGB only. Standard compression for ortho textures. 8:1 compression ratio.
-- **BC3 (DXT5)**: 8 bits/pixel, RGBA with alpha channel. Used for textures with transparency (water edges, terrain transitions). XEarthLayer produces BC1 only.
+- **BC3 (DXT5)**: 8 bits/pixel, RGBA with alpha channel. AutoOrtho can be switched to it in the config file, the default is BC1. XEarthLayer produces BC1 only.
 
-Both formats include **mipmaps** — progressively halved copies of the same texture (4096 → 2048 → 1024 → 512 → ...). X-Plane's `LOAD_CENTER` mechanism requests only the mipmap level matching the aircraft's distance. AutoOrtho exploits this by downloading and storing **only the actually requested mipmap levels** — dramatically reducing both download volume and storage compared to pre-generated approaches.
+Both formats include **mipmaps** — progressively halved copies of the same texture (4096 → 2048 → 1024 → 512 → ...). X-Plane's `LOAD_CENTER` mechanism requests only the mipmap level matching the aircraft's distance. AutoOrtho makes use of this: for distant textures it loads only the coarse levels, and full resolution only once it will soon be needed. This saves downloads and disk space.
 
 ---
 

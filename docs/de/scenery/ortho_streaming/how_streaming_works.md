@@ -151,9 +151,9 @@ Ein aufgewärmter Cache (gefüllt nach dem ersten Besuch einer Region) sorgt daf
 Das DDS-Format nutzt GPU-native Blockkompression:
 
 - **BC1 (DXT1)**: 4 Bit/Pixel, nur RGB. Standard-Kompression für Ortho-Texturen. 8:1 Kompressionsrate.
-- **BC3 (DXT5)**: 8 Bit/Pixel, RGBA mit Alphakanal. Für Texturen mit Transparenz (Wassergrenzen, Terrain-Übergänge). XEarthLayer erzeugt ausschließlich BC1.
+- **BC3 (DXT5)**: 8 Bit/Pixel, RGBA mit Alphakanal. AutoOrtho lässt sich in der Konfigurationsdatei darauf umstellen, Standard ist BC1. XEarthLayer erzeugt ausschließlich BC1.
 
-Beide Formate enthalten **Mipmaps** — progressiv halbierte Kopien derselben Textur (4096 → 2048 → 1024 → 512 → ...). X-Planes `LOAD_CENTER`-Mechanismus fordert nur das Mipmap-Level an, das zur Flugzeugentfernung passt. AutoOrtho nutzt dies aus, indem **nur die tatsächlich angeforderten Mipmap-Level** heruntergeladen und gespeichert werden — das reduziert sowohl Download-Volumen als auch Speicherverbrauch drastisch gegenüber vorgenerierten Ansätzen.
+Beide Formate enthalten **Mipmaps** — progressiv halbierte Kopien derselben Textur (4096 → 2048 → 1024 → 512 → ...). X-Planes `LOAD_CENTER`-Mechanismus fordert nur das Mipmap-Level an, das zur Flugzeugentfernung passt. AutoOrtho nutzt das: Für entfernte Texturen lädt es nur die groben Level, die volle Auflösung erst, wenn sie bald gebraucht wird. Das spart Downloads und Speicherplatz.
 
 ---
 

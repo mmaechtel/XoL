@@ -64,7 +64,7 @@ tar xzf OrthoStudio-XP-*-linux-x86_64.tar.gz
 ./orthostudio-xp    # oder direkt starten
 ```
 
-Die App sucht X-Plane über die Umgebungsvariable `OSXP_XPLANE_DIR`, die Datei `~/.x-plane/x-plane_install_12.txt` und den Ordner `~/X-Plane 12`. Liegt der Simulator woanders, wird der Pfad in den Einstellungen eingetragen. Bei einer neuen Version ersetzt *Install and relaunch* den Programmordner, sofern er beschreibbar ist.
+Die App sucht X-Plane über die Umgebungsvariable `OSXP_XPLANE_DIR`, die Datei `~/.x-plane/x-plane_install_12.txt` und den Ordner `~/X-Plane 12`. Liegt der Simulator woanders, wird der Pfad in den Einstellungen eingetragen. Bei einer neuen Version ersetzt *Install and relaunch* den Programmordner, sofern er und der übergeordnete Ordner beschreibbar sind.
 
 ## Verwendung
 
@@ -82,7 +82,7 @@ Die Reihenfolge bei jedem Flug:
 
 Die Flugzeugposition bezieht Live über UDP, und zwar über den Port, den X-Plane in den Netzwerkeinstellungen *Port we receive on (legacy)* nennt. Ein geänderter Port wirkt nach einem Neustart von Live.
 
-Im Flug versetzt *Jump ahead* das Flugzeug auf der Route nach vorn, *Pause* stellt erst den geladenen Boden fertig und hält dann Download und Bau an. Solange der Client eines Online-Netzwerks (xPilot, swift) geladen ist, bleibt der Sprung gesperrt.
+Im Flug versetzt *Jump ahead* das Flugzeug auf der Route nach vorn, *Pause* stellt erst den geladenen Boden fertig und hält dann Download und Bau an. Der Sprung geht erst ab 10.000 ft und bleibt gesperrt, solange der Client eines Online-Netzwerks (xPilot, swift) geladen ist.
 
 ## Basisszenerie und Overlays
 
@@ -90,7 +90,7 @@ Live braucht ein [Mesh](../../glossary.md#mesh), also die Geländeform unter den
 
 | Mesh | Eigenschaften |
 |---|---|
-| **X-Plane** (Standard bei Neuinstallation) | Gelände und Flughäfen von X-Plane 12, kein Download |
+| **X-Plane** (Standard bei Neuinstallation ohne Regionen von Live oder AutoOrtho) | Gelände und Flughäfen von X-Plane 12, kein Download |
 | **Live** | Optional: eigenes, feineres Mesh in sechs Regionen mit je 4 bis 35 GB, vor dem Flug zu installieren |
 | **Another tool's** | Ein vorhandenes Mesh im Format von AutoOrtho oder XPME |
 
@@ -116,7 +116,7 @@ Build selbst benötigt kein Ortho4XP. Es baut nur für X-Plane 12 und bringt wen
 
 **Jahreszeiten:** Standardmäßig passt Live außerhalb der Tropen die Farben der Fotos an das in X-Plane gewählte Flugdatum an; alternativ lässt sich eine feste Jahreszeit wählen. Schnee gibt es nicht. Helligkeit, Kontrast, Sättigung, Farbtemperatur und Vegetation lassen sich je Jahreszeit nachregeln.
 
-**Nacht:** Ortschaften auf den Fotos bekommen Straßenlampen und beleuchtete Flächen. Die Uhrzeit sollte vor dem Laden des Flugs eingestellt sein. Nach einem Wechsel von Tag auf Nacht im Flug bleiben bereits geladene Städte dunkel.
+**Nacht:** Ortschaften auf den Fotos bekommen Straßenlampen und beleuchtete Flächen; unter *Season and night* lässt sich die Helligkeit einstellen oder das Licht abschalten. Die Uhrzeit sollte vor dem Laden des Flugs eingestellt sein. Nach einem Wechsel von Tag auf Nacht im Flug bleiben bereits geladene Städte dunkel.
 
 **Wasser:** Beim Live-Mesh läuft das Foto an Meer und großen Seen weich in das Wasser von X-Plane aus. Beim X-Plane-Mesh endet es ohne die Option *Soft banks* an der Uferlinie. Die Option macht auch die Ufer von Flüssen und Seen weich und kostet mehr Grafikspeicher und Plattenplatz. Bei fremden Meshes wirkt sie nicht.
 
@@ -130,7 +130,7 @@ Build selbst benötigt kein Ortho4XP. Es baut nur für X-Plane 12 und bringt wen
 | Log der App | `~/.orthostudio/log/serve.log` |
 | Log von Live | `LogLive.txt` im X-Plane-Ordner |
 
-Texturen und heruntergeladene Bilder teilen sich bei Live ein Limit. Voreingestellt sind 20 GB, das Minimum liegt bei 10 GB für 16/18 und bei 20 GB für 16/19 und 17/19. Ist das Limit erreicht, räumt Live weg, was am längsten nicht gebraucht wurde, nie aber das, was X-Plane gerade anzeigen könnte. Die Variable `OSXP_HOME` verlegt `~/.orthostudio`.
+Texturen und heruntergeladene Bilder teilen sich bei Live ein Limit. Voreingestellt sind 20 GB, das Minimum liegt bis 16/18 bei 10 GB, bei 16/19 und 17/19 bei 20 GB. Limit und Ordner lassen sich in den Einstellungen ändern. Ist das Limit erreicht, räumt Live weg, was am längsten nicht gebraucht wurde, nie aber das, was X-Plane gerade anzeigen könnte. Die Variable `OSXP_HOME` verlegt `~/.orthostudio`.
 
 Zum Entfernen von Live aus X-Plane zuerst den Simulator beenden. Danach den Ordner `Resources/plugins/OrthoStudio XP Live` sowie in Custom Scenery die Links `z_osxp_live`, `y_osxp_live_overlays` und `y_osxp_live_lights` löschen.
 

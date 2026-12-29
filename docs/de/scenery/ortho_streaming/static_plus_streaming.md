@@ -85,7 +85,7 @@ Daher werden die Inhalte aller Kacheln in einem einzigen Verzeichnis konsolidier
 Custom Scenery/z_autoortho/scenery/zortho4xp_meshes/
 ```
 
-AutoOrtho mountet beim Start jeden Unterordner von `z_autoortho/scenery/` nach `Custom Scenery`, hier als `Custom Scenery/zortho4xp_meshes`, und streamt die Bilder dazu. In den Settings dafür **Enable custom Ortho4XP tiles** einschalten; die eigene maximale Zoomstufe an Flughäfen entfällt dann. Die Dokumentation des Forks sieht eigene Szenerie als Funktion für Experten. Gleichnamige Dateien vor dem Überschreiben vergleichen.
+AutoOrtho mountet beim Start jeden Unterordner von `z_autoortho/scenery/` nach `Custom Scenery`, hier als `Custom Scenery/zortho4xp_meshes`, und streamt die Bilder dazu. In den Settings dafür **Enable custom Ortho4XP tiles** einschalten; die allgemeine maximale Zoomstufe gilt dann auch an Flughäfen, ohne Anpassung also ZL16 statt ZL18. Die Dokumentation des Forks sieht eigene Szenerie als Funktion für Experten. Gleichnamige Dateien vor dem Überschreiben vergleichen.
 
 In der `scenery_packs.ini` muss der Eintrag über der Streaming-Szenerie stehen, damit die Ortho4XP-Meshes Vorrang haben:
 

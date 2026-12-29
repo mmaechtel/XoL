@@ -18,4 +18,4 @@ Another streamer, [OrthoStreamXP](https://github.com/flysimdev/OrthoStreamXP), d
 
 !!! note "Night flights"
 
-    Ortho tiles replace the ground textures that show X-Plane's distant lights at night. Without night textures from the streamer, the lights end abruptly around the aircraft. XEarthLayer and OrthoStudio XP generate their own night lighting, and XPME has night textures in Pro, which also require access to Esri/ArcGIS. AutoOrtho documents no night lighting of its own. With AutoOrtho off, X-Plane uses its default scenery, which often has better night lighting. See [Bay's Lighting Mod](../../addon/scenery_addons/bays_lighting_mod.md).
+    Ortho tiles replace the ground textures that show X-Plane's distant lights at night. Without night textures from the streamer, the lights end abruptly around the aircraft. XEarthLayer and OrthoStudio XP generate their own night lighting, and XPME has night textures in Pro, which also require access to Esri/ArcGIS. AutoOrtho has no night lighting of its own, but with *Night exclusion* it can show X-Plane's own scenery at night. See [Bay's Lighting Mod](../../addon/scenery_addons/bays_lighting_mod.md).
