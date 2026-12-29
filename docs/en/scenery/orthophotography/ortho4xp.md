@@ -317,7 +317,7 @@ skip_downloads=True
 
 ## Building Packages for Ortho Streaming
 
-With [ortho streaming](../ortho_streaming_linux.md) the ground textures are produced on demand at runtime — the streaming layer downloads the imagery, encodes it to DDS and hands it to X-Plane. A package built for such a setup therefore only has to supply what the streaming layer does **not** generate: the **mesh** and the **terrain definitions** (the `Earth nav data` DSF files and the `terrain` directory). Imagery download and DDS conversion are pure waste in this workflow.
+With [ortho streaming](../ortho_streaming/index.md) the ground textures are produced on demand at runtime — the streaming layer downloads the imagery, encodes it to DDS and hands it to X-Plane. A package built for such a setup therefore only has to supply what the streaming layer does **not** generate: the **mesh** and the **terrain definitions** (the `Earth nav data` DSF files and the `terrain` directory). Imagery download and DDS conversion are pure waste in this workflow.
 
 One setting does this:
 
@@ -562,7 +562,7 @@ In case of problems:
 
 | Topic | Page | Focus |
 |---|---|---|
-| Ortho Streaming | [Ortho Streaming on Linux](../ortho_streaming_linux.md) | Overview of the streamers |
+| Ortho Streaming | [Ortho Streaming on Linux](../ortho_streaming/index.md) | Overview of the streamers |
 | How Streaming Works | [How Ortho Streaming Works](../ortho_streaming/how_streaming_works.md) | What the streaming layer contributes at runtime |
 | Static + Streaming | [Static + Streaming](../ortho_streaming/static_plus_streaming.md) | Combining Ortho4XP with streaming solutions |
 | Scenery Components | [How X-Plane Builds the World](../aufbau_quellen/scenery_components.md) | scenery_packs.ini load order |

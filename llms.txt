@@ -76,7 +76,6 @@
 ## Scenery
 
 - [X-Plane Scenery: Mesh, Ortho, Autogen](https://xol.emvisio.de/en/scenery/index.html): X-Plane scenery overview covering mesh, orthophotos, and autogen layers, plus tools for static and streamed orthophotography on Linux.
-- [Ortho Streaming on Linux](https://xol.emvisio.de/en/scenery/ortho_streaming_linux.html): Ortho streaming for X-Plane on Linux compared: AutoOrtho, XEarthLayer, XPME, OrthoStudio XP, and OrthoStreamXP by feature.
 
 ### Structure & Sources
 
@@ -92,7 +91,7 @@
 
 ### Ortho Streaming
 
-- [Ortho Streaming](https://xol.emvisio.de/en/scenery/ortho_streaming/index.html): Ortho streaming for X-Plane on Linux: how it works, setup guides for each streamer, and combining streaming with local Ortho4XP tiles.
+- [Ortho Streaming on Linux](https://xol.emvisio.de/en/scenery/ortho_streaming/index.html): Ortho streaming for X-Plane on Linux compared: AutoOrtho, XEarthLayer, XPME, OrthoStudio XP, and OrthoStreamXP by feature.
 - [How It Works](https://xol.emvisio.de/en/scenery/ortho_streaming/how_streaming_works.html): How ortho streaming works in X-Plane: the DSF→.ter→DDS texture chain, FUSE virtual file system, streaming pipeline, cache architecture, and Linux advantages.
 - [AutoOrtho](https://xol.emvisio.de/en/scenery/ortho_streaming/autoortho.html): AutoOrtho streams satellite imagery into X-Plane in real time via FUSE. Setup guide for Linux with configuration, troubleshooting, and Ortho4XP comparison.
 - [XEarthLayer](https://xol.emvisio.de/en/scenery/ortho_streaming/xearthlayer.html): XEarthLayer — Rust-based ortho streaming for X-Plane 12 on Linux with GPU-accelerated encoding, adaptive prefetch, generated night lighting, and a three-tier cache.
@@ -102,9 +101,7 @@
 
 ### Autogen
 
-- [Autogen Scenery Packages for X-Plane](https://xol.emvisio.de/en/scenery/autogen/index.html): Autogen scenery packages for X-Plane: community-built road networks, rail systems, and maritime traffic based on OpenStreetMap data.
-- [XPNetwork Europa](https://xol.emvisio.de/en/scenery/autogen/xpnetwork_europa.html): XPNetwork Europa adds detailed OSM-based road, rail, and maritime networks to X-Plane with localized traffic objects and dynamic vehicles.
-- [Smoke & Steam](https://xol.emvisio.de/en/scenery/autogen/smoke_steam_simheaven.html): Smoke & Steam for SimHeaven adds particle-based smoke and steam effects to industrial chimneys and cooling towers in SimHeaven X-World scenery.
+- [Autogen Scenery Packages for X-Plane](https://xol.emvisio.de/en/scenery/autogen/index.html): Autogen scenery packages for X-Plane on Linux: worldwide offshore oil platforms as heliports, based on OpenStreetMap data.
 - [OSM Offshore Oil Rigs](https://xol.emvisio.de/en/scenery/autogen/osm_offshore_oil_rigs.html): OSM Offshore Oil Rigs places worldwide offshore oil platforms as heliports in X-Plane using OpenStreetMap position data.
 
 ## Addons

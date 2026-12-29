@@ -3,7 +3,7 @@ description: "Wie Ortho-Streaming in X-Plane funktioniert: DSF→.ter→DDS-Text
 ---
 # Wie Ortho-Streaming funktioniert
 
-Ortho-Streaming ersetzt X-Planes Standard-Bodentexturen durch Satellitenbilder — zur Laufzeit heruntergeladen statt vorab generiert und lokal gespeichert. Die meisten [Ortho-Streamer](../ortho_streaming_linux.md) fangen dafür X-Planes Texturanfragen über ein virtuelles [FUSE](../../glossary.md#fuse-filesystem-in-userspace)-Dateisystem ab und leiten sie an Online-Kartenanbieter weiter. Diese Seite erklärt diesen Aufbau.
+Ortho-Streaming ersetzt X-Planes Standard-Bodentexturen durch Satellitenbilder — zur Laufzeit heruntergeladen statt vorab generiert und lokal gespeichert. Die meisten [Ortho-Streamer](index.md) fangen dafür X-Planes Texturanfragen über ein virtuelles [FUSE](../../glossary.md#fuse-filesystem-in-userspace)-Dateisystem ab und leiten sie an Online-Kartenanbieter weiter. Diese Seite erklärt diesen Aufbau.
 
 ## X-Planes Textur-Ladekette
 
@@ -197,7 +197,7 @@ Ortho-Streaming liefert Satellitenbilder in Echtzeit — doch manchmal erscheine
 
 | Thema | Seite | Schwerpunkt |
 |-------|-------|-------------|
-| Ortho-Streaming | [Ortho-Streaming unter Linux](../ortho_streaming_linux.md) | Die Ortho-Streamer für Linux |
+| Ortho-Streaming | [Ortho-Streaming unter Linux](index.md) | Die Ortho-Streamer für Linux |
 | Statisch + Streaming | [Statisch + Streaming](static_plus_streaming.md) | Kombination lokaler Ortho4XP-Kacheln mit Streaming |
 | Ortho4XP | [Pakete für Ortho-Streaming bauen](../orthophotography/ortho4xp.md#pakete-fur-ortho-streaming-bauen) | Mesh-only-DSF/TER-Pakete für einen Streaming-Layer bauen |
 | Szenerie-Komponenten | [Wie X-Plane die Welt aufbaut](../aufbau_quellen/scenery_components.md) | scenery_packs.ini-Ladereihenfolge und Schicht-Interaktion |

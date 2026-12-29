@@ -133,7 +133,7 @@ The settings below are available in the [GUI](../../glossary.md#gui-graphical-us
 
 Scenery tiles downloaded while flying have their own limit (default 20 GB). Downloads made on the map do not count towards either limit and are not removed.
 
-For a comparison with other streamers, see [Ortho Streaming on Linux](../ortho_streaming_linux.md#comparison).
+For a comparison with other streamers, see [Ortho Streaming on Linux](index.md#comparison).
 
 ---
 
@@ -187,7 +187,7 @@ grep -i "error" ~/.autoortho-data/logs/autoortho.log
 
 | Topic | Page | Focus |
 |---|---|---|
-| Ortho Streaming | [Ortho Streaming on Linux](../ortho_streaming_linux.md) | The ortho streamers for Linux |
+| Ortho Streaming | [Ortho Streaming on Linux](index.md) | The ortho streamers for Linux |
 | Ortho4XP | [Ortho4XP](../orthophotography/ortho4xp.md) | Static ortho tile generation for offline use |
 | Static + Streaming | [Static + Streaming](static_plus_streaming.md) | Combining local tiles with streaming |
 | Scenery Components | [How X-Plane Builds the World](../aufbau_quellen/scenery_components.md) | scenery_packs.ini load order and layer interaction |

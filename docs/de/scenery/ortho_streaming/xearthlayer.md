@@ -228,7 +228,7 @@ Kostet der Prefetch Framerate, wird `capacity_share` gesenkt.
 
 | Thema | Seite | Schwerpunkt |
 |---|---|---|
-| Ortho-Streaming | [Ortho-Streaming unter Linux](../ortho_streaming_linux.md) | Die Streamer im Überblick |
+| Ortho-Streaming | [Ortho-Streaming unter Linux](index.md) | Die Streamer im Überblick |
 | Ortho4XP | [Ortho4XP](../orthophotography/ortho4xp.md#pakete-fur-ortho-streaming-bauen) | Bau der Mesh-only-DSF/TER-Pakete, auf die dieser Layer aufsetzt |
 | Statisch + Streaming | [Statisch + Streaming](static_plus_streaming.md) | Kombination lokaler Kacheln mit Streaming |
 | Szenerie-Komponenten | [Wie X-Plane die Welt aufbaut](../aufbau_quellen/scenery_components.md) | scenery_packs.ini-Ladereihenfolge |

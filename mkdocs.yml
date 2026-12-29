@@ -141,7 +141,6 @@ plugins:
                     - Geräteverluste: de/xplane/systemfehler/geraeteverluste.md
             - Szenerien:
                 - de/scenery/index.md
-                - Ortho-Streaming unter Linux: de/scenery/ortho_streaming_linux.md
                 - Aufbau & Quellen:
                     - de/scenery/aufbau_quellen/index.md
                     - Komponenten: de/scenery/aufbau_quellen/scenery_components.md
@@ -160,8 +159,6 @@ plugins:
                     - Statisch + Streaming: de/scenery/ortho_streaming/static_plus_streaming.md
                 - Autogen:
                     - de/scenery/autogen/index.md
-                    - XPNetwork Europa: de/scenery/autogen/xpnetwork_europa.md
-                    - Smoke & Steam: de/scenery/autogen/smoke_steam_simheaven.md
                     - OSM Offshore Oil Rigs: de/scenery/autogen/osm_offshore_oil_rigs.md
             - Addons:
                 - de/addon/index.md
@@ -318,7 +315,6 @@ plugins:
                     - Device Losses: en/xplane/systemfehler/geraeteverluste.md
             - Scenery:
                 - en/scenery/index.md
-                - Ortho Streaming on Linux: en/scenery/ortho_streaming_linux.md
                 - Structure & Sources:
                     - en/scenery/aufbau_quellen/index.md
                     - Components: en/scenery/aufbau_quellen/scenery_components.md
@@ -337,8 +333,6 @@ plugins:
                     - Static + Streaming: en/scenery/ortho_streaming/static_plus_streaming.md
                 - Autogen:
                     - en/scenery/autogen/index.md
-                    - XPNetwork Europa: en/scenery/autogen/xpnetwork_europa.md
-                    - Smoke & Steam: en/scenery/autogen/smoke_steam_simheaven.md
                     - OSM Offshore Oil Rigs: en/scenery/autogen/osm_offshore_oil_rigs.md
             - Addons:
                 - en/addon/index.md

@@ -252,7 +252,7 @@ A cross-platform graphics interface that was superseded in X-Plane 12 by Vulkan 
 
 ### Ortho Streaming
 
-Loading orthophoto textures for X-Plane from map servers as needed, instead of generating them in advance. The [Ortho Streaming on Linux](scenery/ortho_streaming_linux.md) page compares the available streamers.
+Loading orthophoto textures for X-Plane from map servers as needed, instead of generating them in advance. The [Ortho Streaming on Linux](scenery/ortho_streaming/index.md) page compares the available streamers.
 
 ### Ortho4XP
 

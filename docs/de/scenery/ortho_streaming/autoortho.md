@@ -133,7 +133,7 @@ Die folgenden Einstellungen stehen in der [GUI](../../glossary.md#gui-graphical-
 
 Für Szenerie-Kacheln, die beim Fliegen geladen werden, gilt ein eigenes Limit (Standard 20 GB). Downloads über die Karte zählen bei keinem der beiden Limits mit und werden nicht gelöscht.
 
-Den Vergleich mit anderen Streamern zeigt [Ortho-Streaming unter Linux](../ortho_streaming_linux.md#vergleich).
+Den Vergleich mit anderen Streamern zeigt [Ortho-Streaming unter Linux](index.md#vergleich).
 
 ---
 
@@ -187,7 +187,7 @@ grep -i "error" ~/.autoortho-data/logs/autoortho.log
 
 | Thema | Seite | Schwerpunkt |
 |---|---|---|
-| Ortho-Streaming | [Ortho-Streaming unter Linux](../ortho_streaming_linux.md) | Die Ortho-Streamer für Linux |
+| Ortho-Streaming | [Ortho-Streaming unter Linux](index.md) | Die Ortho-Streamer für Linux |
 | Ortho4XP | [Ortho4XP](../orthophotography/ortho4xp.md) | Statische Ortho-Kachel-Generierung für Offline-Nutzung |
 | Statisch + Streaming | [Statisch + Streaming](static_plus_streaming.md) | Kombination lokaler Kacheln mit Streaming |
 | Szenerie-Komponenten | [Wie X-Plane die Welt aufbaut](../aufbau_quellen/scenery_components.md) | scenery_packs.ini-Ladereihenfolge und Schicht-Interaktion |

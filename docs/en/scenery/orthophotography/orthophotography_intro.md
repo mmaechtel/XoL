@@ -27,7 +27,7 @@ With this approach, orthophoto tiles are fully downloaded before the flight, con
 
 ### Ortho Streaming
 
-With this approach, orthophoto textures are downloaded on demand from map servers at runtime and delivered to X-Plane, in most cases via a virtual file system ([FUSE](../ortho_streaming/how_streaming_works.md)). Once loaded, tiles are stored in a local cache; when the configured limit is reached, older tiles are automatically removed. You need a stable internet connection, but no tiles have to be generated first. The [Ortho Streaming](../ortho_streaming_linux.md) overview shows which streamers there are and how they differ.
+With this approach, orthophoto textures are downloaded on demand from map servers at runtime and delivered to X-Plane, in most cases via a virtual file system ([FUSE](../ortho_streaming/how_streaming_works.md)). Once loaded, tiles are stored in a local cache; when the configured limit is reached, older tiles are automatically removed. You need a stable internet connection, but no tiles have to be generated first. The [Ortho Streaming](../ortho_streaming/index.md) overview shows which streamers there are and how they differ.
 
 ### Placement in scenery_packs.ini
 

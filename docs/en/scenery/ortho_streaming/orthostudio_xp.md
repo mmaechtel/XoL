@@ -10,7 +10,7 @@ description: "OrthoStudio XP on Linux: orthophoto streaming and tile building fo
 
 ## How It Works
 
-On Linux, the other [ortho streamers](../ortho_streaming_linux.md) serve textures through a [FUSE](../../glossary.md#fuse-filesystem-in-userspace) file system. Live instead builds the [DDS](../../glossary.md#dds-directdraw-surface) textures before X-Plane asks for them. They are stored as ordinary files and linked into [Custom Scenery](../../glossary.md#custom-scenery). A small X-Plane [plugin](../../glossary.md#plugin) holds the loading screen until the ground around the departure is ready.
+On Linux, the other [ortho streamers](index.md) serve textures through a [FUSE](../../glossary.md#fuse-filesystem-in-userspace) file system. Live instead builds the [DDS](../../glossary.md#dds-directdraw-surface) textures before X-Plane asks for them. They are stored as ordinary files and linked into [Custom Scenery](../../glossary.md#custom-scenery). A small X-Plane [plugin](../../glossary.md#plugin) holds the loading screen until the ground around the departure is ready.
 
 In normal flight, X-Plane does not wait; after a jump or a change of location it waits as at the start of a flight. A texture that is late appears slightly blurred and gets sharper later. If Live quits, the simulator keeps flying with what is on the disk.
 
@@ -158,7 +158,7 @@ To remove Live from X-Plane, first quit X-Plane. Then delete the folder `Resourc
 
 | Topic | Page | Focus |
 |---|---|---|
-| Ortho Streaming | [Ortho Streaming on Linux](../ortho_streaming_linux.md) | Overview of the ortho streamers |
+| Ortho Streaming | [Ortho Streaming on Linux](index.md) | Overview of the ortho streamers |
 | How Ortho Streaming Works | [How Ortho Streaming Works](how_streaming_works.md) | Texture chain, FUSE and caching |
 | Static + Streaming | [Static + Streaming](static_plus_streaming.md) | Combining local tiles with streaming |
 | Ortho4XP | [Ortho4XP](../orthophotography/ortho4xp.md) | Generating your own tiles |

@@ -145,7 +145,7 @@ UUID=<uuid2>    none    swap    sw,pri=10     0    0
 | Mit Addon-Flugzeugen + Custom Scenery | 16–24 GB |
 | Mit Ortho-Streaming | 20–30+ GB |
 
-Ein [Ortho-Streamer](../../scenery/ortho_streaming_linux.md) belegt neben X-Plane mehrere Gigabyte RAM; AutoOrtho beansprucht standardmäßig rund ein Viertel des Speichers. Auf einem 32-GB-System kann Swap-Aktivität bei Szenerie-Übergängen oder bei parallel laufenden Anwendungen auftreten.
+Ein [Ortho-Streamer](../../scenery/ortho_streaming/index.md) belegt neben X-Plane mehrere Gigabyte RAM; AutoOrtho beansprucht standardmäßig rund ein Viertel des Speichers. Auf einem 32-GB-System kann Swap-Aktivität bei Szenerie-Übergängen oder bei parallel laufenden Anwendungen auftreten.
 
 ### Was passiert, wenn X-Plane-Pages geswappt werden
 

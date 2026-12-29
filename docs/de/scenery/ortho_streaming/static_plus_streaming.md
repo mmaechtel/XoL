@@ -5,7 +5,7 @@ description: "Ortho4XP-Kacheln mit Ortho-Streaming in X-Plane kombinieren. Anlei
 
 Diese Kombination ist besonders für **hybride Spieler** geeignet — Nutzer, die ihre Stammflughäfen in höchster Qualität genießen möchten, aber auch gelegentlich neue Regionen erkunden. Einen Überblick über die verschiedenen Spielerprofile bietet die [Einführung in die Orthofotografie](../orthophotography/orthophotography_intro.md#welches-system-passt-zu-welchem-spielerprofil).
 
-Das Prinzip ist einfach: **Ortho4XP** generiert hochauflösende, lokale Kacheln (bis ZL19) für die bevorzugten Fluggebiete, während ein **[Ortho-Streamer](../ortho_streaming_linux.md)** die globale Abdeckung für alle übrigen Regionen übernimmt. Bei richtiger Reihenfolge in der `scenery_packs.ini` haben die lokalen Ortho4XP-Kacheln Vorrang vor den gestreamten Texturen.
+Das Prinzip ist einfach: **Ortho4XP** generiert hochauflösende, lokale Kacheln (bis ZL19) für die bevorzugten Fluggebiete, während ein **[Ortho-Streamer](index.md)** die globale Abdeckung für alle übrigen Regionen übernimmt. Bei richtiger Reihenfolge in der `scenery_packs.ini` haben die lokalen Ortho4XP-Kacheln Vorrang vor den gestreamten Texturen.
 
 Die Vorteile dieser Kombination:
 
@@ -27,7 +27,7 @@ Für die bevorzugten Fluggebiete werden zunächst Ortho4XP-Kacheln generiert. Em
 
 ### 2. scenery_packs.ini konfigurieren
 
-Die korrekte Reihenfolge in der `scenery_packs.ini` ist entscheidend — die Ortho4XP-Kacheln müssen **vor** den Streaming-Einträgen stehen, damit sie Vorrang erhalten. Das folgende Beispiel zeigt die Konfiguration für AutoOrtho (beim X-Plane-11-Set heißt der Ordner `z_ao_stream_xp11`). Für XEarthLayer und OrthoStudio XP gilt die Zeile zu fertigen Kacheln im [Vergleich](../ortho_streaming_linux.md#vergleich).
+Die korrekte Reihenfolge in der `scenery_packs.ini` ist entscheidend — die Ortho4XP-Kacheln müssen **vor** den Streaming-Einträgen stehen, damit sie Vorrang erhalten. Das folgende Beispiel zeigt die Konfiguration für AutoOrtho (beim X-Plane-11-Set heißt der Ordner `z_ao_stream_xp11`). Für XEarthLayer und OrthoStudio XP gilt die Zeile zu fertigen Kacheln im [Vergleich](index.md#vergleich).
 
 ```
 SCENERY_PACK Custom Scenery/zOrtho4XP_+47+011/
@@ -54,7 +54,7 @@ SCENERY_PACK Custom Scenery/z_ao_stream_xp12/
 Ortho4XP kann nicht nur Texturen, sondern auch **Meshes** generieren — also präzisere Höhenmodelle. Diese Meshes lassen sich mit gestreamten Texturen kombinieren, um eine bessere Geländedarstellung zu erreichen, ohne lokale Texturdaten vorhalten zu müssen.
 
 !!! note "Beispiele für AutoOrtho"
-    Die folgenden Verzeichnisstrukturen und `scenery_packs.ini`-Einträge beziehen sich auf AutoOrtho. Andere [Ortho-Streamer](../ortho_streaming_linux.md) binden eigene Kacheln auf ihre Weise ein.
+    Die folgenden Verzeichnisstrukturen und `scenery_packs.ini`-Einträge beziehen sich auf AutoOrtho. Andere [Ortho-Streamer](index.md) binden eigene Kacheln auf ihre Weise ein.
 
 ### Vorteile
 
@@ -107,7 +107,7 @@ Siehe [Integration von LiDAR-Daten](../orthophotography/ortho4xp.md#integration-
 
 | Thema | Seite | Schwerpunkt |
 |---|---|---|
-| Ortho-Streaming | [Ortho-Streaming unter Linux](../ortho_streaming_linux.md) | Die Ortho-Streamer für Linux |
+| Ortho-Streaming | [Ortho-Streaming unter Linux](index.md) | Die Ortho-Streamer für Linux |
 | Ortho4XP | [Ortho4XP](../orthophotography/ortho4xp.md#pakete-fur-ortho-streaming-bauen) | Parameter-Referenz, Mesh-only-Pakete und LiDAR-Integration |
 | Szenerie-Komponenten | [Wie X-Plane die Welt aufbaut](../aufbau_quellen/scenery_components.md) | scenery_packs.ini-Ladereihenfolge und Prioritätsregeln |
 | Dateisystem | [Dateisystem](../../linux/optimizations/filesystem.md) | Speicheroptimierung für lokale Kacheln und Cache |

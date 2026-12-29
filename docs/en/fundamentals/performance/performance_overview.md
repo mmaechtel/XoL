@@ -87,7 +87,7 @@ A practical problem with large scenery installations: when X-Plane reads data he
 
 Network I/O plays a growing role in X-Plane. Three typical scenarios generate continuous data traffic:
 
-- **Ortho Streaming:** An [ortho streamer](../../scenery/ortho_streaming_linux.md) loads [orthophotos](../../glossary.md#orthophotos) from the server in real time instead of storing them permanently. The data stream must flow fast enough for textures to load before you fly over them.
+- **Ortho Streaming:** An [ortho streamer](../../scenery/ortho_streaming/index.md) loads [orthophotos](../../glossary.md#orthophotos) from the server in real time instead of storing them permanently. The data stream must flow fast enough for textures to load before you fly over them.
 - **Weather Data:** Real-time weather services deliver wind fields, cloud layers, and precipitation data over the network.
 - **VATSIM/Online ATC:** Multiplayer networks generate bidirectional data traffic for position reports and voice communication.
 
@@ -144,7 +144,7 @@ The following strategies address the described load dimensions. Each is covered 
 - Ortho streamers cache textures locally on the [NVMe](../../glossary.md#nvme-non-volatile-memory-express) SSD and load ahead of the aircraft — the most important protection against streaming interruptions
 - Cache size and prefetch behavior can usually be configured in the streamer
 - A filesystem with [noatime](../../glossary.md#noatime) and an appropriate [I/O scheduler](../../glossary.md#io-scheduler) further reduces I/O path overhead
-- See [Ortho Streaming](../../scenery/ortho_streaming_linux.md) and [Filesystem](../../linux/optimizations/filesystem.md)
+- See [Ortho Streaming](../../scenery/ortho_streaming/index.md) and [Filesystem](../../linux/optimizations/filesystem.md)
 
 **IRQ Pinning and Thread Affinity**
 

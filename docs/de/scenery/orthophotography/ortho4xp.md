@@ -317,7 +317,7 @@ skip_downloads=True
 
 ## Pakete für Ortho-Streaming bauen
 
-Beim [Ortho-Streaming](../ortho_streaming_linux.md) entstehen die Bodentexturen zur Laufzeit auf Anforderung — der Streaming-Layer lädt die Bilddaten, kodiert sie nach DDS und reicht sie an X-Plane weiter. Ein Paket für ein solches Setup muss deshalb nur liefern, was der Streaming-Layer **nicht** erzeugt: das **Mesh** und die **Terrain-Definitionen** (die DSF-Dateien unter `Earth nav data` und das Verzeichnis `terrain`). Bilddaten-Download und DDS-Konvertierung sind in diesem Ablauf reine Verschwendung.
+Beim [Ortho-Streaming](../ortho_streaming/index.md) entstehen die Bodentexturen zur Laufzeit auf Anforderung — der Streaming-Layer lädt die Bilddaten, kodiert sie nach DDS und reicht sie an X-Plane weiter. Ein Paket für ein solches Setup muss deshalb nur liefern, was der Streaming-Layer **nicht** erzeugt: das **Mesh** und die **Terrain-Definitionen** (die DSF-Dateien unter `Earth nav data` und das Verzeichnis `terrain`). Bilddaten-Download und DDS-Konvertierung sind in diesem Ablauf reine Verschwendung.
 
 Eine Einstellung erledigt das:
 
@@ -562,7 +562,7 @@ Bei Problemen:
 
 | Thema | Seite | Schwerpunkt |
 |---|---|---|
-| Ortho-Streaming | [Ortho-Streaming unter Linux](../ortho_streaming_linux.md) | Die Streamer im Überblick |
+| Ortho-Streaming | [Ortho-Streaming unter Linux](../ortho_streaming/index.md) | Die Streamer im Überblick |
 | Funktionsweise Streaming | [Wie Ortho-Streaming funktioniert](../ortho_streaming/how_streaming_works.md) | Was der Streaming-Layer zur Laufzeit beisteuert |
 | Statisch + Streaming | [Statisch + Streaming](../ortho_streaming/static_plus_streaming.md) | Kombination von Ortho4XP mit Streaming-Lösungen |
 | Szenerie-Komponenten | [Wie X-Plane die Welt aufbaut](../aufbau_quellen/scenery_components.md) | scenery_packs.ini-Ladereihenfolge |

@@ -8,7 +8,7 @@ description: "XPME streamt Satellitenbilder über ein virtuelles Dateisystem in 
 
 Für den Microsoft Flight Simulator bietet der Entwickler ebenfalls Map Enhancement an, als eigene Anwendung mit eigener Lizenz. Hier geht es allein um X-Plane.
 
-Im Unterschied zu anderen [Ortho-Streamern](../ortho_streaming_linux.md) ist XPME Freemium. Die kostenlose Stufe ist beschnitten: Hochauflösende Bodentexturen und Preloading gibt es nur mit einer kostenpflichtigen Pro-Lizenz. Das sollte vor der Einrichtung klar sein.
+Im Unterschied zu anderen [Ortho-Streamern](index.md) ist XPME Freemium. Die kostenlose Stufe ist beschnitten: Hochauflösende Bodentexturen und Preloading gibt es nur mit einer kostenpflichtigen Pro-Lizenz. Das sollte vor der Einrichtung klar sein.
 
 !!! warning "Pro ist eine zeitlich begrenzte Lizenz"
     Die Pro-Lizenz für X-Plane 12 kostet **5 $ für 30 Tage** oder **40 $ für 365 Tage**, gilt für einen PC und verlängert sich nicht automatisch. Eine dauerhafte Lizenz wird nicht angeboten; den aktuellen Preis zeigt das [Bestellformular](https://k.aiflygo.com/purchase).
@@ -116,7 +116,7 @@ Der Base Package Downloader nimmt unter *Custom Data Directories* über *Add Dir
 
 | Thema | Seite | Schwerpunkt |
 |---|---|---|
-| Ortho-Streaming | [Ortho-Streaming unter Linux](../ortho_streaming_linux.md) | Übersicht der Ortho-Streamer |
+| Ortho-Streaming | [Ortho-Streaming unter Linux](index.md) | Übersicht der Ortho-Streamer |
 | Funktionsweise Streaming | [Wie Ortho-Streaming funktioniert](how_streaming_works.md) | Kette DSF → .ter → DDS, FUSE-Abfangen, Caching |
 | Ortho4XP | [Ortho4XP](../orthophotography/ortho4xp.md) | Statische Ortho-Kacheln offline erzeugen |
 | Statisch + Streaming | [Statisch + Streaming](static_plus_streaming.md) | Lokale Kacheln mit Streaming kombinieren |

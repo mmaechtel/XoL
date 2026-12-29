@@ -3,7 +3,7 @@ description: "How ortho streaming works in X-Plane: the DSF→.ter→DDS texture
 ---
 # How Ortho Streaming Works
 
-Ortho streaming replaces X-Plane's default ground textures with satellite imagery — downloaded on demand at runtime instead of pre-generated and stored locally. Most [ortho streamers](../ortho_streaming_linux.md) do this by intercepting X-Plane's texture requests through a [FUSE](../../glossary.md#fuse-filesystem-in-userspace) virtual file system and routing them to online map providers. This page explains that architecture.
+Ortho streaming replaces X-Plane's default ground textures with satellite imagery — downloaded on demand at runtime instead of pre-generated and stored locally. Most [ortho streamers](index.md) do this by intercepting X-Plane's texture requests through a [FUSE](../../glossary.md#fuse-filesystem-in-userspace) virtual file system and routing them to online map providers. This page explains that architecture.
 
 ## X-Plane's Texture Loading Chain
 
@@ -197,7 +197,7 @@ Ortho streaming delivers satellite imagery in real time — but sometimes tiles 
 
 | Topic | Page | Focus |
 |-------|------|-------|
-| Ortho Streaming | [Ortho Streaming on Linux](../ortho_streaming_linux.md) | The ortho streamers for Linux |
+| Ortho Streaming | [Ortho Streaming on Linux](index.md) | The ortho streamers for Linux |
 | Static + Streaming | [Static + Streaming](static_plus_streaming.md) | Combining local Ortho4XP tiles with streaming |
 | Ortho4XP | [Building Packages for Ortho Streaming](../orthophotography/ortho4xp.md#building-packages-for-ortho-streaming) | Building mesh-only DSF/TER packages for a streaming layer |
 | Scenery Components | [How X-Plane Builds the World](../aufbau_quellen/scenery_components.md) | scenery_packs.ini load order and layer interaction |

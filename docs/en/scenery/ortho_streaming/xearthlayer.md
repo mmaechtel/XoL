@@ -228,7 +228,7 @@ If prefetching lowers your frame rate, reduce `capacity_share`.
 
 | Topic | Page | Focus |
 |---|---|---|
-| Ortho Streaming | [Ortho Streaming on Linux](../ortho_streaming_linux.md) | Overview of the streamers |
+| Ortho Streaming | [Ortho Streaming on Linux](index.md) | Overview of the streamers |
 | Ortho4XP | [Ortho4XP](../orthophotography/ortho4xp.md#building-packages-for-ortho-streaming) | Building the mesh-only DSF/TER packages this layer draws on |
 | Static + Streaming | [Static + Streaming](static_plus_streaming.md) | Combining local tiles with streaming |
 | Scenery Components | [How X-Plane Builds the World](../aufbau_quellen/scenery_components.md) | scenery_packs.ini load order |

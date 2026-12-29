@@ -10,7 +10,7 @@ description: "OrthoStudio XP unter Linux: Ortho-Streaming und Kachelbau für X-P
 
 ## Funktionsweise
 
-Die anderen [Ortho-Streamer](../ortho_streaming_linux.md) liefern Texturen unter Linux über ein [FUSE](../../glossary.md#fuse-filesystem-in-userspace)-Dateisystem. Die Betriebsart Live erzeugt die [DDS](../../glossary.md#dds-directdraw-surface)-Texturen dagegen, bevor X-Plane sie anfordert. Sie liegen als normale Dateien auf der Platte und sind in [Custom Scenery](../../glossary.md#custom-scenery) verlinkt. Ein kleines X-Plane-[Plugin](../../glossary.md#plugin) hält den Ladebildschirm an, bis der Boden rund um den Startort fertig ist.
+Die anderen [Ortho-Streamer](index.md) liefern Texturen unter Linux über ein [FUSE](../../glossary.md#fuse-filesystem-in-userspace)-Dateisystem. Die Betriebsart Live erzeugt die [DDS](../../glossary.md#dds-directdraw-surface)-Texturen dagegen, bevor X-Plane sie anfordert. Sie liegen als normale Dateien auf der Platte und sind in [Custom Scenery](../../glossary.md#custom-scenery) verlinkt. Ein kleines X-Plane-[Plugin](../../glossary.md#plugin) hält den Ladebildschirm an, bis der Boden rund um den Startort fertig ist.
 
 Im normalen Flug wartet X-Plane nicht; nach einem Sprung oder Ortswechsel wartet es wie beim Flugstart. Kommt eine Textur zu spät, erscheint sie zunächst etwas unscharf und wird später scharf. Wird Live beendet, fliegt der Simulator mit dem weiter, was auf der Platte liegt.
 
@@ -158,7 +158,7 @@ Zum Entfernen von Live aus X-Plane zuerst den Simulator beenden. Danach den Ordn
 
 | Thema | Seite | Schwerpunkt |
 |---|---|---|
-| Ortho-Streaming | [Ortho-Streaming unter Linux](../ortho_streaming_linux.md) | Übersicht der Ortho-Streamer |
+| Ortho-Streaming | [Ortho-Streaming unter Linux](index.md) | Übersicht der Ortho-Streamer |
 | Funktionsweise Streaming | [Wie Ortho-Streaming funktioniert](how_streaming_works.md) | Texturkette, FUSE und Cache |
 | Statisch + Streaming | [Statisch + Streaming](static_plus_streaming.md) | Lokale Kacheln mit Streaming kombinieren |
 | Ortho4XP | [Ortho4XP](../orthophotography/ortho4xp.md) | Eigene Kacheln erzeugen |

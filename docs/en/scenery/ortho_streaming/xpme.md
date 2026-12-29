@@ -8,7 +8,7 @@ description: "XPME streams satellite imagery into X-Plane 12 via a mounted virtu
 
 The developer also offers Map Enhancement for Microsoft Flight Simulator, a separate application with its own license. This page covers only X-Plane.
 
-Unlike other [ortho streamers](../ortho_streaming_linux.md), XPME is freemium. The free tier is limited: high-resolution ground textures and preloading need a paid Pro license. Keep that in mind before you set it up.
+Unlike other [ortho streamers](index.md), XPME is freemium. The free tier is limited: high-resolution ground textures and preloading need a paid Pro license. Keep that in mind before you set it up.
 
 !!! warning "Pro Is a Time-Limited License"
     The Pro license for X-Plane 12 costs **$5 for 30 days** or **$40 for 365 days**, covers one PC and does not renew automatically. There is no perpetual license; the [order form](https://k.aiflygo.com/purchase) shows the current price.
@@ -116,7 +116,7 @@ The Base Package Downloader also accepts your own folders under *Custom Data Dir
 
 | Topic | Page | Focus |
 |---|---|---|
-| Ortho Streaming | [Ortho Streaming on Linux](../ortho_streaming_linux.md) | Overview of the ortho streamers |
+| Ortho Streaming | [Ortho Streaming on Linux](index.md) | Overview of the ortho streamers |
 | How Ortho Streaming Works | [How Ortho Streaming Works](how_streaming_works.md) | DSF → .ter → DDS chain, FUSE interception, caching |
 | Ortho4XP | [Ortho4XP](../orthophotography/ortho4xp.md) | Generating static ortho tiles offline |
 | Static + Streaming | [Static + Streaming](static_plus_streaming.md) | Combining local tiles with streaming |

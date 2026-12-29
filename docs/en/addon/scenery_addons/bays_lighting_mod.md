@@ -32,7 +32,7 @@ X-Plane draws night lighting in two layers: close to the aircraft as individual 
 
 !!! tip "Disable ortho for night flights"
 
-    The developer's recommendation is to switch ortho scenery off for night flying in general — ortho ground textures are barely visible in the dark anyway, while the distant light layer extends to the horizon. With [ortho streaming](../../scenery/ortho_streaming_linux.md), this applies to streamers without night textures of their own.
+    The developer's recommendation is to switch ortho scenery off for night flying in general — ortho ground textures are barely visible in the dark anyway, while the distant light layer extends to the horizon. With [ortho streaming](../../scenery/ortho_streaming/index.md), this applies to streamers without night textures of their own.
 
 ## Value in Flight Simulation
 

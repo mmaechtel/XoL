@@ -66,7 +66,7 @@ Uses the threads described above. The main thread claims one core nearly fully, 
 
 ### Streaming Process (Separate Program)
 
-The [ortho streamer](../../scenery/ortho_streaming_linux.md) runs as a standalone process with its own tasks:
+The [ortho streamer](../../scenery/ortho_streaming/index.md) runs as a standalone process with its own tasks:
 
 - **Tile download:** Network I/O for downloading map tiles from CDN servers
 - **Tile decoding:** JPEG/PNG decompression and conversion to [DDS](../../glossary.md#dds-directdraw-surface) format — the most CPU-intensive step
