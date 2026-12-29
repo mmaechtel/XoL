@@ -167,7 +167,7 @@ Die Pakete stammen aus dem [XEarthLayer Regional Scenery Repository](https://git
 
 ## Eigene Ortho4XP-Kacheln
 
-Selbst gebaute Ortho4XP-Kacheln gehören in das Patch-Verzeichnis von XEarthLayer, ein Ordner je Patch:
+Fertige Ortho4XP-Kacheln samt Bildern gehören in das Patch-Verzeichnis von XEarthLayer, ein Ordner je Patch:
 
 ```
 ~/.local/share/xearthlayer/patches/<Name>/
@@ -176,11 +176,23 @@ Selbst gebaute Ortho4XP-Kacheln gehören in das Patch-Verzeichnis von XEarthLaye
 └── textures/
 ```
 
+- XEarthLayer liefert die Kacheln unverändert aus. Die DDS-Dateien müssen vollständig sein.
 - Ein eigener Eintrag in `scenery_packs.ini` ist nicht nötig, die Kacheln laufen über `zzXEL_ortho`. Bei einer 1°-Kachel mit eigenem DSF hat der Patch Vorrang vor dem Regionspaket.
-- Vorhandene DDS-Dateien werden unverändert ausgeliefert. Wo sie fehlen, streamt XEarthLayer Bilder auf das eigene Mesh, allerdings erst auf Anforderung, ohne Prefetch.
-- So lassen sich eigene Meshes nutzen, etwa in Ortho4XP mit [Sonnys LiDAR-Höhendaten](../orthophotography/ortho4xp.md#integration-von-lidar-daten) gebaut.
 - Overlays kommen nicht aus dem Patch. Ortho4XP-Overlays werden wie gewohnt in Custom Scenery eingebunden.
 - Mindestens ein XEarthLayer-Ortho-Paket muss installiert sein, sonst startet `xearthlayer run` nicht.
+
+### Eigenes Mesh mit gestreamten Bildern
+
+Soll XEarthLayer die Bilder auf ein eigenes Mesh streamen, wird aus den Ortho4XP-Kacheln ein Paket gebaut. Das Mesh kann zum Beispiel aus [Sonnys LiDAR-Höhendaten](../orthophotography/ortho4xp.md#integration-von-lidar-daten) stammen. Nötig ist dafür `xearthlayer-publish`, ein eigener Download auf der [Release-Seite](https://github.com/samsoir/xearthlayer/releases):
+
+```bash
+mkdir my-packages && cd my-packages
+xearthlayer-publish init
+xearthlayer-publish add --source /pfad/zu/Ortho4XP/Tiles --region a-alps
+cp -r v1/packages/zzXEL_a-alps_ortho ~/.local/share/xearthlayer/packages/
+```
+
+DDS-Dateien werden nicht ins Paket übernommen. Der Regionscode (hier `a-alps`) ist frei wählbar. Überschneiden sich Pakete, gewinnt das alphabetisch erste. Der Code sollte deshalb vor dem des Regionspakets liegen, etwa vor `eu-west`.
 
 ## Netzwerk
 

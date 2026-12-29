@@ -167,7 +167,7 @@ The packages are sourced from the [XEarthLayer Regional Scenery Repository](http
 
 ## Your Own Ortho4XP Tiles
 
-Self-built Ortho4XP tiles go into XEarthLayer's patches directory, one folder per patch:
+Finished Ortho4XP tiles including their imagery go into XEarthLayer's patches directory, one folder per patch:
 
 ```
 ~/.local/share/xearthlayer/patches/<name>/
@@ -176,11 +176,23 @@ Self-built Ortho4XP tiles go into XEarthLayer's patches directory, one folder pe
 └── textures/
 ```
 
+- XEarthLayer delivers the tiles unchanged. The DDS files have to be complete.
 - No separate `scenery_packs.ini` entry is needed, the tiles run through `zzXEL_ortho`. For a 1° tile with its own DSF, the patch takes priority over the regional package.
-- Existing DDS files are delivered unchanged. Where they are missing, XEarthLayer streams imagery onto your mesh, but only on request, without prefetch.
-- This makes custom meshes possible, for example built in Ortho4XP from [Sonny's LiDAR elevation data](../orthophotography/ortho4xp.md#lidar-data-integration).
 - Overlays are not taken from the patch. Ortho4XP overlays go into Custom Scenery as usual.
 - At least one XEarthLayer ortho package must be installed, otherwise `xearthlayer run` does not start.
+
+### Your Own Mesh with Streamed Imagery
+
+To have XEarthLayer stream the imagery onto your own mesh, turn the Ortho4XP tiles into a package. The mesh can be built from [Sonny's LiDAR elevation data](../orthophotography/ortho4xp.md#lidar-data-integration), for example. This requires `xearthlayer-publish`, a separate download on the [release page](https://github.com/samsoir/xearthlayer/releases):
+
+```bash
+mkdir my-packages && cd my-packages
+xearthlayer-publish init
+xearthlayer-publish add --source /path/to/Ortho4XP/Tiles --region a-alps
+cp -r v1/packages/zzXEL_a-alps_ortho ~/.local/share/xearthlayer/packages/
+```
+
+DDS files are left out of the package. The region code (here `a-alps`) can be chosen freely. Where packages overlap, the one that comes first alphabetically wins, so the code should sort before that of the regional package, such as `eu-west`.
 
 ## Network
 
