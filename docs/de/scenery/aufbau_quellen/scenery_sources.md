@@ -27,39 +27,38 @@ Der [X-Plane Gateway Server](https://gateway.x-plane.com/) stellt eine zentrale 
 
 ## SimHeaven X-World
 
-SimHeaven X-World stellt eine Szenerie-Erweiterung dar, die die Standard-Szenerien von X-Plane erheblich verbessert. Die Erweiterung bietet detaillierte Gebäude und Stadtlandschaften, realistische Vegetation und Bäume sowie verbesserte Straßennetze und Autobahnen. Besonders hervorzuheben sind die korrekten Gebäudehöhen und -formen sowie die regionalen Architekturstile, die eine authentische Darstellung verschiedener Regionen ermöglichen.
+SimHeaven X-World platziert Gebäude, Vegetation und Straßennetze anhand von OpenStreetMap-Daten und Gebäudegrundrissen. Es liegt als Overlay über dem Boden und lässt sich deshalb mit Ortho4XP-Kacheln und Ortho-Streaming kombinieren.
 
-Die Erweiterung deckt verschiedene Regionen ab: X-World Europe bietet detaillierte europäische Städte und Landschaften, X-World America umfasst nord- und südamerikanische Regionen, X-World Asia präsentiert asiatische Städte und Landschaften, X-World Africa zeigt afrikanische Regionen, und X-World Oceania stellt Australien und Ozeanien dar.
+Es gibt zwei Linien:
 
-Die Installation erfolgt manuell im Custom Scenery Verzeichnis. Die Erweiterung ist kompatibel mit Ortho4XP und Ortho-Streaming, optimiert für X-Plane 12 und wird durch regelmäßige Updates und Verbesserungen kontinuierlich weiterentwickelt.
-
-Die klassischen X-World-Pakete für X-Plane 11 und X-Plane 12 bleiben kostenlose Downloads auf [simheaven.com](https://simheaven.com/xp12-sceneries/) und werden weiterhin gepflegt. Daneben bietet SimHeaven inzwischen eine kommerzielle Linie an: [X-World Pro](https://simheaven.com/x-world-pro/).
+- **X-World** — kostenlose Pakete für Europa, Amerika, Asien, Afrika, Australien-Ozeanien und die Antarktis auf [simheaven.com](https://simheaven.com/xp12-sceneries/); inhaltlich auf dem Stand von 2023
+- **[X-World Pro](https://simheaven.com/x-world-pro/)** — kostenpflichtige Linie für X-Plane 12
 
 ### X-World Pro
 
-X-World Pro ist eine VFR-orientierte Szenerie-Linie für X-Plane 12 und wird über den X-Plane.org Store verkauft — entweder einzelne Kontinente oder ein vergünstigtes World-Bundle. Die kostenlosen Pakete werden nicht eingestellt — sie bleiben verfügbar und werden weiter gepflegt; Pro ist aber eine eigene Linie und keine Ergänzung zu ihnen.
+X-World Pro gibt es je Kontinent oder als World-Bundle im X-Plane.org Store und bei Aerosoft. Es ersetzt das kostenlose Paket desselben Kontinents.
 
 **Was Pro gegenüber den freien Paketen bietet**
 
-- Das Netz ist auf drei Layer aufgeteilt (Luft, Schiff, Straße), wo die freie Linie einen einzigen kombinierten Layer führt, und bringt dynamischen Schiffs- und regionalen Bahnverkehr mit
+- Getrennte Netz-Layer für Freileitungen, Schiffe und Straßen, mit fahrenden Schiffen auf Flüssen, Seen und dem Meer
 - Straßenverkehrsdichte, die sich an die Umgebung — städtisch oder ländlich — und an die Tageszeit anpasst
 - Deutlich größere Objektvielfalt sowie mehr Detail bei Vegetation, Feldern und Feldfrüchten
 - Animierte Effekte wie Schornsteinrauch, Kühlturmdampf, Springbrunnen und Geysire
 - Weltweit platzierte Landmarks als visuelle Navigationsreferenz
 
-Die Objektplatzierung basiert auf OpenStreetMap und weltweiten Gebäudegrundriss-Datensätzen. Die freie Linie nennt Microsoft Building Footprints ausdrücklich, das Pro-Handbuch spricht nur allgemein von globalen Gebäudegrundrissen.
-
 Auf der SimHeaven-Seite steht eine kostenlose Testszenerie über rund 15 Kacheln im Ruhrgebiet, in Luxemburg sowie in Teilen der Niederlande, Belgiens und Frankreichs bereit. Sie dient dazu, Framerate und Ladeverhalten vor dem Kauf zu prüfen.
 
 **Installation**
 
-Pro besteht aus den Szenerie-Layern und einem separaten Library-Paket (`simHeaven_X-WORLD-Pro_Library`), das Vegetation und die referenzierten X-Plane-12-Assets liefert — und es ist die einzige Library, die Pro benötigt. Beides wird nach `Custom Scenery/` entpackt und in der [scenery_packs.ini](../../glossary.md#scenery_packsini) in der Reihenfolge eingetragen, die das Installationsskript ausgibt: zuerst eigene und regionale Flughäfen, dann `GLOBAL_AIRPORTS`, dann die X-World-Pro-Layer, anschließend Libraries, Overlays, Ortho und Mesh.
+Pro besteht aus den Szenerie-Layern und einem separaten Library-Paket (`simHeaven_X-WORLD-Pro_Library`), das Vegetation und die referenzierten X-Plane-12-Assets liefert — und es ist die einzige Library, die Pro benötigt. Zuerst ältere Versionen desselben Pakets löschen, dann beides nach `Custom Scenery/` entpacken. Nach dem Ausführen des Skripts (siehe unten) X-Plane einmal starten, beenden und die Reihenfolge in der [scenery_packs.ini](../../glossary.md#scenery_packsini) prüfen: zuerst Flughäfen und Landmarks, dann `GLOBAL_AIRPORTS`, die X-World-Pro-Layer, Libraries und zuletzt Ortho und Mesh.
 
-Eine Entscheidung betrifft Ortho4XP-Nutzer unmittelbar. Die Brücken-Ebene liegt in zwei Varianten vor — `…-01-bridges_O4XP-Mesh` und `…-01-bridges_XP12-Mesh`. Genau eine davon bleibt aktiv: Die Verkehrsführung richtet sich nach dem Bodenmesh, und das Ortho4XP-Mesh weicht vom Standard-Mesh von X-Plane 12 ab. Mit der falschen Variante passt der Verkehr nicht zu den Brücken.
+Der [SkunkCrafts Updater](../../addon/tools/skunkcrafts_updater.md) (ab Version 4) aktualisiert die Pakete und die Library.
+
+Eine Entscheidung betrifft Ortho4XP-Nutzer unmittelbar. Für Europa liegt die Brücken-Ebene in zwei Varianten vor — `…-01-bridges_O4XP-Mesh` und `…-01-bridges_XP12-Mesh`. Genau eine davon bleibt aktiv: Die Verkehrsführung richtet sich nach dem Bodenmesh, und das Ortho4XP-Mesh weicht vom Standard-Mesh von X-Plane 12 ab. Mit der falschen Variante passt der Verkehr nicht zu den Brücken.
 
 !!! warning "Pro: das mitgelieferte Linux-Skript ausführen, die Links nicht von Hand anlegen"
 
-    Die Pro-Library liefert neben der Windows-Batchdatei ein `install_XWP_Linux_Mac.sh` mit. Es wird einmalig aus `Custom Scenery/simHeaven_X-WORLD-Pro_Library/` heraus ausgeführt. Es legt `XP12_libs` als Verweis auf das gesamte Verzeichnis `Resources/default scenery` an und verlinkt die geänderten Saisontexturen nach `1200 forests` — also einen anderen und größeren Satz von Links, als die freie Vegetations-Library braucht. Einen `1200 forests`-Link von Hand anzulegen führt dort zu einer defekten Installation.
+    Die Pro-Library liefert neben der Windows-Batchdatei ein `install_XWP_Linux_Mac.sh` mit. Es wird aus `Custom Scenery/simHeaven_X-WORLD-Pro_Library/` heraus ausgeführt. Es legt `XP12_libs` als Verweis auf das gesamte Verzeichnis `Resources/default scenery` an und verlinkt die geänderten Saisontexturen nach `1200 forests` — also einen anderen und größeren Satz von Links, als die freie Vegetations-Library braucht. Einen `1200 forests`-Link von Hand anzulegen führt dort zu einer defekten Installation.
 
 !!! note "Freie Vegetations-Library: Symlink unter Linux von Hand"
 

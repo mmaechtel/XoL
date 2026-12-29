@@ -74,8 +74,6 @@ Options -Indexes
     Redirect permanent /en/addon/flylua_scripts/simloadmanager.html /en/addon/traffic/simloadmanager.html
     Redirect permanent /flight_operations/overview.html    /flight_operations/index.html
     Redirect permanent /en/flight_operations/overview.html /en/flight_operations/index.html
-    Redirect permanent /scenery/ortho_streaming_linux.html    /scenery/ortho_streaming/index.html
-    Redirect permanent /en/scenery/ortho_streaming_linux.html /en/scenery/ortho_streaming/index.html
     Redirect gone /scenery/autogen/xpnetwork_europa.html
     Redirect gone /en/scenery/autogen/xpnetwork_europa.html
     Redirect gone /scenery/autogen/smoke_steam_simheaven.html
