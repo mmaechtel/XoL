@@ -48,4 +48,3 @@ My FS Flights installiert einen *Connector* auf dem Simulator-Rechner, der den S
 
 - [My FS Flights — Offizielle Website](https://myfs.flights/)
 - [My FS Flights — Microsoft Store](https://apps.microsoft.com/detail/9pgb7ngn6l24)
-- [What is My FS Flights? — Blog](https://blog.myfs.flights/posts/about-my-fs-flights/)
