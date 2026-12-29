@@ -120,7 +120,7 @@ Die ZIP-Dateien lassen sich auch separat herunterladen („Offline package downl
 | Kosten | Kostenlose Stufe gedeckelt, Pro als Lizenz auf Zeit | Kostenlos | Kostenlos |
 | Plattform | Windows, macOS (Apple Silicon), Linux | Windows, Linux, macOS (Apple Silicon) | Linux, macOS (Apple Silicon) |
 | Mount-Schicht | WinFsp / FUSE-T / FUSE 3 | Dokan oder WinFsp / macFUSE oder FUSE-T / FUSE | FUSE |
-| Geländedaten | Eigene Basispakete (Ortho4XP, ZL16) oder das Original-Mesh von X-Plane 12 | Szenerie-Sets für XP12 oder XP11, Overlays optional | DSF/TER-Pakete über `xearthlayer packages install` |
+| Geländedaten | Eigene Basispakete (Ortho4XP, ZL16) oder ein aus dem Gelände von X-Plane 12 gebautes Paket | Szenerie-Sets für XP12 oder XP11, Overlays optional | DSF/TER-Pakete über `xearthlayer packages install` |
 | Kartenquellen | Esri/ArcGIS, Bing, Google; mit Pro u. a. Mapbox, eigene URLs, Hybridkarte | Bing, Google, Esri/ArcGIS, Firefly, EOX, NAIP und USGS (USA), Yandex, Apple, eigene Karte | Bing, Google, Apple, Esri/ArcGIS, Mapbox, USGS |
 | Zoomstufe der Bilddaten | Nicht im Handbuch | Vorgabe ZL16 (an Flughäfen 18), bis ZL19 | ZL16, an Flughäfen ZL17 |
 | Cache | Größe einstellbar, automatische Bereinigung | Größe einstellbar, automatische Verdrängung | Dreistufig, konfigurierbar |

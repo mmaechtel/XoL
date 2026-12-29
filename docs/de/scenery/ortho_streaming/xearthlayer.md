@@ -22,7 +22,7 @@ XEarthLayer bietet drei Backends für die DDS-Texturkomprimierung, konfigurierba
 | **GPU** | GPU-beschleunigte Komprimierung über wgpu/WGSL Compute Shaders (zur Laufzeit wählbar via `texture.compressor = gpu`) |
 | **Software** | Pure-Rust-Fallback, keine externen Abhängigkeiten |
 
-Das GPU-Backend lagert die BC1-Komprimierung über Compute Shaders auf die Grafikkarte aus und entlastet so die CPU für X-Plane. Lohnend ist das auf Systemen mit integrierter und dedizierter GPU — etwa eine AMD-Radeon-iGPU auf einem Ryzen-Prozessor neben einer dedizierten NVIDIA-Karte —, auf denen die integrierte GPU die DDS-Komprimierung übernimmt, während die dedizierte GPU X-Plane rendert. Auf Systemen mit nur einer GPU konkurriert GPU-Encoding mit dem Simulator um dieselbe Karte; XEarthLayer protokolliert dann eine Warnung, und der Setup-Wizard bleibt bei ISPC. Ist die einzige GPU eine dedizierte, braucht `gpu` zusätzlich `gpu_device = discrete`. Nach drei fehlgeschlagenen Kacheln in Folge übernimmt für den Rest der Session der CPU-Encoder. Die Auswahl des Adapters erfolgt über `gpu_device` in der `[texture]`-Sektion von `config.ini`:
+Das GPU-Backend lagert die BC1-Komprimierung über Compute Shaders auf die Grafikkarte aus und entlastet so die CPU für X-Plane. Lohnend ist das auf Systemen mit integrierter und dedizierter GPU — etwa eine AMD-Radeon-iGPU auf einem Ryzen-Prozessor neben einer dedizierten NVIDIA-Karte —, auf denen die integrierte GPU die DDS-Komprimierung übernimmt, während die dedizierte GPU X-Plane rendert. Auf Systemen mit nur einer GPU konkurriert GPU-Encoding mit dem Simulator um dieselbe Karte; XEarthLayer protokolliert dann eine Warnung, und der Setup-Wizard bleibt bei ISPC. Scheitert das GPU-Encoding bei drei Kacheln in Folge, übernimmt für den Rest der Session der CPU-Encoder. Die Auswahl des Adapters erfolgt über `gpu_device` in der `[texture]`-Sektion von `config.ini`:
 
 | Wert | Wirkung |
 |---|---|
@@ -30,14 +30,14 @@ Das GPU-Backend lagert die BC1-Komprimierung über Compute Shaders auf die Grafi
 | `discrete` | Dedizierte GPU verwenden |
 | *Name-Teilstring* | Auswahl nach Adapternamen (z.B. `Radeon`, `RTX 5090`) |
 
-Mit `xearthlayer diagnostics` lassen sich alle verfügbaren GPU-Adapter auflisten (unter Linux nur Vulkan-Adapter). Passt kein Adapter zu `gpu_device`, startet XEarthLayer mit `compressor = gpu` nicht.
+Ist nur eine dedizierte GPU vorhanden, muss für das GPU-Backend `gpu_device = discrete` gesetzt sein. Mit `xearthlayer diagnostics` lassen sich alle verfügbaren GPU-Adapter auflisten (unter Linux nur Vulkan-Adapter). Passt kein Adapter zu `gpu_device`, startet XEarthLayer mit `compressor = gpu` nicht.
 
 ### Drei-Tier-Cache
 
 XEarthLayer verwendet eine dreistufige Cache-Hierarchie:
 
 - **Memory-Cache**: Zwischenpuffer im Arbeitsspeicher
-- **DDS-Disk-Cache**: Kodierte DDS-Kacheln werden persistent auf Disk gespeichert und bilden die eigentliche Vorhalteschicht, sodass bei erneutem Besuch kein Re-Encoding nötig ist. Budget-Aufteilung konfigurierbar über `cache.dds_disk_ratio` (Standard 60:40 DDS zu Chunks; bei aktiver Nachtbeleuchtung bezogen auf die nach deren 5% verbleibenden 95%)
+- **DDS-Disk-Cache**: Kodierte DDS-Kacheln werden persistent auf Disk gespeichert und bilden die eigentliche Vorhalteschicht, sodass bei erneutem Besuch kein Re-Encoding nötig ist. Budget-Aufteilung konfigurierbar über `cache.dds_disk_ratio` (Standard 60:40 DDS zu Chunks; bei aktiver Nachtbeleuchtung bezogen auf die nach deren 5 % verbleibenden 95 %)
 - **Chunk-Disk-Cache**: Rohe heruntergeladene Bild-Chunks
 
 Wird die konfigurierte Cache-Größe erreicht, werden ältere Kacheln automatisch entfernt, um Platz für neue zu schaffen. Der Setup-Wizard dimensioniert den Disk-Cache dynamisch (Standard 25 % des freien Speichers, mindestens 10 GB) und leitet das Memory-Cache-Budget aus dem verfügbaren RAM ab. Der Cache liegt standardmäßig in `~/.cache/xearthlayer/`; empfohlen ist über `cache.directory` eine schnelle NVMe oder SSD, die nicht das Systemlaufwerk ist. Kacheln mit fehlgeschlagenen Chunk-Downloads werden an X-Plane ausgeliefert, aber nicht gecacht. Die Bilddaten liegen je Kartenquelle getrennt im Cache, beim Wechsel des Anbieters vermischen sich also keine Bilder verschiedener Quellen. `xearthlayer cache clear` löscht nur den Cache, keine Pakete und keine Konfiguration.
@@ -48,7 +48,7 @@ XEarthLayers **adaptives Prefetching** stellt Szenerie vor dem Flugzeug in die W
 
 ### Nachtbeleuchtung
 
-Die regionalen Pakete enthalten Nacht-Rezepte, aus denen XEarthLayer die beleuchteten Texturen (`*_LIT.dds`) erzeugt, die X-Plane nachts anfordert — so bleiben Städte auf Ortho-Szenerie auch dort beleuchtet, wo X-Planes Autogen-Lichter nicht hinreichen. Die Texturen entstehen aus den Lit-Grafiken der lokalen X-Plane-Installation und NASA-VIIRS-Nachtlichtdaten; in der Nähe des Flugzeugs schaltet sich die Lichtschicht ab, dort übernehmen X-Planes eigene 3D-Lichter. Entlang von Autobahnen und Hauptstraßen setzt XEarthLayer Ketten von Straßenlampen. Den Straßenverlauf liest es aus den Straßen-Overlays und Airport-Paketen, die X-Plane lädt (in der Reihenfolge der `scenery_packs.ini`, X-World Pro eingeschlossen). Die Straßen der Global Scenery werden nicht genutzt, in einem Gebiet ohne Straßen-Overlay gibt es also keine Straßenlampen. Die Nachtbeleuchtung ist standardmäßig aktiv (`night.enabled`) und beansprucht 5% des Disk-Caches.
+Die regionalen Pakete enthalten Nacht-Rezepte, aus denen XEarthLayer die beleuchteten Texturen (`*_LIT.dds`) erzeugt, die X-Plane nachts anfordert — so bleiben Städte auf Ortho-Szenerie auch dort beleuchtet, wo X-Planes Autogen-Lichter nicht hinreichen. Die Texturen entstehen aus den Lit-Grafiken der lokalen X-Plane-Installation und NASA-VIIRS-Nachtlichtdaten; in der Nähe des Flugzeugs schaltet sich die Lichtschicht ab, dort übernehmen X-Planes eigene 3D-Lichter. Entlang von Autobahnen und Hauptstraßen setzt XEarthLayer Ketten von Straßenlampen. Den Straßenverlauf liest es aus den Straßen-Overlays und Airport-Paketen, die X-Plane lädt (in der Reihenfolge der `scenery_packs.ini`, X-World Pro eingeschlossen). Die Straßen der Global Scenery werden nicht genutzt, in einem Gebiet ohne Straßen-Overlay gibt es also keine Straßenlampen. Die Nachtbeleuchtung ist standardmäßig aktiv (`night.enabled`) und beansprucht 5 % des Disk-Caches.
 
 ## Kartenquellen
 
@@ -227,7 +227,7 @@ Kostet der Prefetch Framerate, wird `capacity_share` gesenkt.
 | DDS-Komprimierung | ISPC SIMD (Standard) oder GPU-beschleunigt | C-basiert mit dediziertem Decode-Pool |
 | Prefetch-Strategie | Geschwindigkeitsskalierte Box vor dem Flugzeug, eigene Prefetch-Spur | Entlang des geflogenen Tracks, optional entlang der SimBrief-Route |
 | Cache-Eviction | Automatisch (ältere Kacheln werden entfernt) | Automatisch (Karten-Downloads bleiben erhalten) |
-| X-Plane 12 Features | Jahreszeiten-Raster von X-Plane 12 in den Regionalpaketen, Bilder ohne Umfärbung; generierte Nachtbeleuchtung | Ja (Seasons integriert) |
+| X-Plane 12 Features | Jahreszeitendaten für X-Plane 12 in den Regionalpaketen, die Satellitenbilder selbst bleiben unverändert; generierte Nachtbeleuchtung | Ja (Seasons integriert) |
 | Plattform | Linux, macOS (Apple Silicon) | Windows, Linux, macOS (Apple Silicon) |
 | Simulator | X-Plane 12 (X-Plane 11 ungetestet) | X-Plane 11.50+ und 12 |
 | Installation | `.deb`/`.rpm`/Tarball, Arch-PKGBUILD oder aus Quellcode | Release-Download (Linux: Tarball) oder aus Quellcode |

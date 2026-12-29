@@ -130,7 +130,7 @@ Alles lässt sich in der [GUI](../../glossary.md#gui-graphical-user-interface) e
 | Image cache folder | Speicherort der Bilder (Standard `~/.autoortho-data/cache`, am besten auf einer SSD) |
 | Disk cache limit | Standard 30 GB; ältere Daten werden im Hintergrund entfernt |
 | Maximum zoom | Standardmäßig [Zoomstufe](../../glossary.md#zl-zoom-level) 16, an Flughäfen 18; maximal 17, an Flughäfen und mit eigenen Kacheln 19; fest oder höhenabhängig |
-| Seasons | Passt die Sättigung der Bilder an das aktuelle Datum an (standardmäßig aus) |
+| Seasons | Passt nur die Sättigung der Bilder an das aktuelle Datum an (standardmäßig aus); die Jahreszeiten des Szenerie-Sets sind davon getrennt |
 | Night exclusion | Zeigt nachts statt der Orthofotos die Szenerie von X-Plane mit ihren Lichtern (standardmäßig aus) |
 | When scenery is not ready | Auf volle Qualität warten, ausgewogen (Standard) oder im Flug nie warten |
 | Limits | Budgets für RAM und Grafikspeicher, Limits für Download-Rate und CPU-Kerne; standardmäßig automatisch, Download-Rate unbegrenzt |

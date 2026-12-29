@@ -86,17 +86,18 @@
 ### Orthophotography
 
 - [Orthophotography for X-Plane 12](https://xol.emvisio.de/en/scenery/orthophotography/index.html): Orthophotography for X-Plane: static tile generation with Ortho4XP and real-time streaming solutions for photorealistic ground textures on Linux.
-- [Concepts & Methods](https://xol.emvisio.de/en/scenery/orthophotography/orthophotography_intro.html): Static generation vs. ortho streaming for X-Plane ground textures. Ortho4XP, AutoOrtho, XEarthLayer, scenery_packs.ini setup, and player profiles.
+- [Concepts & Methods](https://xol.emvisio.de/en/scenery/orthophotography/orthophotography_intro.html): Static generation vs. ortho streaming for X-Plane ground textures. Ortho4XP, scenery_packs.ini setup, and player profiles.
 - [Ortho4XP](https://xol.emvisio.de/en/scenery/orthophotography/ortho4xp.html): Ortho4XP generates high-resolution satellite ground textures for X-Plane — installation, OrthoForge, parameter reference, and LiDAR on Linux.
 
 ### Ortho Streaming
 
-- [Ortho Streaming](https://xol.emvisio.de/en/scenery/ortho_streaming/index.html): Ortho streaming for X-Plane on Linux: AutoOrtho, XEarthLayer and XPME deliver satellite imagery on demand via FUSE, combinable with local Ortho4XP tiles.
-- [How It Works](https://xol.emvisio.de/en/scenery/ortho_streaming/how_streaming_works.html): How ortho streaming works in X-Plane: the DSF→.ter→DDS texture chain, FUSE virtual filesystem, streaming pipeline, cache architecture, and Linux advantages.
+- [Ortho Streaming](https://xol.emvisio.de/en/scenery/ortho_streaming/index.html): Ortho streaming for X-Plane on Linux: AutoOrtho, XEarthLayer, XPME and OrthoStudio XP load satellite imagery as needed, combinable with Ortho4XP tiles.
+- [How It Works](https://xol.emvisio.de/en/scenery/ortho_streaming/how_streaming_works.html): How ortho streaming works in X-Plane: the DSF→.ter→DDS texture chain, FUSE virtual file system, streaming pipeline, cache architecture, and Linux advantages.
 - [AutoOrtho](https://xol.emvisio.de/en/scenery/ortho_streaming/autoortho.html): AutoOrtho streams satellite imagery into X-Plane in real time via FUSE. Setup guide for Linux with configuration, troubleshooting, and Ortho4XP comparison.
 - [XEarthLayer](https://xol.emvisio.de/en/scenery/ortho_streaming/xearthlayer.html): XEarthLayer — Rust-based ortho streaming for X-Plane 12 on Linux with GPU-accelerated encoding, adaptive prefetch, generated night lighting, and a three-tier cache.
-- [XPME](https://xol.emvisio.de/en/scenery/ortho_streaming/xpme.html): XPME streams satellite imagery into X-Plane 12 via a mounted virtual filesystem — Linux setup, free versus Pro tier, and how it compares.
-- [Static + Streaming](https://xol.emvisio.de/en/scenery/ortho_streaming/static_plus_streaming.html): Combine Ortho4XP static tiles with AutoOrtho streaming in X-Plane. Setup guide for scenery_packs.ini priority, mesh-only generation, and LiDAR data.
+- [XPME](https://xol.emvisio.de/en/scenery/ortho_streaming/xpme.html): XPME streams satellite imagery into X-Plane 12 via a mounted virtual file system — Linux setup, free versus Pro tier, and how it compares.
+- [OrthoStudio XP](https://xol.emvisio.de/en/scenery/ortho_streaming/orthostudio_xp.html): OrthoStudio XP on Linux: orthophoto streaming and tile building for X-Plane 12 without FUSE, with DDS files made ahead of the aircraft and a small plugin.
+- [Static + Streaming](https://xol.emvisio.de/en/scenery/ortho_streaming/static_plus_streaming.html): Combine static Ortho4XP tiles with ortho streaming in X-Plane. Setup guide for scenery_packs.ini priority, mesh-only generation, and LiDAR data.
 
 ### Autogen
 

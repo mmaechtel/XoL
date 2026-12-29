@@ -153,7 +153,7 @@ The DDS format uses GPU-native block compression:
 - **BC1 (DXT1)**: 4 bits/pixel, RGB only. Standard compression for ortho textures. 8:1 compression ratio.
 - **BC3 (DXT5)**: 8 bits/pixel, RGBA with alpha channel. AutoOrtho can be switched to it in the config file, the default is BC1. XEarthLayer produces BC1 only.
 
-Both formats include **mipmaps** — progressively halved copies of the same texture (4096 → 2048 → 1024 → 512 → ...). X-Plane's `LOAD_CENTER` mechanism requests only the mipmap level matching the aircraft's distance. AutoOrtho makes use of this: for distant textures it loads only the coarse levels, and full resolution only once it will soon be needed. This saves downloads and disk space.
+Both formats include **mipmaps** — progressively halved copies of the same texture (4096 → 2048 → 1024 → 512 → ...). X-Plane's `LOAD_CENTER` mechanism requests only the mipmap level matching the aircraft's distance. AutoOrtho makes use of this: for distant textures it loads only the coarse levels and fetches full resolution shortly before it is needed. This saves downloads and disk space.
 
 ---
 
@@ -182,7 +182,7 @@ Ortho streaming delivers satellite imagery in real time — but sometimes tiles 
 | Empty cache (first visit) | No cached tiles exist for this region. Every texture triggers a network download. | Fly the area once at cruise altitude to warm the cache. XEarthLayer supports `--airport` pre-warming. |
 | Slow or overloaded network | Map servers respond slowly, or local bandwidth is insufficient. | Check connection speed. Consider switching map providers. |
 | Settings changed | A new zoom level or map provider requires new downloads. XEarthLayer keeps a cache per provider and reuses it when you switch back. | Expect slower loading after settings changes until the cache refills. |
-| Rate limiting (HTTP 429) | Map providers throttle clients that send too many requests in a short period. | Switch to a different map provider or use a VPN. |
+| Rate limiting (HTTP 429) | Map providers throttle clients that send too many requests in a short period. | AutoOrtho slows down and retries on its own. If the error persists, switch to a different map provider or use a VPN. |
 | High zoom level | Higher zoom means exponentially more tiles per area. ZL18 requires 4× more tiles than ZL17. | Reduce maximum zoom level if loading cannot keep up. |
 | CPU contention | DDS compression competes with X-Plane for CPU time, causing both to slow down. | Limit CPU use (XEarthLayer: `prefetch.capacity_share`, AutoOrtho: CPU cores under **Settings → Limits**). See [XEarthLayer CPU Tuning](xearthlayer.md#cpu-tuning). |
 | Fast low-level flight | Low altitude + high speed demands more tiles per second than cruise flight at high altitude. | Expected behavior — the cache fills as you fly. Prefetching helps (especially XEarthLayer's speed-scaled adaptive prefetch). |

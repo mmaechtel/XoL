@@ -120,7 +120,7 @@ The ZIP files can also be downloaded separately ("Offline package download" in t
 | Cost | Free tier capped, Pro as time-limited license | Free | Free |
 | Platform | Windows, macOS (Apple Silicon), Linux | Windows, Linux, macOS (Apple Silicon) | Linux, macOS (Apple Silicon) |
 | Mount layer | WinFsp / FUSE-T / FUSE 3 | Dokan or WinFsp / macFUSE or FUSE-T / FUSE | FUSE |
-| Terrain data | Own base packages (Ortho4XP, ZL16) or the X-Plane 12 original mesh | XP12 or XP11 scenery sets, optional overlays | DSF/TER packages via `xearthlayer packages install` |
+| Terrain data | Own base packages (Ortho4XP, ZL16) or a package rebuilt from the X-Plane 12 terrain | XP12 or XP11 scenery sets, optional overlays | DSF/TER packages via `xearthlayer packages install` |
 | Map sources | Esri/ArcGIS, Bing, Google; Pro adds Mapbox, custom URLs, hybrid map and others | Bing, Google, Esri/ArcGIS, Firefly, EOX, NAIP and USGS (US), Yandex, Apple, custom map | Bing, Google, Apple, Esri/ArcGIS, Mapbox, USGS |
 | Imagery zoom level | Not in the manual | Default ZL16 (18 near airports), up to ZL19 | ZL16, ZL17 near airports |
 | Cache | Configurable size, automatic cleanup | Configurable size, automatic eviction | Three-tier, configurable |

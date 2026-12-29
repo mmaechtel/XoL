@@ -130,7 +130,7 @@ All settings are available in the [GUI](../../glossary.md#gui-graphical-user-int
 | Image cache folder | Where imagery is stored (default `~/.autoortho-data/cache`, preferably on an SSD) |
 | Disk cache limit | Default 30 GB; older data is removed in the background |
 | Maximum zoom | [Zoom level](../../glossary.md#zl-zoom-level) 16 by default, 18 near airports; up to 17, or 19 near airports and with custom tiles; fixed or altitude-based |
-| Seasons | Adjusts the saturation of the imagery to the current date (off by default) |
+| Seasons | Only adjusts the saturation of the imagery to the current date (off by default); the seasons in the scenery set are separate |
 | Night exclusion | Shows X-Plane's own scenery with its lights at night instead of orthophotos (off by default) |
 | When scenery is not ready | Wait for full quality, balanced (default) or never wait in flight |
 | Limits | Budgets for RAM and graphics memory, limits for download speed and CPU cores; all set automatically by default, download speed unlimited |
