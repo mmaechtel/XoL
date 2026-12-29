@@ -119,7 +119,7 @@ Seine Ordner (`z_ao_stream_xp12` oder `z_ao_stream_xp11`, dazu gegebenenfalls di
 
 ## Konfiguration
 
-Alles lässt sich in der [GUI](../../glossary.md#gui-graphical-user-interface) einstellen. **Settings** zeigt zunächst die wichtigsten Punkte, **Show all settings** auch den Rest.
+Die folgenden Einstellungen stehen in der [GUI](../../glossary.md#gui-graphical-user-interface). **Settings** zeigt zunächst die wichtigsten Punkte, **Show all settings** auch den Rest.
 
 | Einstellung | Wirkung |
 |---|---|

@@ -313,11 +313,11 @@ imprint_masks_to_dds=False
 skip_downloads=True
 ```
 
-`default_zl=16` als Basis hält Paketgröße und Kachelzahl beherrschbar; der Streaming-Layer erzeugt die Bilddaten zur Laufzeit ohnehin neu, eine höhere Basis-Zoomstufe bringt zur Bauzeit also nichts. `default_website=BI` ist hier nicht bloß informativ: Der Anbietercode steht in jedem Texturdateinamen, den die Terrain-Definitionen anfordern (`..._BI17.dds`), der Streaming-Layer muss ihn also erkennen. `water_tech=XP12` ist unter X-Plane 12 unabhängig vom Profil zwingend. `skip_downloads` ist die Einstellung, die aus einem normalen Build einen reinen Mesh- und Terrain-Build macht; sie unterdrückt die DDS-Konvertierung gleich mit — siehe [Pakete für Ortho-Streaming bauen](#pakete-fur-ortho-streaming-bauen).
+`default_zl=16` als Basis hält Paketgröße und Kachelzahl beherrschbar und legt zugleich fest, in welcher Zoomstufe später gestreamt wird. `default_website=BI` ist hier nicht bloß informativ: Der Anbietercode steht in jedem Texturdateinamen, den die Terrain-Definitionen anfordern (`..._BI17.dds`), AutoOrtho muss ihn also erkennen; XEarthLayer und OrthoStudio XP akzeptieren jeden Code. `water_tech=XP12` ist unter X-Plane 12 unabhängig vom Profil zwingend. `skip_downloads` ist die Einstellung, die aus einem normalen Build einen reinen Mesh- und Terrain-Build macht; sie unterdrückt die DDS-Konvertierung gleich mit — siehe [Pakete für Ortho-Streaming bauen](#pakete-fur-ortho-streaming-bauen).
 
 ## Pakete für Ortho-Streaming bauen
 
-Beim [Ortho-Streaming](../ortho_streaming_linux.md) entstehen die Bodentexturen zur Laufzeit auf Anforderung — der Streaming-Layer lädt die Bilddaten, kodiert sie nach DDS und reicht sie über ein virtuelles Dateisystem an X-Plane weiter. Ein Paket für ein solches Setup muss deshalb nur liefern, was der Streaming-Layer **nicht** erzeugt: das **Mesh** und die **Terrain-Definitionen** (die DSF-Dateien unter `Earth nav data` und das Verzeichnis `terrain`). Bilddaten-Download und DDS-Konvertierung sind in diesem Ablauf reine Verschwendung.
+Beim [Ortho-Streaming](../ortho_streaming_linux.md) entstehen die Bodentexturen zur Laufzeit auf Anforderung — der Streaming-Layer lädt die Bilddaten, kodiert sie nach DDS und reicht sie an X-Plane weiter. Ein Paket für ein solches Setup muss deshalb nur liefern, was der Streaming-Layer **nicht** erzeugt: das **Mesh** und die **Terrain-Definitionen** (die DSF-Dateien unter `Earth nav data` und das Verzeichnis `terrain`). Bilddaten-Download und DDS-Konvertierung sind in diesem Ablauf reine Verschwendung.
 
 Eine Einstellung erledigt das:
 
@@ -337,7 +337,7 @@ imprint_masks_to_dds=False
 
 Das ist bereits die Vorgabe, aber es ausdrücklich festzuhalten lohnt sich: Wassermasken in DDS-Dateien einzubrennen ist sinnlos, wenn die DDS-Dateien anderswo entstehen. Wurde die Einstellung in einer früher genutzten Konfiguration für einen herkömmlichen Build auf `True` gesetzt, ist sie zurückzusetzen.
 
-!!! warning "Diese beiden sind globale Einstellungen, keine Einstellungen pro Kachel"
+!!! warning "`skip_downloads` und `skip_converts` sind globale Einstellungen, keine Einstellungen pro Kachel"
 
     `skip_downloads` und `skip_converts` existieren nur in der globalen `Ortho4XP.cfg`. Sie werden **nicht** in die erzeugten Kachel-Konfigurationen `Tiles/zOrtho4XP_+dd+ddd/Ortho4XP_+dd+ddd.cfg` geschrieben und lassen sich dort nicht überschreiben. Sie in einer Kachel-Konfiguration zu suchen und nicht zu finden bedeutet nicht, dass sie unwirksam wären — die globale Konfiguration prüfen.
 
@@ -401,8 +401,9 @@ Es handelt sich um Konfigurationswerte aus der Praxis, nicht um Messergebnisse. 
 
 Wie die fertigen Kacheln neben einem Streaming-Mount abgelegt werden und in welcher Reihenfolge sie in `scenery_packs.ini` erscheinen müssen, ist gesondert beschrieben:
 
-- [Statisch + Streaming](../ortho_streaming/static_plus_streaming.md) — Mesh-only-Kacheln in einem Verzeichnis zusammenführen und die Ladereihenfolge setzen
-- [XEarthLayer](../ortho_streaming/xearthlayer.md) — die regionalen DSF/TER-Pakete, die dieser Bauvorgang erzeugt, und ihre Installation
+- [Statisch + Streaming](../ortho_streaming/static_plus_streaming.md) — für AutoOrtho: Mesh-only-Kacheln in einem Verzeichnis zusammenführen und die Ladereihenfolge setzen
+- [XEarthLayer](../ortho_streaming/xearthlayer.md#eigenes-mesh-mit-gestreamten-bildern) — aus eigenen Kacheln ein Paket bauen
+- [OrthoStudio XP](../ortho_streaming/orthostudio_xp.md#eigenes-mesh) — den Kachelordner in den Einstellungen hinzufügen
 - [Wie Ortho-Streaming funktioniert](../ortho_streaming/how_streaming_works.md) — was der Streaming-Layer zur Laufzeit beisteuert
 
 ## Integration von LiDAR-Daten
@@ -521,7 +522,7 @@ Der umgekehrte Fall ist ebenfalls wissenswert. Seit X-Plane 11 gibt es die früh
 
 - Die Verarbeitungszeit hängt stark von der gewählten Zoomstufe und der Gebietsgröße ab
 - Zu hohe Zoomstufen können das System überlasten
-- `skip_downloads` und `skip_converts` sind nützlich für die Wiederverarbeitung einzelner Schritte und die Grundlage von Mesh-only-Builds
+- `skip_downloads` und `skip_converts` sind nützlich für die Wiederverarbeitung einzelner Schritte; `skip_downloads` ist die Grundlage von Mesh-only-Builds
 - Die Kachelerzeugung ist I/O-lastig: Sie schreibt sehr viele Texturdateien und liest durchgehend Höhen- und Vektordaten
 
 ### Optimierung der Dateigröße

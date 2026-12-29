@@ -109,7 +109,7 @@ AutoOrtho needs a base [mesh](../../glossary.md#mesh) for each tile. The set is 
 
 Tiles download as you fly, or you select them on the map beforehand. Tiles downloaded on the map stay on disk; for offline [orthophotos](../../glossary.md#orthophotos), include **Imagery** in the download.
 
-AutoOrtho textures only its own scenery tiles, not X-Plane's default mesh. Where there is no such tile, X-Plane shows its normal scenery without orthophotos. Own Ortho4XP tiles are covered in [Static + Streaming](static_plus_streaming.md).
+AutoOrtho textures only its own scenery tiles, not X-Plane's default mesh. Where there is no such tile, X-Plane shows its normal scenery without orthophotos. Using your own Ortho4XP tiles is covered in [Static + Streaming](static_plus_streaming.md).
 
 ### scenery_packs.ini
 
@@ -119,7 +119,7 @@ AutoOrtho adds its folders (`z_ao_stream_xp12` or `z_ao_stream_xp11`, plus the X
 
 ## Configuration
 
-All settings are available in the [GUI](../../glossary.md#gui-graphical-user-interface). **Settings** opens with the essentials; **Show all settings** reveals the rest.
+The settings below are available in the [GUI](../../glossary.md#gui-graphical-user-interface). **Settings** opens with the essentials; **Show all settings** reveals the rest.
 
 | Setting | Effect |
 |---|---|
@@ -165,7 +165,7 @@ Which approach suits which way of flying is covered under [Which System Suits Wh
 | Missing or broken textures | **Settings → Advanced → Cached Textures**: untick **Also answer texture opens in native code**; if that is not enough, also **Read cached textures in native code** |
 | High memory use on long flights | Lower the RAM limit under **Settings → Limits** |
 | HTTP 429 (too many requests) | AutoOrtho slows down and retries on its own; if the error persists, switch to another map source |
-| Uneven terrain at airports | Add `1302 flatten 1` to the airport's `apt.dat` record or place an own patched Ortho4XP tile above AutoOrtho; check the scenery order |
+| Uneven terrain at airports | Add `1302 flatten 1` to the airport's `apt.dat` record or place your own patched Ortho4XP tile above AutoOrtho; check the scenery order |
 
 Further cases are covered in the [fork's FAQ](https://programmingdinosaur.github.io/autoortho4xplane/faq/).
 

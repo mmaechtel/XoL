@@ -313,11 +313,11 @@ imprint_masks_to_dds=False
 skip_downloads=True
 ```
 
-`default_zl=16` as the base keeps package size and tile count manageable; the streaming layer regenerates the imagery at runtime anyway, so a higher base zoom level buys nothing at build time. `default_website=BI` is not merely informational here: the provider code is written into every texture filename the terrain definitions request (`..._BI17.dds`), so the streaming layer has to recognize it. `water_tech=XP12` is mandatory on X-Plane 12 regardless of profile. `skip_downloads` is the setting that turns a normal build into a mesh-and-terrain-only build; it suppresses the DDS conversion along with the download — see [Building Packages for Ortho Streaming](#building-packages-for-ortho-streaming).
+`default_zl=16` as the base keeps package size and tile count manageable; it also sets the zoom level that is streamed later. `default_website=BI` is not merely informational here: the provider code is written into every texture filename the terrain definitions request (`..._BI17.dds`), so AutoOrtho has to recognize it; XEarthLayer and OrthoStudio XP accept any code. `water_tech=XP12` is mandatory on X-Plane 12 regardless of profile. `skip_downloads` is the setting that turns a normal build into a mesh-and-terrain-only build; it suppresses the DDS conversion along with the download — see [Building Packages for Ortho Streaming](#building-packages-for-ortho-streaming).
 
 ## Building Packages for Ortho Streaming
 
-With [ortho streaming](../ortho_streaming_linux.md) the ground textures are produced on demand at runtime — the streaming layer downloads the imagery, encodes it to DDS and hands it to X-Plane through a virtual filesystem. A package built for such a setup therefore only has to supply what the streaming layer does **not** generate: the **mesh** and the **terrain definitions** (the `Earth nav data` DSF files and the `terrain` directory). Imagery download and DDS conversion are pure waste in this workflow.
+With [ortho streaming](../ortho_streaming_linux.md) the ground textures are produced on demand at runtime — the streaming layer downloads the imagery, encodes it to DDS and hands it to X-Plane. A package built for such a setup therefore only has to supply what the streaming layer does **not** generate: the **mesh** and the **terrain definitions** (the `Earth nav data` DSF files and the `terrain` directory). Imagery download and DDS conversion are pure waste in this workflow.
 
 One setting does this:
 
@@ -337,7 +337,7 @@ imprint_masks_to_dds=False
 
 This is already the default, but it is worth stating explicitly: baking water masks into DDS files is pointless when the DDS files are created elsewhere. If a previously used configuration set it to `True` for a conventional build, reset it.
 
-!!! warning "These two are global settings, not per-tile settings"
+!!! warning "`skip_downloads` and `skip_converts` are global settings, not per-tile settings"
 
     `skip_downloads` and `skip_converts` exist only in the global `Ortho4XP.cfg`. They are **not** written to the generated per-tile `Tiles/zOrtho4XP_+dd+ddd/Ortho4XP_+dd+ddd.cfg` files and cannot be overridden there. Searching a per-tile config for them and finding nothing does not mean they are inactive — check the global config.
 
@@ -401,8 +401,9 @@ These are configuration values seen in practice, not benchmark results. No packa
 
 How the finished tiles are placed alongside a streaming mount, and in which order they have to appear in `scenery_packs.ini`, is covered separately:
 
-- [Static + Streaming](../ortho_streaming/static_plus_streaming.md) — consolidating mesh-only tiles into a single directory and setting the load order
-- [XEarthLayer](../ortho_streaming/xearthlayer.md) — the regional DSF/TER packages this build process produces, and how they are installed
+- [Static + Streaming](../ortho_streaming/static_plus_streaming.md) — for AutoOrtho: consolidating mesh-only tiles into a single directory and setting the load order
+- [XEarthLayer](../ortho_streaming/xearthlayer.md#your-own-mesh-with-streamed-imagery) — turning your own tiles into a package
+- [OrthoStudio XP](../ortho_streaming/orthostudio_xp.md#your-own-mesh) — adding the tile folder in the settings
 - [How Ortho Streaming Works](../ortho_streaming/how_streaming_works.md) — what the streaming layer contributes at runtime
 
 ## LiDAR Data Integration

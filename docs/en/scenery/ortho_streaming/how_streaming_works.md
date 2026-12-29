@@ -95,7 +95,7 @@ The low FUSE defaults create a bottleneck: only 12 background requests can be in
 
 **Mitigation:**
 
-XEarthLayer overrides the low library defaults: its `[fuse]` section sets `max_background` to 256 and `congestion_threshold` to 192 by default. Both values are configurable; no crate patch or kernel modification is required. The kernel module accepts values up to 65535, unprivileged processes are capped by `max_user_bgreq` and `max_user_congthresh`, whose defaults depend on system RAM.
+XEarthLayer overrides the low library defaults: its `[fuse]` section sets `max_background` to 256 and `congestion_threshold` to 192 by default. Both values are configurable. The kernel module accepts values up to 65535, unprivileged processes are capped by `max_user_bgreq` and `max_user_congthresh`, whose defaults depend on system RAM.
 
 ??? abstract "Technical Background: Why this happens"
     The Rust `fuse3` crate used by XEarthLayer defaults to 12 and 9:

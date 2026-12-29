@@ -84,7 +84,7 @@ Der Linux-FUSE-Treiber begrenzt gleichzeitige asynchrone Anfragen über zwei Ker
 | `max_background` | 12 | Maximale Anzahl gleichzeitiger Hintergrund-Anfragen (asynchron). Neue Hintergrund-Anfragen blockieren, wenn das Limit erreicht ist. |
 | `congestion_threshold` | 9 (¾ von `max_background`) | Oberhalb dieses Werts reduziert der Kernel Readahead und überspringt opportunistisches Writeback — spekulative I/O wird gedrosselt, bevor das harte Limit greift. |
 
-X-Plane lädt DSF-Kacheln auf Hintergrund-Threads und kann an DSF-Kachelgrenzen viele Kacheln parallel anfordern. Auch die Szenerie verarbeitet er auf mehreren Threads, was den Druck auf FUSE an diesen Grenzen erhöht.
+X-Plane lädt DSF-Kacheln auf Hintergrund-Threads und kann an DSF-Kachelgrenzen viele Kacheln parallel anfordern. Auch die Szenerie verarbeitet X-Plane auf mehreren Threads, was den Druck auf FUSE an diesen Grenzen erhöht.
 
 Die niedrigen FUSE-Standardwerte erzeugen einen Engpass: Nur 12 Hintergrund-Anfragen können gleichzeitig in Bearbeitung sein. Ist diese Obergrenze erreicht, blockieren weitere Hintergrund-Lesezugriffe, bis ein Slot frei wird. Gleichzeitig reduziert `congestion_threshold` (9) bereits vorher das Kernel-Readahead — der effektive Durchsatz sinkt also schon vor dem harten Limit.
 
@@ -95,10 +95,10 @@ Die niedrigen FUSE-Standardwerte erzeugen einen Engpass: Nur 12 Hintergrund-Anfr
 
 **Abhilfe:**
 
-XEarthLayer überschreibt die niedrigen Bibliotheksdefaults: Die `[fuse]`-Sektion setzt `max_background` standardmäßig auf 256 und `congestion_threshold` auf 192. Beide Werte lassen sich konfigurieren; ein Crate-Patch oder eine Kernel-Modifikation ist nicht erforderlich. Das Kernel-Modul akzeptiert Werte bis 65535, für unprivilegierte Prozesse gelten die Obergrenzen `max_user_bgreq` und `max_user_congthresh`, deren Standardwerte vom Arbeitsspeicher abhängen.
+XEarthLayer überschreibt die niedrigen Bibliotheksdefaults: Die `[fuse]`-Sektion setzt `max_background` standardmäßig auf 256 und `congestion_threshold` auf 192. Beide Werte lassen sich konfigurieren. Das Kernel-Modul akzeptiert Werte bis 65535, für unprivilegierte Prozesse gelten die Obergrenzen `max_user_bgreq` und `max_user_congthresh`, deren Standardwerte vom Arbeitsspeicher abhängen.
 
 ??? abstract "Technischer Hintergrund: Warum das passiert"
-    Das Rust-Crate `fuse3`, das XEarthLayer verwendet, verwendet standardmäßig 12 und 9:
+    Das von XEarthLayer genutzte Rust-Crate `fuse3` setzt standardmäßig 12 und 9:
 
     ```rust
     pub const DEFAULT_MAX_BACKGROUND: u16 = 12;
