@@ -21,7 +21,7 @@ XP BirdState is a native [plugin](../../glossary.md#plugin) for [X-Plane](../../
 - **Formations and mass flocks:** V formations, thermal soaring, hovering kestrels, and starling murmurations with thousands of birds at low CPU cost
 - **Landing and resting:** Flocks settle on meadows, shores, or water and take off when the aircraft approaches
 - **Birds at the runways:** Runways are read from X-Plane's airport data, with custom scenery taking priority
-- **Obstacles:** Birds avoid buildings and trees, including those from overlays such as simHeaven
+- **Obstacles:** Birds avoid buildings and trees, including those from overlays such as [simHeaven](../../scenery/autogen/simheaven_xworld.md)
 - **Bird watching:** The camera orbits or follows a bird from the selected flock
 - **Map display:** Every flock appears on the X-Plane map with species, number, altitude, and bird-strike risk (green, yellow, red)
 - **Bird-strike log:** Hits are logged with impact location, altitude, speed, and estimated bird mass — the aircraft is not damaged

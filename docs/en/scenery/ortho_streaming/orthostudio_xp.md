@@ -94,7 +94,7 @@ Live needs a [mesh](../../glossary.md#mesh), the terrain shape under the photos.
 | **Live** | Optional: the project's own finer mesh in six regions of 4 to 35 GB each, installed before the flight |
 | **Another tool's** | An existing mesh in AutoOrtho or XPME format |
 
-Live brings back roads, forests and buildings as [overlays](../../glossary.md#overlay-scenery), except over your own tiles and where another overlay pack is active. SimHeaven X-World stays usable if its packs are listed above Live.
+Live brings back roads, forests and buildings as [overlays](../../glossary.md#overlay-scenery), except over your own tiles and where another overlay pack is active. [SimHeaven X-World](../autogen/simheaven_xworld.md) stays usable if its packs are listed above Live.
 
 The mesh, water masks, overlays and night files downloaded by Live are not covered by the GPL and may only be redistributed with written permission. The imagery is subject to the terms of the respective map service.
 

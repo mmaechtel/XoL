@@ -31,7 +31,7 @@ Tools like **[Ortho4XP](../orthophotography/ortho4xp.md)** generate these DDS ti
 
 [Autogen](../../glossary.md#autogen) (automatically generated scenery) adds 3D objects — buildings, trees, vehicles, power lines — to the landscape. X-Plane reads placement information from its DSF scenery files and distributes objects accordingly: trees in forest areas, buildings in residential zones, factories in industrial areas.
 
-The placement data in X-Plane's default scenery is derived from OpenStreetMap and other geographic datasets during Laminar Research's scenery build pipeline. This data is baked into the DSF files — X-Plane does not query OSM at runtime. Third-party add-ons like SimHeaven X-World use OSM data separately to generate more detailed autogen coverage.
+The placement data in X-Plane's default scenery is derived from OpenStreetMap and other geographic datasets during Laminar Research's scenery build pipeline. This data is baked into the DSF files — X-Plane does not query OSM at runtime. Third-party add-ons like [SimHeaven X-World](../autogen/simheaven_xworld.md) use OSM data separately to generate more detailed autogen coverage.
 
 ## How the Layers Interact
 

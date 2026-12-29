@@ -322,7 +322,7 @@ Eine historische Bezeichnung für X-Planes Architektur. Single-Core-Performance 
 
 ### SimHeaven (X-World)
 
-Ein Szenerie-Framework für X-Plane, das 3D-Gebäude, Vegetation und andere Autogen-Objekte auf Basis von OpenStreetMap-Daten generiert. SimHeaven X-World ergänzt Orthofotos um die 3D-Schicht, die Orthofotos allein nicht bieten können. Bringt der Ortho-Streamer eigene Overlays mit, werden sie bei Verwendung von SimHeaven abgeschaltet.
+Ein Szenerie-Framework für X-Plane, das 3D-Gebäude, Vegetation und andere Autogen-Objekte auf Basis von OpenStreetMap-Daten generiert. [SimHeaven X-World](scenery/autogen/simheaven_xworld.md) ergänzt Orthofotos um die 3D-Schicht, die Orthofotos allein nicht bieten können. Bringt der Ortho-Streamer eigene Overlays mit, werden sie bei Verwendung von SimHeaven abgeschaltet.
 
 ### SoftIRQ (Software Interrupt)
 

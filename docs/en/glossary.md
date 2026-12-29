@@ -322,7 +322,7 @@ A historical characterization of X-Plane's architecture. While single-core perfo
 
 ### SimHeaven (X-World)
 
-A scenery framework for X-Plane that generates 3D buildings, vegetation, and other autogen objects based on OpenStreetMap data. SimHeaven X-World complements orthophotos by adding the 3D layer that orthophotos alone cannot provide. When using SimHeaven, turn off the ortho streamer's own overlays if it brings any.
+A scenery framework for X-Plane that generates 3D buildings, vegetation, and other autogen objects based on OpenStreetMap data. [SimHeaven X-World](scenery/autogen/simheaven_xworld.md) complements orthophotos by adding the 3D layer that orthophotos alone cannot provide. When using SimHeaven, turn off the ortho streamer's own overlays if it brings any.
 
 ### SoftIRQ (Software Interrupt)
 

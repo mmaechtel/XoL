@@ -104,7 +104,7 @@ Für jede Kachel braucht AutoOrtho ein [Mesh](../../glossary.md#mesh). Das Set w
 |---|---|---|
 | Läuft mit | X-Plane 12 | X-Plane 11 und 12 |
 | Jahreszeiten | Enthalten | Optional, für auf der Karte geladene Kacheln |
-| [Overlays](../../glossary.md#overlay-szenerie) (Straßen, Wälder, Gebäude) | Keine, dafür SimHeaven X-World | Enthalten |
+| [Overlays](../../glossary.md#overlay-szenerie) (Straßen, Wälder, Gebäude) | Keine, dafür [SimHeaven X-World](../autogen/simheaven_xworld.md) | Enthalten |
 | Größe pro Kachel | Etwa 12 MB | Etwa 3 MB |
 
 Die Kacheln werden beim Fliegen geladen oder vorher auf der Karte ausgewählt. Auf der Karte geladene Kacheln bleiben auf der Platte; für [Orthofotos](../../glossary.md#orthofotos) ohne Internet beim Download **Imagery** mitwählen.

@@ -94,7 +94,7 @@ Live braucht ein [Mesh](../../glossary.md#mesh), also die Geländeform unter den
 | **Live** | Optional: eigenes, feineres Mesh in sechs Regionen mit je 4 bis 35 GB, vor dem Flug zu installieren |
 | **Another tool's** | Ein vorhandenes Mesh im Format von AutoOrtho oder XPME |
 
-Straßen, Wälder und Gebäude bringt Live als [Overlays](../../glossary.md#overlay-szenerie) wieder mit, außer über eigenen Kacheln und wo ein fremdes Overlay-Paket aktiv ist. SimHeaven X-World lässt sich weiter nutzen, wenn dessen Pakete über Live einsortiert sind.
+Straßen, Wälder und Gebäude bringt Live als [Overlays](../../glossary.md#overlay-szenerie) wieder mit, außer über eigenen Kacheln und wo ein fremdes Overlay-Paket aktiv ist. [SimHeaven X-World](../autogen/simheaven_xworld.md) lässt sich weiter nutzen, wenn dessen Pakete über Live einsortiert sind.
 
 Mesh, Wassermasken, Overlays und Nachtdateien, die Live herunterlädt, stehen nicht unter der GPL; eine Weitergabe ist nur mit schriftlicher Zustimmung erlaubt. Für die Bilder gelten die Bedingungen des jeweiligen Kartendienstes.
 

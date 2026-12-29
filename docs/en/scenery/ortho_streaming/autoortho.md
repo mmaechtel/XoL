@@ -104,7 +104,7 @@ AutoOrtho needs a base [mesh](../../glossary.md#mesh) for each tile. The set is 
 |---|---|---|
 | Works with | X-Plane 12 | X-Plane 11 and 12 |
 | Seasons | Built in | Optional, for tiles downloaded on the map |
-| [Overlays](../../glossary.md#overlay-scenery) (roads, forests, buildings) | None, use SimHeaven X-World | Included |
+| [Overlays](../../glossary.md#overlay-scenery) (roads, forests, buildings) | None, use [SimHeaven X-World](../autogen/simheaven_xworld.md) | Included |
 | Size per tile | About 12 MB | About 3 MB |
 
 Tiles download as you fly, or you select them on the map beforehand. Tiles downloaded on the map stay on disk; for offline [orthophotos](../../glossary.md#orthophotos), include **Imagery** in the download.

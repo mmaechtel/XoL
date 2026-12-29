@@ -33,7 +33,7 @@ Bei diesem Ansatz werden Orthofoto-Texturen erst zur Laufzeit bei Bedarf von Kar
 
 Die Einträge für das Streaming gehören in der `scenery_packs.ini` **ganz nach unten**.
 
-Der Grund liegt in der Prioritätenlogik von X-Plane. Einträge weiter oben in der Datei haben höhere Priorität und werden bevorzugt geladen. Lokale Szenerien wie Custom Airports, SimHeaven oder eigene Ortho4XP-Kacheln stehen weiter oben und werden deshalb zuerst verwendet. Nur wenn für einen bestimmten Bereich keine lokale Szenerie existiert, fällt X-Plane auf die weiter unten stehenden Streaming-Einträge zurück und lädt die Satellitenbilder aus dem Internet.
+Der Grund liegt in der Prioritätenlogik von X-Plane. Einträge weiter oben in der Datei haben höhere Priorität und werden bevorzugt geladen. Lokale Szenerien wie Custom Airports, [SimHeaven](../autogen/simheaven_xworld.md) oder eigene Ortho4XP-Kacheln stehen weiter oben und werden deshalb zuerst verwendet. Nur wenn für einen bestimmten Bereich keine lokale Szenerie existiert, fällt X-Plane auf die weiter unten stehenden Streaming-Einträge zurück und lädt die Satellitenbilder aus dem Internet.
 
 Selbst erzeugte Kacheln werden so nie von gestreamten Bildern verdeckt. Gestreamt wird nur dort, wo lokale Daten fehlen.
 
@@ -47,9 +47,9 @@ SCENERY_PACK Custom Scenery/X-Plane Landmarks - Paris/
 # Standard-Flughäfen
 SCENERY_PACK *GLOBAL_AIRPORTS*
 
-# Autogen (SimHeaven X-World)
-SCENERY_PACK Custom Scenery/simHeaven_X-World_Europe-6-scenery/
-SCENERY_PACK Custom Scenery/simHeaven_X-World_Europe-7-forests/
+# Autogen (SimHeaven X-World Pro)
+SCENERY_PACK Custom Scenery/simHeaven_X-WORLD-Pro_Europe-09-scenery/
+SCENERY_PACK Custom Scenery/simHeaven_X-WORLD-Pro_Europe-10-forests/
 
 # Lokale Ortho4XP-Kacheln (optional)
 SCENERY_PACK Custom Scenery/zOrtho4XP_+48+011/

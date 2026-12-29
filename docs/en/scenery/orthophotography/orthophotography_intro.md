@@ -33,7 +33,7 @@ With this approach, orthophoto textures are downloaded on demand from map server
 
 Streaming entries belong at the **very bottom** of the `scenery_packs.ini`.
 
-The reason lies in X-Plane's priority logic. Entries higher up in the file have higher priority and are loaded first. Local scenery such as custom airports, SimHeaven, or your own Ortho4XP tiles sits higher in the file and is therefore used first. Only when no local scenery exists for a particular area does X-Plane fall through to the streaming entries further down and load satellite imagery from the internet.
+The reason lies in X-Plane's priority logic. Entries higher up in the file have higher priority and are loaded first. Local scenery such as custom airports, [SimHeaven](../autogen/simheaven_xworld.md), or your own Ortho4XP tiles sits higher in the file and is therefore used first. Only when no local scenery exists for a particular area does X-Plane fall through to the streaming entries further down and load satellite imagery from the internet.
 
 This way, streamed images never cover the tiles you generated yourself. Streaming only fills in where local data is missing.
 
@@ -47,9 +47,9 @@ SCENERY_PACK Custom Scenery/X-Plane Landmarks - Paris/
 # Standard Airports
 SCENERY_PACK *GLOBAL_AIRPORTS*
 
-# Autogen (SimHeaven X-World)
-SCENERY_PACK Custom Scenery/simHeaven_X-World_Europe-6-scenery/
-SCENERY_PACK Custom Scenery/simHeaven_X-World_Europe-7-forests/
+# Autogen (SimHeaven X-World Pro)
+SCENERY_PACK Custom Scenery/simHeaven_X-WORLD-Pro_Europe-09-scenery/
+SCENERY_PACK Custom Scenery/simHeaven_X-WORLD-Pro_Europe-10-forests/
 
 # Local Ortho4XP tiles (optional)
 SCENERY_PACK Custom Scenery/zOrtho4XP_+48+011/
