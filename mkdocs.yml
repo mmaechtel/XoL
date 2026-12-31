@@ -238,6 +238,7 @@ plugins:
                     - XP SnowState: de/addon/scenery_addons/xp_snowstate.md
                     - LST: de/addon/scenery_addons/lst.md
                     - Bay's Lighting Mod: de/addon/scenery_addons/bays_lighting_mod.md
+                    - LumenGrid: de/addon/scenery_addons/lumengrid.md
                     - XP BirdState: de/addon/scenery_addons/xp_birdstate.md
                     - Night Sky Fix: de/addon/scenery_addons/night_sky_fix.md
                 - Via KVM:
@@ -413,6 +414,7 @@ plugins:
                     - XP SnowState: en/addon/scenery_addons/xp_snowstate.md
                     - LST: en/addon/scenery_addons/lst.md
                     - Bay's Lighting Mod: en/addon/scenery_addons/bays_lighting_mod.md
+                    - LumenGrid: en/addon/scenery_addons/lumengrid.md
                     - XP BirdState: en/addon/scenery_addons/xp_birdstate.md
                     - Night Sky Fix: en/addon/scenery_addons/night_sky_fix.md
                 - Via KVM:
