@@ -35,6 +35,10 @@ This documentation is an open project. Improvements or additions can be contribu
 
 ## Recent Changes
 
+### 2026-12-31
+
+- New page: [LumenGrid](addon/scenery_addons/lumengrid.md) lights the streets of every city out to the horizon — an open-source plugin with a Linux build, regional lamp colors, presets, and an FPS guard
+
 ### 2026-12-09
 
 - New page: [Navigraph Simlink](addon/tools/navigraph_simlink.md) sends X-Plane's aircraft position to Navigraph Charts — a desktop app with a deb package, how it finds X-Plane, which ports it opens, and troubleshooting
@@ -47,9 +51,3 @@ This documentation is an open project. Improvements or additions can be contribu
 ### 2026-11-24
 
 - New page: [WXPlane](addon/tools/wxplane.md) replaces X-Plane 12's weather with live METARs, GFS winds aloft, radar thunderstorm cells, and turbulence forecasts — free, no API key, with a native Linux build
-
-### 2026-11-23
-
-- New page: [XP SnowState](addon/scenery_addons/xp_snowstate.md) corrects X-Plane's snow with real snow depths from measuring stations and weather models — a native plugin with a Linux build
-- [NOAA Weather](addon/scenery_addons/noaa_weather.md) revised for X-Plane 12.4.4: snow from X-Plane's own weather files, new folder layout, a settings table with the recommendation for online flying, and the limits of a single snow value in the mountains
-- [xa-snow](addon/scenery_addons/xa-snow.md) has been discontinued by its developer because X-Plane 12.4.4 draws accumulated snow itself
