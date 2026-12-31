@@ -143,9 +143,9 @@ UUID=<uuid2>    none    swap    sw,pri=10     0    0
 |---|---|
 | Basisinstallation (Standard-Szenerie) | 10–14 GB |
 | Mit Addon-Flugzeugen + Custom Scenery | 16–24 GB |
-| Mit Ortho-Streaming (AutoOrtho/XEarthLayer) | 20–30+ GB |
+| Mit Ortho-Streaming | 20–30+ GB |
 
-[AutoOrtho](../../glossary.md#autoortho) allein kann bis zu 16 GB RAM verbrauchen. Auf einem 32-GB-System kann Swap-Aktivität bei Szenerie-Übergängen oder bei parallel laufenden Anwendungen auftreten.
+Ein [Ortho-Streamer](../../scenery/ortho_streaming/index.md) belegt neben X-Plane mehrere Gigabyte RAM; AutoOrtho beansprucht standardmäßig rund ein Viertel des Speichers. Auf einem 32-GB-System kann Swap-Aktivität bei Szenerie-Übergängen oder bei parallel laufenden Anwendungen auftreten.
 
 ### Was passiert, wenn X-Plane-Pages geswappt werden
 
@@ -153,7 +153,7 @@ Jedes Swap-In löst einen **Major Page Fault** aus: Der Rendering-Thread wird bl
 
 Bei aktivem Ortho-Streaming konkurrieren drei I/O-Ströme auf demselben Speichergerät:
 
-1. **AutoOrtho/XEarthLayer** Cache-Schreibvorgänge ([FUSE](../../glossary.md#fuse-filesystem-in-userspace)-basiert)
+1. **Ortho-Streamer**: Cache-Schreibvorgänge ([FUSE](../../glossary.md#fuse-filesystem-in-userspace)-basiert bei den meisten Streamern)
 2. **Swap-I/O** (Pages werden gelesen/geschrieben)
 3. **DSF-Szenerie-Laden** durch X-Plane (Hintergrund-Threads)
 

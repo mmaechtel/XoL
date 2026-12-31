@@ -3,7 +3,7 @@ description: "Wie Ortho-Streaming in X-Plane funktioniert: DSF→.ter→DDS-Text
 ---
 # Wie Ortho-Streaming funktioniert
 
-Ortho-Streaming ersetzt X-Planes Standard-Bodentexturen durch Satellitenbilder — zur Laufzeit heruntergeladen statt vorab generiert und lokal gespeichert. Tools wie [AutoOrtho](autoortho.md) und [XEarthLayer](xearthlayer.md) erreichen dies, indem sie X-Planes Texturanfragen über ein virtuelles [FUSE](../../glossary.md#fuse-filesystem-in-userspace)-Dateisystem abfangen und an Online-Kartenanbieter weiterleiten. Diese Seite erklärt die gemeinsame technische Architektur beider Tools.
+Ortho-Streaming ersetzt X-Planes Standard-Bodentexturen durch Satellitenbilder — zur Laufzeit heruntergeladen statt vorab generiert und lokal gespeichert. Die meisten [Ortho-Streamer](index.md) fangen dafür X-Planes Texturanfragen über ein virtuelles [FUSE](../../glossary.md#fuse-filesystem-in-userspace)-Dateisystem ab und leiten sie an Online-Kartenanbieter weiter. Diese Seite erklärt diesen Aufbau.
 
 ## X-Planes Textur-Ladekette
 
@@ -20,13 +20,13 @@ Die `LOAD_CENTER`-Direktive ermöglicht **entfernungsabhängige Auflösungsverwa
 
 Streaming-Tools nutzen diese Kette aus: Die `.ter`-Dateien verweisen auf Texturpfade innerhalb eines FUSE-Mounts, sodass jeder Texturlesevorgang zur Streaming-Gelegenheit wird.
 
-??? abstract "Technischer Hintergrund: .ter vs .pol für Orthophotos"
-    X-Plane unterstützt zwei Methoden zur Anwendung von Orthophotos:
+??? abstract "Technischer Hintergrund: .ter vs .pol für Orthofotos"
+    X-Plane unterstützt zwei Methoden zur Anwendung von Orthofotos:
 
-    - **`.ter` Base-Mesh-Ersetzung**: Ersetzt die Terrain-Mesh-Texturen direkt. Statisches Paging, keine Mesh-Duplizierung. Diese Methode verwenden AutoOrtho und XEarthLayer.
-    - **`.pol` Draped-Polygon-Overlay**: Projiziert Orthophotos auf das bestehende Mesh. Wird nur in Flugzeugnähe gerendert, verursacht permanenten CPU-Overhead und verdoppelt den VRAM-Verbrauch. Für großflächige Abdeckung nicht geeignet.
+    - **`.ter` Base-Mesh-Ersetzung**: Ersetzt die Terrain-Mesh-Texturen direkt. Statisches Paging, keine Mesh-Duplizierung. Diese Methode verwenden die Ortho-Streamer.
+    - **`.pol` Draped-Polygon-Overlay**: Projiziert Orthofotos auf das bestehende Mesh. Wird nur in Flugzeugnähe gerendert, verursacht permanenten CPU-Overhead und verdoppelt den VRAM-Verbrauch. Für großflächige Abdeckung nicht geeignet.
 
-    Laminar Research empfiehlt `.ter`-Ersetzung für Orthophoto-Szenerie.
+    Laminar Research empfiehlt `.ter`-Ersetzung für Orthofoto-Szenerie.
 
 ---
 
@@ -46,10 +46,10 @@ Die Kommunikation zwischen Kernel und Userspace-Daemon läuft über das `/dev/fu
 2. Szenerie-Pakete (DSF + `.ter`-Dateien) referenzieren Texturen an Pfaden innerhalb dieses FUSE-Mounts
 3. X-Plane lädt eine DSF → folgt der `.ter`-Kette → der Texturpfad zeigt ins FUSE-Verzeichnis
 4. Der FUSE-Daemon fängt den `read()`-Aufruf ab
-5. Der Dateiname wird geparst, um Kachelkoordinaten, Kartenanbieter und Zoom-Level zu extrahieren
+5. Der Dateiname wird geparst, um Kachelkoordinaten, Kartenanbieter und Zoomstufe zu extrahieren
 6. Die Anfrage wird an das Cache-/Download-System statt an ein reales Dateisystem geroutet
 
-Beide Tools erfordern, dass `user_allow_other` in `/etc/fuse.conf` aktiviert ist, damit X-Plane (als separater Prozess) auf den FUSE-Mount zugreifen kann.
+AutoOrtho braucht die aktivierte Zeile `user_allow_other` in `/etc/fuse.conf`. XEarthLayer kommt ohne sie aus, solange X-Plane unter demselben Benutzer läuft.
 
 ??? abstract "Technischer Hintergrund: FUSE-Request-Lebenszyklus"
     Wenn X-Plane eine Datei auf einem FUSE-Mount liest, durchläuft die Anfrage diesen Weg:
@@ -84,28 +84,28 @@ Der Linux-FUSE-Treiber begrenzt gleichzeitige asynchrone Anfragen über zwei Ker
 | `max_background` | 12 | Maximale Anzahl gleichzeitiger Hintergrund-Anfragen (asynchron). Neue Hintergrund-Anfragen blockieren, wenn das Limit erreicht ist. |
 | `congestion_threshold` | 9 (¾ von `max_background`) | Oberhalb dieses Werts reduziert der Kernel Readahead und überspringt opportunistisches Writeback — spekulative I/O wird gedrosselt, bevor das harte Limit greift. |
 
-X-Plane lädt DSF-Kacheln auf Hintergrund-Threads und kann an DSF-Kachelgrenzen viele Tiles parallel anfordern. Seit X-Plane 12.4 mit Multi-Thread-Szenerieverarbeitung verarbeitet der Simulator mehr Tiles gleichzeitig — was den Druck auf FUSE an Kachelgrenzen deutlich erhöht.
+X-Plane lädt DSF-Kacheln auf Hintergrund-Threads und kann an DSF-Kachelgrenzen viele Kacheln parallel anfordern. Auch die Szenerie verarbeitet X-Plane auf mehreren Threads, was den Druck auf FUSE an diesen Grenzen erhöht.
 
 Die niedrigen FUSE-Standardwerte erzeugen einen Engpass: Nur 12 Hintergrund-Anfragen können gleichzeitig in Bearbeitung sein. Ist diese Obergrenze erreicht, blockieren weitere Hintergrund-Lesezugriffe, bis ein Slot frei wird. Gleichzeitig reduziert `congestion_threshold` (9) bereits vorher das Kernel-Readahead — der effektive Durchsatz sinkt also schon vor dem harten Limit.
 
 !!! warning "Typische Symptome"
     - Reproduzierbare Frame-Einbrüche an DSF-Kachelgrenzen (alle 1° Breite/Länge)
     - GPU- und CPU-Auslastung bleiben während des Rucklers niedrig
-    - Die Streaming-Pipeline könnte ~50 Tiles/Sekunde verarbeiten — erreicht diesen Durchsatz aber nie
+    - Die Streaming-Pipeline könnte ~50 Kacheln/Sekunde verarbeiten — erreicht diesen Durchsatz aber nie
 
 **Abhilfe:**
 
-XEarthLayer überschreibt die niedrigen Bibliotheksdefaults: Die `[fuse]`-Sektion setzt `max_background` standardmäßig auf 256 und `congestion_threshold` auf 192. Beide Werte lassen sich konfigurieren; ein Crate-Patch oder eine Kernel-Modifikation ist nicht erforderlich. (Andere FUSE-Implementierungen auf Basis derselben Bibliothek können das Limit über einen lokalen Crate-Patch anheben — das Kernel-Modul akzeptiert Werte bis 65535, unprivilegierte Prozesse bis `max_user_bgreq`, Standard 256.)
+XEarthLayer überschreibt die niedrigen Bibliotheksdefaults: Die `[fuse]`-Sektion setzt `max_background` standardmäßig auf 256 und `congestion_threshold` auf 192. Beide Werte lassen sich konfigurieren. Das Kernel-Modul akzeptiert Werte bis 65535, für unprivilegierte Prozesse gelten die Obergrenzen `max_user_bgreq` und `max_user_congthresh`, deren Standardwerte vom Arbeitsspeicher abhängen.
 
 ??? abstract "Technischer Hintergrund: Warum das passiert"
-    Das Rust-Crate `fuse3`, das XEarthLayer verwendet, kompiliert diese Limits als Konstanten:
+    Das von XEarthLayer genutzte Rust-Crate `fuse3` setzt standardmäßig 12 und 9:
 
     ```rust
     pub const DEFAULT_MAX_BACKGROUND: u16 = 12;
     pub const DEFAULT_CONGESTION_THRESHOLD: u16 = DEFAULT_MAX_BACKGROUND * 3 / 4; // = 9
     ```
 
-    Diese Werte entsprechen den Linux-Kernel-Standardwerten und sind die Bibliotheksdefaults. XEarthLayer setzt die Limits selbst über die `[fuse]`-Sektion, ein Crate-Patch ist daher nicht nötig.
+    Diese Werte entsprechen den Standardwerten des Linux-Kernels. XEarthLayer setzt die Limits selbst über die `[fuse]`-Sektion.
 
     AutoOrtho ([ProgrammingDinosaur-Fork](https://github.com/ProgrammingDinosaur/autoortho4xplane)) unterliegt denselben Kernel-Standardwerten. Es nutzt mfusepy, das sowohl libfuse2 als auch libfuse3 unterstützt. Beide libfuse-Versionen erlauben `max_background` als Mount-Option (`-o max_background=N`) oder programmatisch im `init()`-Callback — AutoOrtho nutzt jedoch keinen der beiden Wege und bleibt beim Kernel-Default von 12.
 
@@ -136,38 +136,38 @@ X-Plane lädt DSF-Kachel
 
 ### Cache-Architektur
 
-Beide Streaming-Tools verwenden einen mehrstufigen Cache, um redundante Downloads zu minimieren:
+AutoOrtho und XEarthLayer verwenden einen mehrstufigen Cache, um redundante Downloads zu minimieren:
 
 | Ebene | Medium | Verhalten |
 |-------|--------|-----------|
-| L1 — Memory | RAM | Häufig verwendete Tiles, LRU-Eviction bei konfiguriertem Limit |
+| L1 — Memory | RAM | Häufig verwendete Kacheln, LRU-Eviction bei konfiguriertem Limit |
 | L2 — Disk | SSD | Persistente Speicherung, automatische Eviction bei Erreichen des Größenlimits |
 | L3 — Network | Internet | Download vom Kartenanbieter bei Cache-Miss |
 
-Ein aufgewärmter Cache (gefüllt nach dem ersten Besuch einer Region) sorgt dafür, dass nachfolgende Flüge nahezu verzögerungsfrei laden — Tiles werden von SSD oder RAM geliefert, ohne Netzwerkanfragen.
+Ein aufgewärmter Cache (gefüllt nach dem ersten Besuch einer Region) sorgt dafür, dass nachfolgende Flüge nahezu verzögerungsfrei laden — Kacheln werden von SSD oder RAM geliefert, ohne Netzwerkanfragen.
 
 ### DDS-Kompression
 
 Das DDS-Format nutzt GPU-native Blockkompression:
 
 - **BC1 (DXT1)**: 4 Bit/Pixel, nur RGB. Standard-Kompression für Ortho-Texturen. 8:1 Kompressionsrate.
-- **BC3 (DXT5)**: 8 Bit/Pixel, RGBA mit Alphakanal. Für Texturen mit Transparenz (Wassergrenzen, Terrain-Übergänge). XEarthLayer erzeugt ausschließlich BC1.
+- **BC3 (DXT5)**: 8 Bit/Pixel, RGBA mit Alphakanal. AutoOrtho lässt sich in der Konfigurationsdatei darauf umstellen, Standard ist BC1. XEarthLayer erzeugt ausschließlich BC1.
 
-Beide Formate enthalten **Mipmaps** — progressiv halbierte Kopien derselben Textur (4096 → 2048 → 1024 → 512 → ...). X-Planes `LOAD_CENTER`-Mechanismus fordert nur das Mipmap-Level an, das zur Flugzeugentfernung passt. AutoOrtho nutzt dies aus, indem **nur die tatsächlich angeforderten Mipmap-Level** heruntergeladen und gespeichert werden — das reduziert sowohl Download-Volumen als auch Speicherverbrauch drastisch gegenüber vorgenerierten Ansätzen.
+Beide Formate enthalten **Mipmaps** — progressiv halbierte Kopien derselben Textur (4096 → 2048 → 1024 → 512 → ...). X-Planes `LOAD_CENTER`-Mechanismus fordert nur das Mipmap-Level an, das zur Flugzeugentfernung passt. AutoOrtho nutzt das: Für entfernte Texturen lädt es nur die groben Level, die volle Auflösung erst, wenn sie bald gebraucht wird. Das spart Downloads und Speicherplatz.
 
 ---
 
 ## Mehrwert unter Linux
 
-FUSE ist seit 2005 Teil des Linux-Kernels. Kein Drittanbieter-Treiber, keine Kernel-Erweiterung, keine Administrator-Rechte zum Mounten erforderlich — `/dev/fuse` ist universell auf allen Distributionen verfügbar. Der einzige Konfigurationsschritt: `user_allow_other` in `/etc/fuse.conf` auskommentieren.
+FUSE ist Teil des Linux-Kernels. Kein Drittanbieter-Treiber, keine Kernel-Erweiterung, keine Administrator-Rechte zum Mounten erforderlich — `/dev/fuse` ist universell auf allen Distributionen verfügbar. Nötig sind nur das Paket `fuse3` und für AutoOrtho die einkommentierte Zeile `user_allow_other` in `/etc/fuse.conf`.
 
-| Aspekt | Linux (FUSE) | Windows (WinFSP/Dokan) |
+| Aspekt | Linux (FUSE) | Windows (WinFsp/Dokan) |
 |--------|-------------|----------------------|
 | Kernel-Integration | Mainline-Kernel-Modul | Drittanbieter-Treiber, separate Installation |
-| Installation | Keine — bereits im Kernel | WinFSP- oder Dokan-Installer (Admin-Rechte erforderlich) |
+| Installation | Paket `fuse3`; das Modul ist im Kernel | WinFsp- oder Dokan-Installer (Admin-Rechte erforderlich) |
 | Antivirus-Interferenz | Keine | Windows Defender scannt FUSE-Mounts → I/O-Overhead |
 | Symlinks | Nativ, trivial | Erhöhte Rechte oder Developer Mode erforderlich |
-| Stabilität | Ausgereift, intensiv getestet | AutoOrtho-Dokumentation warnt vor „filesystem variations" und „intrusive malware detection" |
+| Stabilität | Ausgereift, intensiv getestet | Laut AutoOrtho-Dokumentation durch Dateisystem-Eigenheiten und Virenscanner langsamer und schwieriger |
 
 XEarthLayer ist eine direkte Konsequenz dieses Linux-Vorteils: Die Rust-Implementierung mit async Tokio-Runtime nutzt das `fuse3`-Crate für saubere, native FUSE-3-Integration — ohne die Abstraktionsschichten, die eine Windows-Portierung erfordern würde (eine solche gibt es nicht; macOS wird über macFUSE bedient). Zusammen mit X-Plane 12s nativem Vulkan-Renderer auf Linux läuft der gesamte Stack ohne Kompatibilitätsschichten.
 
@@ -175,21 +175,21 @@ XEarthLayer ist eine direkte Konsequenz dieses Linux-Vorteils: Die Rust-Implemen
 
 ## Wenn das Laden länger dauert
 
-Ortho-Streaming liefert Satellitenbilder in Echtzeit — doch manchmal erscheinen Tiles sichtbar verzögert oder unscharfe Texturen bleiben länger als erwartet bestehen. Die häufigsten Gründe:
+Ortho-Streaming liefert Satellitenbilder in Echtzeit — doch manchmal erscheinen Kacheln sichtbar verzögert oder unscharfe Texturen bleiben länger als erwartet bestehen. Die häufigsten Gründe:
 
 | Ursache | Erklärung | Abhilfe |
 |---------|-----------|---------|
-| Leerer Cache (Erstbesuch) | Für diese Region existieren keine gecachten Tiles. Jede Textur löst einen Netzwerk-Download aus. | Die Region einmal in Reiseflughöhe überfliegen, um den Cache aufzuwärmen. XEarthLayer unterstützt `--airport`-Vorwärmung. |
+| Leerer Cache (Erstbesuch) | Für diese Region existieren keine gecachten Kacheln. Jede Textur löst einen Netzwerk-Download aus. | Die Region einmal in Reiseflughöhe überfliegen, um den Cache aufzuwärmen. XEarthLayer unterstützt `--airport`-Vorwärmung. |
 | Langsames oder überlastetes Netzwerk | Kartenserver antworten langsam oder die lokale Bandbreite reicht nicht aus. | Verbindungsgeschwindigkeit prüfen. Ggf. Kartenanbieter wechseln. |
-| Einstellungen geändert | Änderungen am Zoom-Level oder Kartenanbieter machen bestehende Cache-Einträge ungültig. | Nach Einstellungsänderungen mit langsameren Ladezeiten rechnen, bis sich der Cache neu füllt. |
-| Rate Limiting (HTTP 429) | Kartenanbieter drosseln Clients, die in kurzer Zeit zu viele Anfragen senden. | Auf einen anderen Kartenanbieter wechseln oder VPN nutzen. AutoOrtho protokolliert dies als `HTTP 429: Too Many Requests`. |
-| Hoher Zoom-Level | Höherer Zoom bedeutet exponentiell mehr Tiles pro Fläche. ZL18 benötigt 4× mehr Tiles als ZL17. | Maximalen Zoom-Level reduzieren, wenn das Laden nicht mitkommt. |
-| CPU-Konkurrenz | DDS-Kompression konkurriert mit X-Plane um CPU-Zeit, was beides verlangsamt. | Worker-Threads begrenzen (XEarthLayer: `generation.threads` und `prefetch.capacity_share`, AutoOrtho: Konfiguration). Siehe [XEarthLayer CPU-Tuning](xearthlayer.md#cpu-tuning). |
-| Schneller Tiefflug | Niedrige Höhe + hohe Geschwindigkeit erfordern mehr Tiles pro Sekunde als Reiseflug in großer Höhe. | Erwartetes Verhalten — der Cache füllt sich im Flug. Prefetching hilft (besonders XEarthLayers geschwindigkeitsskaliertes adaptives Prefetch). |
-| FUSE-Congestion | Der FUSE-Treiber begrenzt gleichzeitige Hintergrund-Anfragen standardmäßig auf 12. An DSF-Grenzen erreichen parallele Kachelanfragen diese Obergrenze — weitere Lesezugriffe blockieren. | `max_background` anheben (XEarthLayer: `[fuse]`-Sektion; sonst FUSE-Userspace-Bibliothek patchen) — siehe [FUSE-Congestion-Engpass](#fuse-congestion-engpass). |
+| Einstellungen geändert | Eine neue Zoomstufe oder ein neuer Kartenanbieter erfordert neue Downloads. XEarthLayer führt je Anbieter einen Cache und nutzt ihn beim Zurückwechseln wieder. | Nach Einstellungsänderungen mit langsameren Ladezeiten rechnen, bis sich der Cache neu füllt. |
+| Rate Limiting (HTTP 429) | Kartenanbieter drosseln Clients, die in kurzer Zeit zu viele Anfragen senden. | AutoOrtho drosselt und wiederholt selbst. Bleibt der Fehler, auf einen anderen Kartenanbieter wechseln oder VPN nutzen. |
+| Hohe Zoomstufe | Höherer Zoom bedeutet exponentiell mehr Kacheln pro Fläche. ZL18 benötigt 4× mehr Kacheln als ZL17. | Maximale Zoomstufe reduzieren, wenn das Laden nicht mitkommt. |
+| CPU-Konkurrenz | DDS-Kompression konkurriert mit X-Plane um CPU-Zeit, was beides verlangsamt. | CPU-Nutzung begrenzen (XEarthLayer: `prefetch.capacity_share`, AutoOrtho: CPU-Kerne unter **Settings → Limits**). Siehe [XEarthLayer CPU-Tuning](xearthlayer.md#cpu-tuning). |
+| Schneller Tiefflug | Niedrige Höhe + hohe Geschwindigkeit erfordern mehr Kacheln pro Sekunde als Reiseflug in großer Höhe. | Erwartetes Verhalten — der Cache füllt sich im Flug. Prefetching hilft (besonders XEarthLayers geschwindigkeitsskaliertes adaptives Prefetch). |
+| FUSE-Congestion | Der FUSE-Treiber begrenzt gleichzeitige Hintergrund-Anfragen standardmäßig auf 12. An DSF-Grenzen erreichen parallele Kachelanfragen diese Obergrenze — weitere Lesezugriffe blockieren. | `max_background` anheben (XEarthLayer: `[fuse]`-Sektion; AutoOrtho setzt den Wert nicht) — siehe [FUSE-Congestion-Engpass](#fuse-congestion-engpass). |
 
 !!! tip "Der Cache ist der beste Verbündete"
-    Nach dem ersten Besuch einer Region laden nachfolgende Flüge nahezu vollständig aus dem Disk- oder Memory-Cache. Das anfängliche „langsame" Erlebnis ist ein einmaliger Aufwand pro Region und Zoom-Level.
+    Nach dem ersten Besuch einer Region laden nachfolgende Flüge nahezu vollständig aus dem Disk- oder Memory-Cache. Das anfängliche „langsame" Erlebnis ist ein einmaliger Aufwand pro Region und Zoomstufe.
 
 ---
 
@@ -197,10 +197,8 @@ Ortho-Streaming liefert Satellitenbilder in Echtzeit — doch manchmal erscheine
 
 | Thema | Seite | Schwerpunkt |
 |-------|-------|-------------|
-| AutoOrtho | [AutoOrtho](autoortho.md) | Streaming-Konfiguration, Fork-Features, Ortho4XP-Vergleich |
-| XPME | [XPME](xpme.md) | Closed-Source-Freemium-Alternative mit eigenen Basispaketen |
-| XEarthLayer | [XEarthLayer](xearthlayer.md) | Rust-basiertes Streaming mit adaptivem Prefetch und CPU-Tuning |
-| Statisch + Streaming | [Statisch + Streaming](static_plus_streaming.md) | Kombination lokaler Ortho4XP-Tiles mit Streaming |
+| Ortho-Streaming | [Ortho-Streaming unter Linux](index.md) | Die Ortho-Streamer für Linux |
+| Statisch + Streaming | [Statisch + Streaming](static_plus_streaming.md) | Kombination lokaler Ortho4XP-Kacheln mit Streaming |
 | Ortho4XP | [Pakete für Ortho-Streaming bauen](../orthophotography/ortho4xp.md#pakete-fur-ortho-streaming-bauen) | Mesh-only-DSF/TER-Pakete für einen Streaming-Layer bauen |
 | Szenerie-Komponenten | [Wie X-Plane die Welt aufbaut](../aufbau_quellen/scenery_components.md) | scenery_packs.ini-Ladereihenfolge und Schicht-Interaktion |
 | Dateisystem | [Dateisystem](../../linux/optimizations/filesystem.md) | I/O-Optimierung für SSD-Cache-Performance |
@@ -213,5 +211,5 @@ Ortho-Streaming liefert Satellitenbilder in Echtzeit — doch manchmal erscheine
 - [Terrain Type (.ter) File Format](https://developer.x-plane.com/article/terrain-type-ter-file-format-specification/) — Laminar Research Developer Documentation
 - [Three Things You Need for Fast Orthophotos](https://developer.x-plane.com/2011/03/three-things-you-need-for-fast-orthophotos/) — Laminar Research Developer Blog
 - [FUSE — Linux Kernel Documentation](https://www.kernel.org/doc/html/next/filesystems/fuse/fuse.html) — Kernel.org
-- [AutoOrtho Technical Details](https://kubilus1.github.io/autoortho/latest/details/) — AutoOrtho Project Documentation
+- [AutoOrtho Technical Details](https://programmingdinosaur.github.io/autoortho4xplane/details/) — AutoOrtho Project Documentation
 - [XEarthLayer Repository](https://github.com/samsoir/xearthlayer) — GitHub

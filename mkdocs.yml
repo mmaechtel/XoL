@@ -149,17 +149,19 @@ plugins:
                     - de/scenery/orthophotography/index.md
                     - Konzepte & Methoden: de/scenery/orthophotography/orthophotography_intro.md
                     - Ortho4XP: de/scenery/orthophotography/ortho4xp.md
+                    - ORTHO4XP V4 (Ypsos): de/scenery/orthophotography/ortho4xp_ypsos.md
+                    - XPTerrainBuilder: de/scenery/orthophotography/xpterrainbuilder.md
                 - Ortho Streaming:
                     - de/scenery/ortho_streaming/index.md
                     - Funktionsweise: de/scenery/ortho_streaming/how_streaming_works.md
                     - AutoOrtho: de/scenery/ortho_streaming/autoortho.md
                     - XEarthLayer: de/scenery/ortho_streaming/xearthlayer.md
                     - XPME: de/scenery/ortho_streaming/xpme.md
+                    - OrthoStudio XP: de/scenery/ortho_streaming/orthostudio_xp.md
                     - Statisch + Streaming: de/scenery/ortho_streaming/static_plus_streaming.md
                 - Autogen:
                     - de/scenery/autogen/index.md
-                    - XPNetwork Europa: de/scenery/autogen/xpnetwork_europa.md
-                    - Smoke & Steam: de/scenery/autogen/smoke_steam_simheaven.md
+                    - SimHeaven X-World: de/scenery/autogen/simheaven_xworld.md
                     - OSM Offshore Oil Rigs: de/scenery/autogen/osm_offshore_oil_rigs.md
             - Addons:
                 - de/addon/index.md
@@ -216,9 +218,10 @@ plugins:
                     - openSAM: de/addon/traffic/opensam.md
                     - AutoGate: de/addon/traffic/autogate.md
                     - Follow the Greens: de/addon/traffic/followthegreens.md
-                    - XPAIS Marine Traffic: de/addon/traffic/xpais_marine_traffic.md
+                    - XPAIS-Traffic: de/addon/traffic/xpais_traffic.md
                 - Werkzeuge:
                     - de/addon/tools/index.md
+                    - Bird World: de/addon/tools/bird_world.md
                     - BLU-fx: de/addon/tools/blu_fx.md
                     - DataRefTool: de/addon/tools/datareftool.md
                     - Little XpConnect: de/addon/tools/littlexpconnect.md
@@ -325,17 +328,19 @@ plugins:
                     - en/scenery/orthophotography/index.md
                     - Concepts & Methods: en/scenery/orthophotography/orthophotography_intro.md
                     - Ortho4XP: en/scenery/orthophotography/ortho4xp.md
+                    - ORTHO4XP V4 (Ypsos): en/scenery/orthophotography/ortho4xp_ypsos.md
+                    - XPTerrainBuilder: en/scenery/orthophotography/xpterrainbuilder.md
                 - Ortho Streaming:
                     - en/scenery/ortho_streaming/index.md
                     - How It Works: en/scenery/ortho_streaming/how_streaming_works.md
                     - AutoOrtho: en/scenery/ortho_streaming/autoortho.md
                     - XEarthLayer: en/scenery/ortho_streaming/xearthlayer.md
                     - XPME: en/scenery/ortho_streaming/xpme.md
+                    - OrthoStudio XP: en/scenery/ortho_streaming/orthostudio_xp.md
                     - Static + Streaming: en/scenery/ortho_streaming/static_plus_streaming.md
                 - Autogen:
                     - en/scenery/autogen/index.md
-                    - XPNetwork Europa: en/scenery/autogen/xpnetwork_europa.md
-                    - Smoke & Steam: en/scenery/autogen/smoke_steam_simheaven.md
+                    - SimHeaven X-World: en/scenery/autogen/simheaven_xworld.md
                     - OSM Offshore Oil Rigs: en/scenery/autogen/osm_offshore_oil_rigs.md
             - Addons:
                 - en/addon/index.md
@@ -392,9 +397,10 @@ plugins:
                     - openSAM: en/addon/traffic/opensam.md
                     - AutoGate: en/addon/traffic/autogate.md
                     - Follow the Greens: en/addon/traffic/followthegreens.md
-                    - XPAIS Marine Traffic: en/addon/traffic/xpais_marine_traffic.md
+                    - XPAIS-Traffic: en/addon/traffic/xpais_traffic.md
                 - Tools:
                     - en/addon/tools/index.md
+                    - Bird World: en/addon/tools/bird_world.md
                     - BLU-fx: en/addon/tools/blu_fx.md
                     - DataRefTool: en/addon/tools/datareftool.md
                     - Little XpConnect: en/addon/tools/littlexpconnect.md

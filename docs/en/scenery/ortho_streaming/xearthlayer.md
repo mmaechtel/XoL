@@ -3,7 +3,7 @@ description: "XEarthLayer — Rust-based ortho streaming for X-Plane 12 on Linux
 ---
 # XEarthLayer
 
-**XEarthLayer** is a Rust-based alternative to [AutoOrtho](../../glossary.md#autoortho) for streaming [orthophoto](../../glossary.md#orthophotos) textures in X-Plane 12. The project is architecturally influenced by AutoOrtho but relies on a high-performance Rust implementation with built-in GPU-accelerated encoding, adaptive prefetching, generated night lighting, and a three-tier cache system.
+**XEarthLayer** streams [orthophoto](../../glossary.md#orthophotos) textures into X-Plane 12. It is written in Rust, encodes textures on the CPU or GPU, loads imagery ahead of the aircraft, and generates its own night lighting.
 
 !!! note "Active Development"
     XEarthLayer is a young project under active development. Current versions run stably, but feature scope may change between releases.
@@ -22,7 +22,7 @@ XEarthLayer offers three backends for DDS texture compression, selectable via `c
 | **GPU** | GPU-accelerated encoding via wgpu/WGSL compute shaders (select at runtime via `texture.compressor = gpu`) |
 | **Software** | Pure-Rust fallback, no external dependencies |
 
-The GPU backend offloads BC1 compression to the graphics card via compute shaders, freeing CPU cores for X-Plane. It pays off on systems with both an integrated and a discrete GPU — for example an AMD Radeon iGPU on a Ryzen processor alongside a dedicated NVIDIA card — where the integrated GPU handles DDS encoding while the discrete GPU runs X-Plane. On a single-GPU system, GPU encoding competes with the simulator for the same card; XEarthLayer then logs a warning, and the setup wizard keeps ISPC. If the GPU fails or hangs during a flight, the CPU encoder takes over for the rest of the session. The adapter is chosen via `gpu_device` in the `[texture]` section of `config.ini`:
+The GPU backend offloads BC1 compression to the graphics card via compute shaders, freeing CPU cores for X-Plane. It pays off on systems with both an integrated and a discrete GPU — for example an AMD Radeon iGPU on a Ryzen processor alongside a dedicated NVIDIA card — where the integrated GPU handles DDS encoding while the discrete GPU runs X-Plane. On a single-GPU system, GPU encoding competes with the simulator for the same card; XEarthLayer then logs a warning, and the setup wizard keeps ISPC. If GPU encoding fails for three tiles in a row, the CPU encoder takes over for the rest of the session. The adapter is chosen via `gpu_device` in the `[texture]` section of `config.ini`:
 
 | Value | Effect |
 |---|---|
@@ -30,7 +30,7 @@ The GPU backend offloads BC1 compression to the graphics card via compute shader
 | `discrete` | Use the discrete GPU |
 | *name substring* | Match by adapter name (e.g. `Radeon`, `RTX 5090`) |
 
-Run `xearthlayer diagnostics` to list all available GPU adapters (only Vulkan adapters are listed on Linux; hosts with nothing but OpenGL fall back to ISPC).
+If the system has only a discrete GPU, the GPU backend needs `gpu_device = discrete`. Run `xearthlayer diagnostics` to list all available GPU adapters (only Vulkan adapters are listed on Linux). If no adapter matches `gpu_device`, XEarthLayer does not start with `compressor = gpu`.
 
 ### Three-Tier Cache
 
@@ -40,15 +40,15 @@ XEarthLayer uses a three-tier cache hierarchy:
 - **DDS disk cache**: Encoded DDS tiles persist to disk and are the actual retention layer, avoiding re-encoding on revisits. Budget split configurable via `cache.dds_disk_ratio` (default 60:40 DDS to chunks; with night lighting enabled, applied to the 95% left after its 5% share)
 - **Chunk disk cache**: Raw downloaded imagery chunks
 
-When the configured cache size is reached, older tiles are automatically removed to make room for new ones. The setup wizard sizes the disk cache dynamically (default 25% of free space, floored to 10 GB) and derives the memory-cache budget from available RAM. The cache lives in `~/.cache/xearthlayer/` by default; a fast NVMe or SSD that is not the system volume is recommended via `cache.directory`. Tiles with failed chunk downloads are served to X-Plane but not cached. Imagery is cached separately per map source, so switching providers never mixes imagery from different sources. `xearthlayer cache clear` deletes only the cache, not packages or configuration.
+When the configured cache size is reached, older tiles are automatically removed to make room for new ones. The setup wizard sizes the disk cache dynamically (default 25% of free space, at least 10 GB) and derives the memory-cache budget from available RAM. The cache lives in `~/.cache/xearthlayer/` by default; a fast NVMe or SSD that is not the system volume is recommended via `cache.directory`. Tiles with failed chunk downloads are served to X-Plane but not cached. Imagery is cached separately per map source, so switching providers never mixes imagery from different sources. `xearthlayer cache clear` deletes only the cache, not packages or configuration.
 
 ### Adaptive Prefetch
 
-XEarthLayer's **adaptive prefetching** queues scenery ahead of the aircraft before X-Plane requests it. The prefetch area moves with the aircraft. On the ground it is a square of `box_extent` centred on the aircraft; in cruise it grows with ground speed up to `box_extent` and shifts in the direction of travel. Prefetch runs in **its own lane** and yields to X-Plane's tile requests, so it never delays them; it also pauses during scenery loading, replay, or when telemetry stops. Prefetch is on by default; `prefetch.enabled = false` or `xearthlayer run --no-prefetch` switches it off.
+XEarthLayer's **adaptive prefetching** queues scenery ahead of the aircraft before X-Plane requests it. The prefetch area moves with the aircraft. On the ground it is a square of `box_extent` centered on the aircraft; in cruise it grows with ground speed up to `box_extent` and shifts in the direction of travel. Prefetch runs in **its own lane** and yields to X-Plane's tile requests, so it never delays them; it also pauses during scenery loading, replay, or when telemetry stops. Prefetch is on by default; `prefetch.enabled = false` or `xearthlayer run --no-prefetch` switches it off.
 
 ### Night Lighting
 
-The regional packages carry night recipes, from which XEarthLayer generates the lit textures (`*_LIT.dds`) X-Plane requests at night — so cities on ortho scenery stay lit even where X-Plane's autogen lights do not reach. The textures are built from the lit art of the local X-Plane installation and NASA VIIRS night-light data; the lit layer switches off close to the aircraft, where X-Plane's own 3D lights take over. Along motorways and main roads XEarthLayer places chains of street lights; it reads the road layout from the road overlays and airport packages X-Plane loads (in `scenery_packs.ini` order, X-World Pro included). The roads of the Global Scenery are not used, so an area without a road overlay has no street lights. Night lighting is enabled by default (`night.enabled`) and takes 5% of the disk cache.
+The regional packages carry night recipes, from which XEarthLayer generates the lit textures (`*_LIT.dds`) X-Plane requests at night — so cities on ortho scenery stay lit even where X-Plane's autogen lights do not reach. The textures are built from the lit art of the local X-Plane installation and NASA VIIRS night-light data; the lit layer switches off close to the aircraft, where X-Plane's own 3D lights take over. Along highways and main roads XEarthLayer places chains of street lights; it reads the road layout from the road overlays and airport packages X-Plane loads (in `scenery_packs.ini` order, [X-World Pro](../autogen/simheaven_xworld.md#x-world-pro) included). The roads of the Global Scenery are not used, so an area without a road overlay has no street lights. Night lighting is enabled by default (`night.enabled`) and takes 5% of the disk cache.
 
 ## Map Sources
 
@@ -58,27 +58,25 @@ XEarthLayer supports the following map providers (selected via `provider.type` o
 - Google via GO2 (public tile servers, no API key)
 - Google Maps API (paid API key)
 - Apple Maps
-- ArcGIS
-- MapBox (access token required)
+- Esri/ArcGIS
+- Mapbox (access token required)
 - USGS (US only)
 
 ## System Requirements
 
 | Requirement | Recommendation |
 |---|---|
-| Operating system | Linux x86_64 with FUSE (prebuilt binaries: glibc 2.34 or newer); macOS on Apple Silicon with macFUSE |
-| Simulator | X-Plane 12 |
+| Operating system | Linux x86_64 with FUSE (prebuilt binaries: glibc 2.34 or newer); macOS on Apple Silicon with macFUSE; no Windows build |
+| Simulator | X-Plane 12.4.0 or later (required for prefetch) |
+| CPU and RAM | 8 cores and 16 GB minimum, 12 cores and 32 GB recommended |
 | GPU | 8 GB VRAM minimum, 16+ GB recommended (for X-Plane rendering) |
-| Internet connection | ≥ 800 Mbps recommended |
+| Internet connection | 300 Mbit/s minimum, 500 Mbit/s recommended |
 | Storage | SSD/NVMe for disk cache |
 | Build environment | Rust via rustup and FUSE 3 headers (only when building from source) |
 
-!!! note "Platforms"
-    XEarthLayer runs on Linux and on macOS (Apple Silicon). There is no Windows build.
-
 ## Installation
 
-Release builds are available on the [GitHub Releases page](https://github.com/samsoir/xearthlayer/releases) as `.deb` (Debian/Ubuntu), `.rpm` (Fedora 44 or newer), and `x86_64-linux.tar.gz` tarball; Arch users build from the AUR. Pre-releases ship for Linux as a tarball only.
+Release builds are available on the [GitHub Releases page](https://github.com/samsoir/xearthlayer/releases) as a `.deb` (Debian/Ubuntu), an `.rpm` (Fedora 44 or newer), and an `x86_64-linux.tar.gz` tarball. On Arch, unpack `aur-package.zip` from the release and build it with `makepkg -si`. Pre-releases ship for Linux as a tarball only.
 
 ```bash
 # Run in the download directory. Debian/Ubuntu: install the .deb from the releases page
@@ -102,22 +100,13 @@ cd xearthlayer
 make install                    # Builds and installs to ~/.local/bin (GPU backend included)
 ```
 
-!!! warning "Switching from the previous package generation"
-    The current library is a rebuilt world under new region codes. Old and new packages overlap and must not be installed side by side. All old packages have to be removed **before** installing new ones — also before the setup wizard offers the package manager. After updating the program, run:
-
-    ```bash
-    xearthlayer config upgrade
-    xearthlayer packages remove --all --force
-    xearthlayer packages remove --all --type overlay --force
-    ```
-
 Then run the setup wizard:
 
 ```bash
 xearthlayer setup
 ```
 
-The setup wizard walks through the X-Plane [Custom Scenery](../../glossary.md#custom-scenery) folder, the package location, the imagery provider, the network connection level (`network.connections`), cache sizing, and the encoding backend (including GPU adapter selection), detects SimHeaven X-World Pro, and finally offers to open the package manager.
+The setup wizard walks through the X-Plane [Custom Scenery](../../glossary.md#custom-scenery) folder, the package location, the imagery provider, the network connection level (`network.connections`), cache sizing, and the encoding backend (including GPU adapter selection). It also detects SimHeaven X-World Pro and offers to open the package manager at the end.
 
 XEarthLayer follows the XDG conventions:
 
@@ -128,7 +117,7 @@ XEarthLayer follows the XDG conventions:
 | Packages | `~/.local/share/xearthlayer/packages` |
 | Logs | `~/.local/state/xearthlayer/` |
 
-Temporary package downloads go to `~/.cache/xearthlayer/tmp` (not the system `/tmp`, which is often RAM-backed). Installations still using the older `~/.xearthlayer` layout are migrated automatically on first start: only `config.ini` is copied, while packages and cache stay in place and their old paths are written into the new configuration. `xearthlayer migrate` reviews the locations afterwards.
+Temporary package downloads go to `~/.cache/xearthlayer/tmp` (not the system `/tmp`, which is often RAM-backed).
 
 ## Usage
 
@@ -142,13 +131,13 @@ xearthlayer
 xearthlayer run --airport KJFK
 ```
 
-Aircraft position, heading, and speed come automatically from the **X-Plane Web API** (port 8086) — no configuration in X-Plane is needed as long as the Web API is not disabled. A non-default port is set via `prefetch.web_api_port`. Without the Web API, XEarthLayer infers the position from FUSE access patterns.
+Aircraft position, heading, and speed come automatically from the **X-Plane Web API** (port 8086) — no configuration in X-Plane is needed as long as the Web API is not disabled. A non-default port is set via `prefetch.web_api_port`. Without the Web API, imagery still loads on request, but nothing is prefetched.
 
 XEarthLayer should only be stopped after X-Plane has exited — with `q` on the dashboard, or Ctrl+C. Terminating XEarthLayer while X-Plane is running crashes the simulator.
 
 ## Regional Packages
 
-XEarthLayer requires separate **[DSF](../../glossary.md#dsf-distribution-scenery-format)/TER packages** (Distribution Scenery Format / Terrain) that contain the [mesh](../../glossary.md#mesh) data and terrain definitions for the respective regions. The library covers the world in 17 regions (about 161 GB in total, Antarctica not yet available). The packages are built at [ZL](../../glossary.md#zl-zoom-level)16, with ZL17 within a 1 km radius of every ICAO airport. The interactive **package manager** handles installing, updating, and removing in the terminal:
+XEarthLayer requires separate **[DSF](../../glossary.md#dsf-distribution-scenery-format)/TER packages** (Distribution Scenery Format / Terrain) that contain the [mesh](../../glossary.md#mesh) data and terrain definitions for the respective regions. The library covers the world in 17 regions (about 161 GB in total, Antarctica not yet available). The packages are built at [ZL](../../glossary.md#zl-zoom-level)16, with ZL17 within a 1 km radius of every ICAO airport. They include X-Plane 12's season data; the satellite imagery itself stays the same all year. The interactive **package manager** handles installing, updating, and removing in the terminal:
 
 ```bash
 # Open the package manager (Local, Library, Progress, Settings tabs)
@@ -167,6 +156,37 @@ Users of SimHeaven X-World Pro set `packages.xworld_pro = true`: XEarthLayer the
 
 The packages are sourced from the [XEarthLayer Regional Scenery Repository](https://github.com/samsoir/xearthlayer-regional-scenery) and are generated with OXO (Ortho4 XEarthLayer Orchestrator), an Ortho4XP-based build pipeline.
 
+## Your Own Ortho4XP Tiles
+
+Finished Ortho4XP tiles including their imagery go into XEarthLayer's patches directory, one folder per patch:
+
+```
+~/.local/share/xearthlayer/patches/<name>/
+├── Earth nav data/
+├── terrain/
+└── textures/
+```
+
+- XEarthLayer delivers the tiles unchanged. The DDS files should be complete, as missing ones are only streamed on request, without prefetch.
+- No separate `scenery_packs.ini` entry is needed, the tiles run through `zzXEL_ortho`. For a 1° tile with its own DSF, the patch takes priority over the regional package.
+- Overlays are not taken from the patch. Ortho4XP overlays go into Custom Scenery as usual.
+- At least one XEarthLayer ortho package must be installed, otherwise `xearthlayer run` does not start.
+
+### Your Own Mesh with Streamed Imagery
+
+To have XEarthLayer stream the imagery onto your own mesh, turn the Ortho4XP tiles into a package. The mesh can be built from [Sonny's LiDAR elevation data](../orthophotography/ortho4xp.md#lidar-data-integration), for example. This requires `xearthlayer-publish`, a separate download on the [release page](https://github.com/samsoir/xearthlayer/releases):
+
+```bash
+mkdir my-packages && cd my-packages
+xearthlayer-publish init
+xearthlayer-publish add --source /path/to/Ortho4XP/Tiles --region a-alps
+cp -r v1/packages/zzXEL_a-alps_ortho ~/.local/share/xearthlayer/packages/
+```
+
+DDS files are left out of the package, so the tiles can be built [without imagery](../orthophotography/ortho4xp.md#building-packages-for-ortho-streaming). The region code (here `a-alps`) can be chosen freely. Where packages overlap, the one that comes first alphabetically wins, so the code should sort before that of the regional package, such as `eu-west`.
+
+The zoom level comes from the texture names in the tiles, the imagery from the map source set in XEarthLayer. XEarthLayer's night lighting is missing in such a package, because Ortho4XP tiles do not contain the data for it.
+
 ## Network
 
 The `network.connections` setting in the `[network]` section of `config.ini` sets how many connections XEarthLayer opens for scenery, prefetch, and package downloads:
@@ -179,48 +199,28 @@ The `network.connections` setting in the `[network]` section of `config.ini` set
 
 ## CPU Tuning
 
-Even with the efficient ISPC backend, DDS compression remains CPU-intensive. XEarthLayer derives its internal concurrency (download, encoding, and disk I/O pools) from the number of logical cores; these pool sizes are not configurable. Older keys such as `cpu_concurrent` or `max_concurrent_jobs` in the `[executor]` section have no effect and are removed by `xearthlayer config upgrade`.
+DDS compression is CPU-intensive, even with the ISPC backend. XEarthLayer derives its internal concurrency (download, encoding, and disk I/O pools) from the number of logical cores; these pool sizes are not configurable.
 
-!!! tip "GPU Encoding as Alternative"
+!!! tip "GPU Encoding as an Alternative"
     For systems with a second GPU, see [DDS Compression Backends](#dds-compression-backends).
 
 ### The Problem
 
-X-Plane is heavily main-thread bound. When XEarthLayer saturates all cores, this leads to:
+X-Plane depends heavily on a single main thread. When XEarthLayer saturates all cores, several things happen:
 
 - **Thread oversubscription**: More active threads than available cores force constant context switches
 - **Hyperthreading limitation**: Threads on the same physical core share execution units, so additional logical CPUs do not add the throughput of additional physical cores
 - **X-Plane stuttering**: Frame time increases because the X-Plane main thread competes for CPU time
 
-### Relevant Settings
+### Relevant Setting
 
-Two settings in `~/.config/xearthlayer/config.ini` control how much CPU XEarthLayer takes:
+Only the CPU load of prefetching can be adjusted, in `~/.config/xearthlayer/config.ini`:
 
 | Setting | Section | Default | Function |
 |---|---|---|---|
-| `threads` | `[generation]` | Half the CPU cores | Worker threads for tile generation |
 | `capacity_share` | `[prefetch]` | `0.35` (0.05–0.50) | Prefetch capacity as a fraction of the capacity on-demand requests get |
 
-**Rule of thumb**: When running X-Plane in parallel, `threads` should not exceed half the *physical* cores. If prefetch costs frame rate, `capacity_share` is lowered — prefetch no longer competes with X-Plane's tile requests, but it still competes with the simulator for CPU time.
-
----
-
-## Comparison with AutoOrtho
-
-| Dimension | XEarthLayer | AutoOrtho (ProgrammingDinosaur Fork) |
-|---|---|---|
-| Programming language | Rust (+ optional GPU compute shaders) | Python + native C pipeline |
-| DDS compression | ISPC SIMD (default) or GPU-accelerated | C-based with dedicated decode pool |
-| Prefetch strategy | Speed-scaled box ahead of the aircraft, separate prefetch lane | Position-based, optionally along the SimBrief route |
-| Cache eviction | Automatic (older tiles removed) | Automatic (older tiles removed) |
-| X-Plane 12 features | Regional mesh and terrain packages (generated with OXO), plus generated night lighting | Yes (seasons built-in) |
-| Platform | Linux, macOS (Apple Silicon) | Windows, Linux, macOS (Apple Silicon) |
-| Simulator | X-Plane 12 (X-Plane 11 untested) | X-Plane 11.50+ and 12 |
-| Installation | `.deb`/`.rpm`/tarball, AUR, or from source | Binary installer or Python |
-| Regional packages | Integrated package manager (TUI and CLI) | Integrated overlay downloads |
-| GUI | CLI with live dashboard and package manager TUI | GUI with configuration panels |
-
-XEarthLayer is aimed at Linux users seeking maximum streaming performance through GPU offloading, a prefetch lane that never blocks X-Plane, and generated night lighting. AutoOrtho offers broader platform support including Windows and an easier GUI-based setup.
+If prefetching lowers your frame rate, reduce `capacity_share`.
 
 ---
 
@@ -228,8 +228,7 @@ XEarthLayer is aimed at Linux users seeking maximum streaming performance throug
 
 | Topic | Page | Focus |
 |---|---|---|
-| XPME | [XPME](xpme.md) | Closed-source freemium alternative, paid high-resolution tier |
-| AutoOrtho | [AutoOrtho](autoortho.md) | Alternative streaming solution with wider platform support |
+| Ortho Streaming | [Ortho Streaming on Linux](index.md) | Overview of the streamers |
 | Ortho4XP | [Ortho4XP](../orthophotography/ortho4xp.md#building-packages-for-ortho-streaming) | Building the mesh-only DSF/TER packages this layer draws on |
 | Static + Streaming | [Static + Streaming](static_plus_streaming.md) | Combining local tiles with streaming |
 | Scenery Components | [How X-Plane Builds the World](../aufbau_quellen/scenery_components.md) | scenery_packs.ini load order |

@@ -5,15 +5,19 @@ description: "The Durantula Wing Enhancement MOD reworks flaps, flap-track fairi
 
 The Durantula Wing Enhancement MOD reworks parts of the ToLiss wing on the A319, A320 and A321: new flap and flap-track-fairing geometry, and a wingflex built on [X-Plane](../../../glossary.md#x-plane)'s own wing deflection instead of the animation ToLiss ships. Both parts are independent and can be installed separately or together.
 
+!!! warning "Download no longer available"
+
+    Since ToLiss changed its [mod rules](<https://forums.x-plane.org/forums/topic/355298-toliss-community-mods-rules-updated-december-9-2026/>) in December 2026, the wing itself is no longer available for download — only the installer is.
+
 ## Background
 
 - **Mod developer:** Durantula2405 (3D modelling and animation: Giorgi_Z4)
 - **Installer developer:** iy4vet
-- **Mod download:** [forums.x-plane.org](https://forums.x-plane.org/files/file/88518-toliss-a319-a320-and-a321-wing-enhancement-mod/)
+- **Mod download:** No longer available
 - **Installer:** [github.com/iy4vet](https://github.com/iy4vet/xplane-toliss-durantula-installer)
 - **Platforms:** The mod itself is OBJ and texture data and platform-independent; the installer ships native binaries for Linux, macOS and Windows
 - **Compatibility:** X-Plane 12, ToLiss A319, A320 and A321
-- **License:** Mod as a free forum download, installer under GPL-3.0
+- **License:** Mod was a free forum download, installer under GPL-3.0
 
 The mod is purely visual — it changes geometry, textures and animations, not the aircraft's systems.
 
@@ -31,11 +35,11 @@ Flaps and flap-track fairings sit where the eye goes during approach and after l
 
 ## Installation
 
-**Download:** [forums.x-plane.org](https://forums.x-plane.org/files/file/88518-toliss-a319-a320-and-a321-wing-enhancement-mod/) · **Installer:** [GitHub Releases](https://github.com/iy4vet/xplane-toliss-durantula-installer/releases)
+**Installer:** [GitHub Releases](https://github.com/iy4vet/xplane-toliss-durantula-installer/releases)
 
 Installing the mod by hand means editing OBJ files in a text editor and the `.acf` in Plane Maker. The installer automates every one of those edits:
 
-1. Unpack the mod download — it produces folders named `Durantula_ToLiss_New_Flaps_*`, `Durantula_ToLiss_Wingflex_*` and a manual.
+1. Unpack the previously downloaded mod archive — it produces folders named `Durantula_ToLiss_New_Flaps_*`, `Durantula_ToLiss_Wingflex_*` and a manual.
 2. Put those folders **and** the installer into the aircraft folder, next to the `.acf` file. Nothing is copied by hand; the installer pulls the OBJs and textures out of the mod folders itself. `--mod-dir` points it at another location.
 3. Run the installer from that folder. It asks for the aircraft, the parts to install and — on an A319 or A320 carrying both engine families — which flap mesh to use.
 
@@ -45,9 +49,7 @@ The engine family is read from the `.acf` automatically. Every edit matches on g
 
     Native Linux binaries are available (`install-durantula-linux-x64`, also ARM64). Make the binary executable with `chmod +x` and run it from the aircraft folder, or run `install_durantula.py` directly with Python 3.10+ — no external dependencies. Both accept `--aircraft`, `--parts`, `--flaps-engine`, `--textures`, `--mod-dir` and `--aircraft-dir` for a fully non-interactive install, which is worth setting up because the mod has to be reinstalled regularly.
 
-!!! warning "A ToLiss update removes the mod"
-
-    An update via SkunkCraftsUpdater restores the stock files, so the installer has to be re-run after every one. Repeated runs are harmless — the installer detects work already done and neither duplicates objects nor over-deletes geometry. The `*.durantula.bak` backups allow a rollback at any time; the suffix is mod-specific, so it never collides with another mod's or SkunkCrafts' own `.bak` files. There is no uninstall option — restoring those backups is the way back.
+**A ToLiss update removes the mod.** A ToLiss update restores the stock files, so the installer has to be re-run after every one. Repeated runs are harmless — the installer detects work already done and neither duplicates objects nor over-deletes geometry. The `*.durantula.bak` backups allow a rollback at any time; the suffix is mod-specific, so it never collides with another mod's or SkunkCrafts' own `.bak` files. There is no uninstall option — restoring those backups is the way back.
 
 !!! warning "RealWings and the Durantula mod overlap"
 
@@ -61,5 +63,5 @@ The engine family is read from the `.acf` automatically. Every edit matches on g
 
 ## Sources
 
-- [Toliss A319, A320 and A321 — Wing Enhancement MOD](https://forums.x-plane.org/files/file/88518-toliss-a319-a320-and-a321-wing-enhancement-mod/) — mod by Durantula2405
 - [xplane-toliss-durantula-installer](https://github.com/iy4vet/xplane-toliss-durantula-installer) — installer source, binaries and documentation
+- [ToLiss Community Mods Rules](https://forums.x-plane.org/forums/topic/355298-toliss-community-mods-rules-updated-december-9-2026/) — current rules for ToLiss mods

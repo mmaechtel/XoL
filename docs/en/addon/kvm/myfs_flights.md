@@ -48,4 +48,3 @@ My FS Flights installs a *connector* on the simulator machine, which detects the
 
 - [My FS Flights — Official Website](https://myfs.flights/)
 - [My FS Flights — Microsoft Store](https://apps.microsoft.com/detail/9pgb7ngn6l24)
-- [What is My FS Flights? — Blog](https://blog.myfs.flights/posts/about-my-fs-flights/)

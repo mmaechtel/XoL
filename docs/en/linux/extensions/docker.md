@@ -113,6 +113,5 @@ You have now successfully installed Docker on Debian. With this installation, yo
 | Topic | Page | Focus |
 |---|---|---|
 | KVM | [KVM](kvm.md) | Full virtualization for Windows guest systems |
-| AutoOrtho | [AutoOrtho](../../scenery/ortho_streaming/autoortho.md) | Ortho streaming tool with Docker support |
 | pyenv | [pyenv](pyenv.md) | Python version management for development |
 | Wine | [Wine](wine.md) | Running Windows programs without full VM |

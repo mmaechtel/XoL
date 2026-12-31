@@ -39,6 +39,24 @@ This documentation is an open project. Improvements or additions can be contribu
 
 - New page: [LumenGrid](addon/scenery_addons/lumengrid.md) lights the streets of every city out to the horizon — an open-source plugin with a Linux build, regional lamp colors, presets, and an FPS guard
 
+### 2026-12-29
+
+- New page: [Bird World](addon/tools/bird_world.md), a free FlyWithLua script with 59 animated species, flocks, and bird strikes; tested on Linux
+- New pages: [ORTHO4XP V4 (Ypsos)](scenery/orthophotography/ortho4xp_ypsos.md) and [XPTerrainBuilder](scenery/orthophotography/xpterrainbuilder.md), two programs based on Ortho4XP for static ortho tiles
+- New page: [SimHeaven X-World](scenery/autogen/simheaven_xworld.md) covers the free packages, X-World Pro, and installation on Linux; the `scenery_packs.ini` example in [Components](scenery/aufbau_quellen/scenery_components.md) now shows the Pro layers
+- New page: [XPAIS-Traffic](addon/traffic/xpais_traffic.md) shows real ship traffic; the page on XPAIS Marine Traffic has been removed because the plugin is no longer available
+- New page: [Ortho Streaming on Linux](scenery/ortho_streaming/index.md) helps you choose a streamer, with a quick pick and a comparison table
+- New page: [OrthoStudio XP](scenery/ortho_streaming/orthostudio_xp.md) streams orthophotos without FUSE and can also build permanent tiles
+- [AutoOrtho](scenery/ortho_streaming/autoortho.md): rewritten for the current version, with the new Linux installation and scenery tiles instead of regional packages
+- [XPME](scenery/ortho_streaming/xpme.md): can be used alongside Ortho4XP tiles; license, cache, and terrain modes updated
+- [XEarthLayer](scenery/ortho_streaming/xearthlayer.md): new section on using your own Ortho4XP tiles and custom meshes
+- [ToLiss Mods](addon/toliss/mods/index.md): the downloads of [RealWings](addon/toliss/mods/realwings.md) and the [Durantula mod](addon/toliss/mods/durantula_wing_mod.md) are no longer available, and [ToLiss Photon](addon/toliss/mods/toliss_photon.md) is now only available on GitHub; the [Carda engines](addon/toliss/mods/carda_engines.md) are explicitly approved by ToLiss
+- [ToLiss Ecosystem](addon/toliss/toliss_ecosystem.md): new entry for the official [Terrain Data Package](addon/toliss/toliss_ecosystem.md#toliss-terrain-data-package); scripts based on X-Airbus need version 1.17 or later after the December ToLiss updates
+- [SimLoad Manager](addon/traffic/simloadmanager.md): ground power is now set up in the profile, ready-made profiles are in the Community view
+- [WXPlane](addon/tools/wxplane.md): sets snow cover and runway condition itself
+- [FlyWithLua](addon/scripting/flywithlua.md): new Script Manager for switching scripts off without moving files
+- [NOAA Weather](addon/scenery_addons/noaa_weather.md): the version for X-Plane 12.4.4 is now a regular release
+
 ### 2026-12-09
 
 - New page: [Navigraph Simlink](addon/tools/navigraph_simlink.md) sends X-Plane's aircraft position to Navigraph Charts — a desktop app with a deb package, how it finds X-Plane, which ports it opens, and troubleshooting
@@ -47,7 +65,3 @@ This documentation is an open project. Improvements or additions can be contribu
 - [XEarthLayer](scenery/ortho_streaming/xearthlayer.md): BC1 textures only, new `network.connections` setting, street lights along main roads, imagery cached per provider
 - [LiveTraffic](addon/traffic/livetraffic.md): new PlaneTrack channel, Airplanes.live for feeders only; [AviTab](addon/cockpit/avitab.md): heading-up map, RNP/GLS overlays, night mode
 - [FlyWithLua](addon/scripting/flywithlua.md): libglut is optional, script packages in subfolders; [X-ProTurb](addon/flylua_scripts/xproturb.md) mutes X-Plane's grid turbulence and reads the cloud map
-
-### 2026-11-24
-
-- New page: [WXPlane](addon/tools/wxplane.md) replaces X-Plane 12's weather with live METARs, GFS winds aloft, radar thunderstorm cells, and turbulence forecasts — free, no API key, with a native Linux build

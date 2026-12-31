@@ -4,11 +4,11 @@ description: "X-Plane scenery overview covering mesh, orthophotos, and autogen l
 ---
 # Scenery
 
-X-Plane's scenery builds on three layers — mesh, orthophotos, and autogen — whose interaction and load order in the `scenery_packs.ini` determines visual quality. For photorealistic ground textures, static generation with Ortho4XP and real-time streaming with AutoOrtho or XEarthLayer are available — both approaches can be combined. This section explains the scenery system's structure, the available sources, and the tools for both local and streamed orthophotography.
+X-Plane's scenery builds on three layers — mesh, orthophotos, and autogen — whose interaction and load order in the `scenery_packs.ini` determine visual quality. For photorealistic ground textures, static generation with Ortho4XP and [ortho streaming](ortho_streaming/index.md) are available — both approaches can be combined. This section explains the scenery system's structure, the available sources, and the tools for both local and streamed orthophotography.
 
 - **[Structure & Sources](aufbau_quellen/index.md)** — Components, load order, and scenery options
-- **[Orthophotography](orthophotography/index.md)** — Static ortho tiles with Ortho4XP
-- **[Ortho Streaming](ortho_streaming/index.md)** — AutoOrtho, XEarthLayer, and hybrid setups
-- **[Autogen](autogen/index.md)** — Infrastructure networks: roads, rails, and maritime traffic
-- **[Scenery Plugins](../addon/scenery_addons/index.md)** — XRoad, AEP, xa-snow, NOAA Weather, LST
+- **[Orthophotography](orthophotography/index.md)** — Static ortho tiles with Ortho4XP and programs based on it
+- **[Ortho Streaming](ortho_streaming/index.md)** — Which streamer fits: quick pick, comparison, and setup guides
+- **[Autogen](autogen/index.md)** — SimHeaven X-World, offshore oil platforms
+- **[Scenery Plugins](../addon/scenery_addons/index.md)** — XRoad, AEP, NOAA Weather, XP SnowState, LST
 - **[XOrganizer](../addon/tools/xorganizer.md)** — Scenery manager and scenery_packs.ini editor

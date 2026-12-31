@@ -78,7 +78,7 @@ Power-saving idle states of modern CPUs. Higher C-States (C3, C6) save more powe
 
 ### Custom Scenery
 
-A directory in X-Plane where additional scenery files are stored. This is also where AutoOrtho's generated ortho textures are integrated.
+A directory in X-Plane where additional scenery files are stored. This is also where the textures from ortho streaming are integrated.
 
 ## D
 
@@ -144,7 +144,7 @@ The time in milliseconds the simulator needs to calculate and render a single fr
 
 ### FUSE (Filesystem in Userspace)
 
-An interface that allows implementing filesystems in user space rather than in the kernel. AutoOrtho uses FUSE to present streamed orthophotos as a virtual filesystem that X-Plane reads like a regular scenery directory.
+An interface that allows implementing filesystems in user space rather than in the kernel. Most ortho streamers use FUSE to present streamed orthophotos as a virtual filesystem that X-Plane reads like a regular scenery directory.
 
 ## G
 
@@ -162,7 +162,7 @@ The default bootloader for most Linux distributions. Kernel parameters for perfo
 
 ### GUI (Graphical User Interface)
 
-A graphical user interface that enables interaction with a program through graphical elements such as windows, buttons, and menus. In AutoOrtho, the GUI is used to configure the X-Plane directory and load ortho sets.
+A graphical user interface that enables interaction with a program through graphical elements such as windows, buttons, and menus. In AutoOrtho, the GUI is used for configuration and for selecting scenery tiles on a map.
 
 ## H
 
@@ -250,6 +250,10 @@ A protocol for accessing SSDs via the PCIe interface. NVMe SSDs offer significan
 
 A cross-platform graphics interface that was superseded in X-Plane 12 by Vulkan as the primary rendering API. OpenGL is still used by some plugins for their rendering. The Zink translation layer in Mesa allows processing these OpenGL calls within the Vulkan pipeline.
 
+### Ortho Streaming
+
+Loading orthophoto textures for X-Plane from map servers as needed, instead of generating them in advance. The [Ortho Streaming on Linux](scenery/ortho_streaming/index.md) page compares the available streamers.
+
 ### Ortho4XP
 
 A tool for creating photorealistic landscape textures for X-Plane from various satellite image sources.
@@ -318,7 +322,7 @@ A historical characterization of X-Plane's architecture. While single-core perfo
 
 ### SimHeaven (X-World)
 
-A scenery framework for X-Plane that generates 3D buildings, vegetation, and other autogen objects based on OpenStreetMap data. SimHeaven X-World complements orthophoto tools like AutoOrtho by adding the 3D layer that orthophotos alone cannot provide. When using SimHeaven, the yOrtho overlays included with AutoOrtho are not needed.
+A scenery framework for X-Plane that generates 3D buildings, vegetation, and other autogen objects based on OpenStreetMap data. [SimHeaven X-World](scenery/autogen/simheaven_xworld.md) complements orthophotos by adding the 3D layer that orthophotos alone cannot provide. When using SimHeaven, turn off the ortho streamer's own overlays if it brings any.
 
 ### SoftIRQ (Software Interrupt)
 

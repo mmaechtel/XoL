@@ -1,5 +1,5 @@
 ---
-description: "Static generation vs. ortho streaming for X-Plane ground textures. Ortho4XP, AutoOrtho, XEarthLayer, scenery_packs.ini setup, and player profiles."
+description: "Static generation vs. ortho streaming for X-Plane ground textures. Ortho4XP, scenery_packs.ini setup, and player profiles."
 ---
 # Introduction to Orthophotography in Flight Simulation
 
@@ -27,23 +27,17 @@ With this approach, orthophoto tiles are fully downloaded before the flight, con
 
 ### Ortho Streaming
 
-With this approach, orthophoto textures are downloaded on demand from map servers at runtime and delivered to X-Plane via a virtual file system ([FUSE](../ortho_streaming/how_streaming_works.md)). Once loaded, tiles are stored in a local cache; when the configured limit is reached, older tiles are automatically removed. This approach requires a stable internet connection but enables spontaneous flying without pre-generation.
-
-- **[AutoOrtho](../ortho_streaming/autoortho.md)**: The first and most widely used streaming solution for X-Plane. The active [ProgrammingDinosaur Fork](https://github.com/ProgrammingDinosaur/autoortho4xplane) (version 2.0) offers a C pipeline for faster loading, a modern GUI, and supports Windows, Linux, and macOS.
-
-- **[XEarthLayer](../ortho_streaming/xearthlayer.md)**: A Rust-based alternative with adaptive prefetching that switches between ground-level ring prefetch and cruise-mode track prediction. Currently only available for Linux and X-Plane 12.
-
-- **[X-Plane Map Enhancement](https://github.com/derekhe/xplane-map-enhancement-release)** (XPME): A streaming solution with its own user interface that projects satellite imagery directly onto the terrain. Available for Windows, macOS, and Linux (.deb and AppImage).
+With this approach, orthophoto textures are downloaded on demand from map servers at runtime and delivered to X-Plane, in most cases via a virtual file system ([FUSE](../ortho_streaming/how_streaming_works.md)). Once loaded, tiles are stored in a local cache; when the configured limit is reached, older tiles are automatically removed. You need a stable internet connection, but no tiles have to be generated first. The [Ortho Streaming](../ortho_streaming/index.md) overview shows which streamers there are and how they differ.
 
 ### Placement in scenery_packs.ini
 
-All three streaming solutions share a common requirement: their entries belong at the **very bottom** of the `scenery_packs.ini`.
+Streaming entries belong at the **very bottom** of the `scenery_packs.ini`.
 
-The reason lies in X-Plane's priority logic. Entries higher up in the file have higher priority and are loaded first. Local scenery — whether custom airports, SimHeaven autogen, or local Ortho4XP tiles — sits higher in the file and is therefore always used first. Only when no local scenery exists for a particular area does X-Plane fall through to the streaming entries further down and load satellite imagery from the internet.
+The reason lies in X-Plane's priority logic. Entries higher up in the file have higher priority and are loaded first. Local scenery such as custom airports, [SimHeaven](../autogen/simheaven_xworld.md), or your own Ortho4XP tiles sits higher in the file and is therefore used first. Only when no local scenery exists for a particular area does X-Plane fall through to the streaming entries further down and load satellite imagery from the internet.
 
-This fallback principle has a key advantage: local tiles that were painstakingly generated at high resolution are never overwritten by streamed images. At the same time, worldwide coverage is provided for all areas where no local data exists.
+This way, streamed images never cover the tiles you generated yourself. Streaming only fills in where local data is missing.
 
-The following example shows a typical `scenery_packs.ini` using AutoOrtho for Europe:
+The following example shows a typical `scenery_packs.ini` using AutoOrtho:
 
 ```ini
 # Custom Airports and Landmarks
@@ -53,9 +47,9 @@ SCENERY_PACK Custom Scenery/X-Plane Landmarks - Paris/
 # Standard Airports
 SCENERY_PACK *GLOBAL_AIRPORTS*
 
-# Autogen (SimHeaven X-World)
-SCENERY_PACK Custom Scenery/simHeaven_X-World_Europe-6-scenery/
-SCENERY_PACK Custom Scenery/simHeaven_X-World_Europe-7-forests/
+# Autogen (SimHeaven X-World Pro)
+SCENERY_PACK Custom Scenery/simHeaven_X-WORLD-Pro_Europe-09-scenery/
+SCENERY_PACK Custom Scenery/simHeaven_X-WORLD-Pro_Europe-10-forests/
 
 # Local Ortho4XP tiles (optional)
 SCENERY_PACK Custom Scenery/zOrtho4XP_+48+011/
@@ -65,34 +59,34 @@ SCENERY_PACK Custom Scenery/zOrtho4XP_+47+011/
 SCENERY_PACK Custom Scenery/SFD_EDDM_Munich_2_Mesh/
 
 # Ortho Streaming (at the very bottom — fallback for missing local data)
-SCENERY_PACK Custom Scenery/yAutoOrtho_Overlays/
-SCENERY_PACK Custom Scenery/z_ao_eur/
-SCENERY_PACK Custom Scenery/z_autoortho/
+SCENERY_PACK Custom Scenery/z_ao_stream_xp12/
 ```
 
 For **XEarthLayer**, regional packages are installed via the CLI (`xearthlayer packages install eu`). Installed ortho packages appear as one consolidated entry (`zzXEL_ortho`) at the end of the file. The `yzXEL_overlay` line above it only exists when overlays are installed and enabled:
 
 ```ini
 # XEarthLayer Ortho Streaming (at the very bottom)
-SCENERY_PACK Custom Scenery/yzXEL_overlay/   # only with overlays
+SCENERY_PACK Custom Scenery/yzXEL_overlay/
 SCENERY_PACK Custom Scenery/zzXEL_ortho/
 ```
 
-**XPME** automatically places its entries in `scenery_packs.ini` during installation. The principle is identical: streaming entries must be at the end so that local scenery takes priority.
+**XPME** adds its entries to `scenery_packs.ini` when its service starts. The principle is identical: streaming entries must be at the end so that local scenery takes priority.
+
+**OrthoStudio XP** has its own setting for this: with *Yours first* (default), your own tiles keep priority; with *Live everywhere*, the stream covers them.
 
 ### Combination
 
-For selected regions, high-resolution Ortho4XP tiles can be combined with AutoOrtho's global streaming coverage. This procedure is described in detail in the [AutoOrtho + Ortho4XP](../ortho_streaming/static_plus_streaming.md) chapter.
+Ortho4XP tiles for individual regions can be combined with streaming for the rest of the world. [Static + Streaming](../ortho_streaming/static_plus_streaming.md) explains how.
 
 ## Which System Suits Which Player Profile?
 
 Choosing the right system largely depends on your individual flying behavior:
 
-- **Regular flyer** (recurring home airports and routes): **Static generation** offers the greatest advantage here. After a one-time generation of home regions, all textures are stored locally. Maximum quality without internet dependency and no latency fluctuations.
+- **You mostly fly from the same airports**: **Static generation** fits best. You generate the tiles once, and after that you get maximum quality without a network connection or latency fluctuations.
 
-- **Explorative player** (constantly changing destinations): **Streaming solutions** are the better choice. They eliminate time-consuming pre-generation and allow spontaneous flights to any region worldwide. Storage consumption remains stable through automatic cache eviction.
+- **You keep flying somewhere new**: **Ortho streaming** is the better choice. Nothing has to be generated first, and automatic cache eviction keeps storage consumption stable.
 
-- **Hybrid player** (home airports + occasional exploration): The **[combination of static generation and streaming](../ortho_streaming/static_plus_streaming.md)** offers the best of both worlds. Local tiles for home regions in highest quality, streaming for flexible global coverage.
+- **A bit of both**: **[Static generation combined with streaming](../ortho_streaming/static_plus_streaming.md)**. Local tiles for your home regions in the highest quality, streaming for the rest of the world.
 
 ---
 
@@ -101,7 +95,7 @@ Choosing the right system largely depends on your individual flying behavior:
 | Topic | Page | Focus |
 |---|---|---|
 | Scenery Components | [How X-Plane Builds the World](../aufbau_quellen/scenery_components.md) | Mesh, ortho, autogen layers and their interaction |
-| Scenery Sources | [Scenery](../aufbau_quellen/scenery_sources.md) | SimHeaven, freeware, and payware options |
+| Scenery Sources | [Scenery](../aufbau_quellen/scenery_sources.md) | Standard scenery, freeware, and payware options |
 | GPU & VRAM | [GPU & VRAM](../../fundamentals/performance/gpu_vram.md) | VRAM impact of ortho textures |
 | Filesystem | [Filesystem](../../linux/optimizations/filesystem.md) | Storage and I/O for ortho data |
 | XOrganizer | [XOrganizer](../../addon/tools/xorganizer.md) | Scenery management and scenery_packs.ini editor |

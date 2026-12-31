@@ -66,12 +66,12 @@ Nutzt die oben beschriebenen Threads. Der Hauptthread beansprucht einen Kern nah
 
 ### Streaming-Prozess (separates Programm)
 
-Das Ortho-Streaming-Tool — ob [AutoOrtho](../../glossary.md#autoortho), XPME oder XEarthLayer — läuft als eigenständiger Prozess mit eigenen Aufgaben:
+Der [Ortho-Streamer](../../scenery/ortho_streaming/index.md) läuft als eigenständiger Prozess mit eigenen Aufgaben:
 
 - **Tile-Download:** Netzwerk-I/O zum Herunterladen der Kartenkacheln von CDN-Servern
 - **Tile-Decoding:** JPEG/PNG-Dekompression und Konvertierung in das [DDS](../../glossary.md#dds-directdraw-surface)-Format — der CPU-intensivste Schritt
 - **Cache-Management:** Verwaltung des RAM- und Disk-Cache für bereits heruntergeladene Kacheln
-- **[FUSE](../../glossary.md#fuse-filesystem-in-userspace)-Layer:** Stellt die konvertierten Texturen als virtuelles Dateisystem bereit, aus dem X-Plane liest
+- **[FUSE](../../glossary.md#fuse-filesystem-in-userspace)-Layer:** Stellt bei den meisten Streamern die konvertierten Texturen als virtuelles Dateisystem bereit, aus dem X-Plane liest
 
 Typische Belegung: 1–3 CPU-Kerne und 1–4 GB RAM, abhängig von der Tool-Konfiguration (Anzahl der Download-Threads, Cache-Größe, Prefetch-Verhalten).
 

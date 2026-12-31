@@ -5,13 +5,17 @@ description: "ToLiss Photon überarbeitet Außen- und Cockpitbeleuchtung der ToL
 
 ToLiss Photon überarbeitet die Beleuchtung der ToLiss-Airbus-Flotte in [X-Plane](../../../glossary.md#x-plane) 12. Sämtliche Außenlichter werden in den OBJ-Dateien des Flugzeugs neu angelegt, ein natives Plugin übernimmt das Blinkverhalten von Beacon und Strobe, und optional wird eine Cockpitbeleuchtung von Gus Rodrigues mitinstalliert. Welche Lampentechnik das Flugzeug verwendet — Halogen und Xenon, LED oder eine Mischung —, lässt sich im Simulator umschalten und wird pro Livery gespeichert.
 
+!!! note "Nur noch über GitHub verfügbar"
+
+    Die Downloadseite auf forums.x-plane.org ist seit Dezember 2026 nicht mehr zugänglich; einzige Quelle ist GitHub. Das neueste GitHub-Release ist älter als Version 1.3 des ToLiss A330-900 mit seinem überarbeiteten Cockpit — ob es damit funktioniert, ist nicht bestätigt.
+
 ## Hintergrund
 
 - **Entwickler:** schmal (Cockpitbeleuchtung: Gus Rodrigues, mit Genehmigung integriert)
-- **Download:** [forums.x-plane.org](https://forums.x-plane.org/files/file/100717-toliss-photon-complete-lighting-mod-for-toliss-a330a319a320a321/)
+- **Download:** [GitHub Releases](https://github.com/ischmal/toliss-photon-lighting/releases)
 - **Quellcode:** [github.com/ischmal](https://github.com/ischmal/toliss-photon-lighting)
 - **Plattformen:** Windows, macOS, Linux (Installer und Plugin je Plattform gebaut, Linux als x86_64)
-- **Kompatibilität:** X-Plane 12, ToLiss A319, A320 (CEO/NEO), A321 (CEO/NEO) und A330-900
+- **Kompatibilität:** X-Plane 12, ToLiss A319, A320 (CEO/NEO), A321 (CEO/NEO) und A330-900 (Version 1.3 nicht bestätigt)
 - **Abhängigkeit:** Keine — kompiliertes natives Plugin, weder [FlyWithLua](../../scripting/flywithlua.md) noch [XPPython3](../../scripting/xppython3.md) erforderlich
 - **Lizenz:** GPL-3.0, kostenloser Download
 
@@ -51,7 +55,7 @@ Das Standard-Beacon blendet ein und aus wie ein aufheizender Glühfaden, was kei
 
 ## Installation
 
-**Download:** [forums.x-plane.org](https://forums.x-plane.org/files/file/100717-toliss-photon-complete-lighting-mod-for-toliss-a330a319a320a321/) oder [GitHub Releases](https://github.com/ischmal/toliss-photon-lighting/releases)
+**Download:** [GitHub Releases](https://github.com/ischmal/toliss-photon-lighting/releases)
 
 Der Linux-Download ist ein `.tar.gz` mit dem Installer, dem Ordner `data/` mit Lichtobjekten, Cockpittexturen und Plugin sowie einer `README.txt`. Von Hand wird nichts verschoben — das Archiv kann im Download-Ordner liegen bleiben:
 
@@ -69,9 +73,7 @@ Derselbe Installer entfernt den Mod auch wieder und spielt die ToLiss-Originalda
 
     Bei A319, A320 und A321 hängen die Lichtpositionen von der Flügelgeometrie ab. Sowohl der [Durantula-Mod](durantula_wing_mod.md) als auch [RealWings](realwings.md) werden unterstützt, Photon muss aber zu dem Flügel passen, der tatsächlich gezeichnet wird — bei RealWings patcht der Installer dessen eigene Lichtobjekte, bei Durantula spielt er eine für diesen Flügel gebaute Variante ein — und deshalb **nach** dem Wing-Mod laufen. Wird ein Wing-Installer später erneut ausgeführt, ist auch der Photon-Installer erneut fällig.
 
-!!! warning "Ein ToLiss-Update entfernt den Mod"
-
-    Die Beleuchtung steckt in den OBJ-Dateien des Flugzeugs, und ein ToLiss-Update über den SkunkCraftsUpdater spielt diese im Originalzustand zurück. Der Installer erkennt das — er schreibt eine Versionsmarkierung in die OBJ und prüft, ob sie noch vorhanden ist —, nach jedem Flugzeug-Update muss der Mod aber neu installiert werden. Die Originaldateien liegen unter `Photon Backup Files/` im Flugzeugordner.
+**Ein ToLiss-Update entfernt den Mod.** Die Beleuchtung steckt in den OBJ-Dateien des Flugzeugs, und ein ToLiss-Update spielt diese im Originalzustand zurück. Der Installer erkennt das — er schreibt eine Versionsmarkierung in die OBJ und prüft, ob sie noch vorhanden ist —, nach jedem Flugzeug-Update muss der Mod aber neu installiert werden. Die Originaldateien liegen unter `Photon Backup Files/` im Flugzeugordner.
 
 Gus Rodrigues' [A320 Family Light Mod](https://forums.x-plane.org/files/file/93337-a320-light-mod/) muss für das Cockpit nicht separat installiert werden — dieser Teil kommt mit Photon. Wird sein Paket anschließend von Hand installiert, überschreibt es die Außenlichter von Photon, da es ein eigenes Lichtobjekt mitbringt; bei der Außenbeleuchtung sind die beiden Mods Alternativen, kein Stapel.
 
@@ -81,5 +83,4 @@ Gus Rodrigues' [A320 Family Light Mod](https://forums.x-plane.org/files/file/933
 
 ## Quellen
 
-- [ToLiss Photon — forums.x-plane.org](https://forums.x-plane.org/files/file/100717-toliss-photon-complete-lighting-mod-for-toliss-a330a319a320a321/)
 - [toliss-photon-lighting — GitHub](https://github.com/ischmal/toliss-photon-lighting) — Quellcode, Readme und Releases

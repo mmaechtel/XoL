@@ -87,7 +87,7 @@ A practical problem with large scenery installations: when X-Plane reads data he
 
 Network I/O plays a growing role in X-Plane. Three typical scenarios generate continuous data traffic:
 
-- **Ortho Streaming:** [AutoOrtho](../../glossary.md#autoortho) streams [orthophotos](../../glossary.md#orthophotos) in real-time from the server instead of storing them locally. The data stream must flow fast enough for textures to load before you fly over them.
+- **Ortho Streaming:** An [ortho streamer](../../scenery/ortho_streaming/index.md) loads [orthophotos](../../glossary.md#orthophotos) from the server in real time instead of storing them permanently. The data stream must flow fast enough for textures to load before you fly over them.
 - **Weather Data:** Real-time weather services deliver wind fields, cloud layers, and precipitation data over the network.
 - **VATSIM/Online ATC:** Multiplayer networks generate bidirectional data traffic for position reports and voice communication.
 
@@ -101,13 +101,13 @@ Streaming software assumes that data flows at a steady rate. In practice, that's
 
 ### Impact on the Simulation
 
-When the network stream stalls, X-Plane lacks the texture data for the current viewing area. The result: blurry or missing ground textures, loading stutters, and [frame time](../../glossary.md#frame-time) spikes. With ortho streaming in particular, every interruption is immediately visible because [AutoOrtho](../../glossary.md#autoortho) provides textures through a [FUSE](../../glossary.md#fuse-filesystem-in-userspace) filesystem — X-Plane sees an I/O request that's waiting on network data.
+When the network stream stalls, X-Plane lacks the texture data for the current viewing area. The result: blurry or missing ground textures, loading stutters, and [frame time](../../glossary.md#frame-time) spikes. With ortho streaming in particular, every interruption is immediately visible because most streamers provide textures through a [FUSE](../../glossary.md#fuse-filesystem-in-userspace) filesystem — X-Plane sees an I/O request that's waiting on network data.
 
 ## Interactions Between Dimensions
 
 ### Resource Competition
 
-The three load dimensions share CPU cycles and memory bandwidth. An example: X-Plane calculates physics on cores 0–11 while scenery data loads from the NVMe SSD and AutoOrtho receives textures from the network. Without explicit IRQ pinning, both I/O paths land on the same cores. The TCP stack interprets the processing delay as congestion and throttles — the stream stalls.
+The three load dimensions share CPU cycles and memory bandwidth. An example: X-Plane calculates physics on cores 0–11 while scenery data loads from the NVMe SSD and the ortho streamer receives textures from the network. Without explicit IRQ pinning, both I/O paths land on the same cores. The TCP stack interprets the processing delay as congestion and throttles — the stream stalls.
 
 ### PCIe Bandwidth Distribution
 
@@ -141,10 +141,10 @@ The following strategies address the described load dimensions. Each is covered 
 
 **Caching and Prefetching**
 
-- AutoOrtho buffers streamed textures locally on the [NVMe](../../glossary.md#nvme-non-volatile-memory-express) SSD before X-Plane requests them — the most important protection against streaming interruptions
-- Cache size and prefetch behavior can be configured in AutoOrtho
+- Ortho streamers cache textures locally on the [NVMe](../../glossary.md#nvme-non-volatile-memory-express) SSD and load ahead of the aircraft — the most important protection against streaming interruptions
+- Cache size and prefetch behavior can usually be configured in the streamer
 - A filesystem with [noatime](../../glossary.md#noatime) and an appropriate [I/O scheduler](../../glossary.md#io-scheduler) further reduces I/O path overhead
-- See [AutoOrtho](../../scenery/ortho_streaming/autoortho.md) and [Filesystem](../../linux/optimizations/filesystem.md)
+- See [Ortho Streaming](../../scenery/ortho_streaming/index.md) and [Filesystem](../../linux/optimizations/filesystem.md)
 
 **IRQ Pinning and Thread Affinity**
 

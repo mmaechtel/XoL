@@ -11,7 +11,7 @@ FlyWithLua NG+ is a Lua scripting engine for [X-Plane](../../glossary.md#x-plane
 - **Developer:** X-Friese (Carsten Lynker), maintainers sparker256 / smoothchat
 - **Repository:** [github.com/X-Friese/FlyWithLua](https://github.com/X-Friese/FlyWithLua) (open source, MIT license)
 - **Platforms:** Windows, macOS, Linux (native binaries)
-- **Compatibility:** X-Plane 12 (NG+ Edition), X-Plane 11 (older NG Edition)
+- **Compatibility:** X-Plane 11 and 12
 
 The [plugin](../../glossary.md#plugin) has been in development since X-Plane 9 and is one of the most widely used X-Plane plugins. Many plugins and scripts such as 3jFPS or SGES require FlyWithLua as a dependency.
 
@@ -21,10 +21,11 @@ The [plugin](../../glossary.md#plugin) has been in development since X-Plane 9 a
 - **ImGui integration:** Native Dear ImGui windows for custom user interfaces
 - **[FMOD](../../glossary.md#fmod) audio:** Access to the X-Plane FMOD sound system (COM1, interior, UI, master buses)
 - **HID device access:** Direct USB HID communication for custom controllers
-- **Script quarantine:** Faulty scripts are automatically moved to the `Scripts (Quarantine)/` folder and can be reloaded via the Plugins menu after fixing
+- **Script quarantine:** Faulty scripts are automatically moved to the `Scripts (Quarantine)/` folder and can be reloaded via the Plugins menu after fixing; script packages in their own subfolder directly under `Scripts/` are moved as a whole
 - **Scripts (disabled):** Scripts in this folder are skipped at startup without needing to delete them
 - **Script subfolders:** Script packages can live in a subfolder of `Scripts/` and be kept up to date with the [SkunkCrafts Updater](../tools/skunkcrafts_updater.md) (see [Script Installation](#script-installation))
 - **Developer Console:** Filterable log, Lua input line, returning scripts from quarantine
+- **Script Manager:** Lists all loaded scripts in the Developer Console and switches individual ones off, for the session or permanently, without moving files
 - **Macros Browser:** Searchable list of the macros
 
 ## Value in Flight Simulation

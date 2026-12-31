@@ -28,13 +28,13 @@ WXPlane kombiniert mehrere kostenlose Dienste. Welche Quelle greift, hängt von 
 | Gewitterzellen | NOAA-MRMS-Radar / EUMETNET-OPERA-Radar | USA / Europa |
 | Turbulenz | NOAA GTGN / Schätzung aus ECMWF Open Data, dazu PIREPs | USA / übrige Welt |
 
-METARs werden alle fünf Minuten oder nach 40 nm Flugstrecke neu geladen. Nur Stationen mit geänderter Meldung werden erneut übertragen, Stationen außer Reichweite entfernt. Die Höhenwinde werden alle 45 Minuten aktualisiert. Aus den Radardaten baut das Plugin Wolken, Niederschlag und Gewittertürme mit Echo-Tops; Böenfronten und Microbursts erzeugen Windscherung. Beim Laden des Wetters und erneut nach einem Sprung über mehr als 50 nm setzt WXPlane den Boden am nahen Flughafen auf trocken, wenn dort 45 Minuten kein Niederschlag gefallen ist (`dry_runway_min`). Das ist immer aktiv und hat keinen Menüpunkt; Schnee und Eis auf der Piste lässt WXPlane unverändert, ebenso den Boden nach Schnee oder gefrierendem Niederschlag in der letzten Stunde.
+METARs werden alle fünf Minuten oder ab 40 nm Entfernung vom letzten Abrufpunkt neu geladen. Nur Stationen mit geänderter Meldung werden erneut übertragen. Die Höhenwinde werden alle 45 Minuten aktualisiert. Aus den Radardaten baut das Plugin Wolken, Niederschlag und Gewittertürme mit Echo-Tops; Böenfronten und Microbursts erzeugen Windscherung. WXPlane setzt auch den Pistenzustand — trocken, feucht, nass, Schnee oder Eis — nach der Pistenmeldung im METAR oder, wenn sie fehlt, nach Niederschlag und Temperatur. Geprüft wird das zu Beginn des Fluges, mit jeder neuen Meldung und beim Anflug auf einen anderen Flughafen.
 
 !!! warning "Real Weather von X-Plane ausschalten"
 
     Das eigene Real Weather von X-Plane muss aus sein, sonst mischt der Simulator beide Quellen. WXPlane prüft die Wetterquelle alle zehn Sekunden; ist Real Weather aktiv, steht eine Warnung im Log und im Menü, und ein rotes Banner sperrt das Fenster.
 
-Das Abschalten von Real Weather wirkt sich auf den Schnee aus: Ohne Real Weather schreibt X-Plane keine Schneehöhen-Datei. Damit fehlt die eigene Schneedecke von X-Plane, und [NOAA Weather](../scenery_addons/noaa_weather.md) hat keine Schneedaten mehr. [XP SnowState](../scenery_addons/xp_snowstate.md) erkennt WXPlane. Der Modus AUTO von XP SnowState setzt dann einen Schneewert für die gesamte sichtbare Szene, der Modus EINFRIEREN (englisch: FROZEN) braucht Real Weather und bleibt untätig.
+Ohne Real Weather zeigt X-Plane bereits liegenden Schnee nicht an. WXPlane setzt die Schneedecke deshalb nach der Schneehöhe der Wettermodelle, als einen Wert für die gesamte sichtbare Szene. Läuft [XP SnowState](../scenery_addons/xp_snowstate.md), überlässt WXPlane ihm Schnee und Eis. [NOAA Weather](../scenery_addons/noaa_weather.md) erhält ohne Real Weather keine Schneedaten.
 
 ## Mehrwert in der Flugsimulation
 
@@ -95,6 +95,7 @@ Die Einstellungen liegen in `Output/preferences/WXPlane.cfg`; `1` bedeutet an, `
 | `max_turbulence` | 1 | Obergrenze der Turbulenz (0–1) |
 | `clear_vis_m` | 40000 | Sichtweite in Metern bei Meldungen von 10 SM / 9999 / CAVOK oder mehr |
 | `dry_runway_min` | 45 | Minuten ohne Niederschlag am Flughafen, bevor die Piste auf trocken gesetzt wird |
+| `ground_snow` | 1 | Schneedecke nach den Wettermodellen |
 | `xp_metar_file` | 1 | Schreibt alle 10 Minuten die aktuellen METARs der Welt als X-Planes eigene METAR-Datei nach `Output/real weather`, für Addons, die sie lesen (z. B. Little Navmap) |
 
 Die vollständige Liste steht im [README](https://github.com/domvid2005/WXPlane#config-keys-wxplanecfg).
@@ -104,7 +105,7 @@ Die vollständige Liste steht im [README](https://github.com/domvid2005/WXPlane#
 - **Radar:** Die Radarbilder selbst lassen sich nicht ans Bordwetterradar übergeben; WXPlane baut die Zellen als Wolken nach, ihre Basishöhe ist geschätzt. Echos werden nur angewandt, wenn eine METAR-Station im Suchradius liegt.
 - **Vorhersage statt Beobachtung:** Wolken in der Höhe und Wetter über offenem Wasser stammen aus dem GFS-Modell.
 - **Offline:** Ohne Internet bleibt das zuletzt gesetzte Wetter stehen. Ist Open-Meteo nicht erreichbar, gelten die alten Höhenwinde noch drei Stunden, danach gelten wieder die Werte von X-Plane.
-- **Turbulenz-Konflikte:** Läuft ein anderes Turbulenz-Addon — [X-ProTurb](../flylua_scripts/xproturb.md), Active Sky XP oder XPRealistic —, überlässt WXPlane ihm die Turbulenz und zeigt „TURBULENCE CONFLICT“.
+- **Turbulenz-Konflikte:** Läuft ein anderes Turbulenz-Addon — [X-ProTurb](../flylua_scripts/xproturb.md) oder XPRealistic —, überlässt WXPlane ihm die Turbulenz und zeigt „TURBULENCE CONFLICT“.
 
 ## Quellen
 

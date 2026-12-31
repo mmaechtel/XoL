@@ -1,6 +1,6 @@
 ---
-title: "Ortho4XP unter Linux: Installation, OrthoForge, Parameter"
-description: "Ortho4XP erzeugt hochauflösende Satelliten-Bodentexturen für X-Plane — Installation, OrthoForge, Parameter-Referenz und LiDAR unter Linux."
+title: "Ortho4XP unter Linux: Installation, Parameter, LiDAR"
+description: "Ortho4XP erzeugt hochauflösende Satelliten-Bodentexturen für X-Plane — Installation, Parameter-Referenz und LiDAR unter Linux."
 ---
 # Ortho4XP
 
@@ -20,30 +20,7 @@ Ortho4XP ist in mehreren Versionen verfügbar:
     - Enthält zahlreiche Verbesserungen und neue Funktionen
     - [Fertige Pakete](https://github.com/shred86/Ortho4XP/wiki/Installation) für Windows, macOS (ARM) und Linux (Debian- und Arch-Build, x86-64)
 
-3. **OrthoForge** (eigenständig entwickelter Nachfolger):
-    - [Projektseite und Dokumentation](https://xpconnect.me/orthoforge.html) — GPL v3, gepflegt von xbard
-    - Begann als englischer Fork des ORTHO4XP_V3 von Roland (Ypsos) und wird inzwischen eigenständig entwickelt; ein Abgleich mit einem Ortho4XP-Upstream findet nicht mehr statt. Das Projekt nennt Oscar Pilote (ursprüngliches Ortho4XP), shred86 (1.40er-Linie) und Roland/Ypsos (V3-Architektur) als Grundlage
-    - Ausgerichtet auf X-Plane 12 — `XP11 + bathy` wird in der V2-Engine nicht mehr unterstützt. Die XP12-Materialzusätze wie die Terrain-Rauheit sind zuschaltbar und vorgabemäßig aus
-
-!!! warning "Das OrthoForge-Quell-Repository wird abgebaut"
-
-    In der Beschreibung des [Codeberg-Repositories](https://codeberg.org/xbard/OrthoForge) steht: *"Due to changes in Codeberg policy, this repo will soon be deleted and hosted at https://xpconnect.me/orthoforge.html"*. Es ist weiterhin der Ort, auf den die Projektseite zum Herunterladen verweist, und es wird weiterhin bespielt — der Link kann aber jederzeit wegbrechen, dauerhafter Einstieg ist die Projektseite.
-
-**Was OrthoForge anders macht**
-
-| Bereich | Unterschied |
-|---|---|
-| OSM-Download | Kann vorgefertigte OpenStreetMap-Layer von einem Spiegel laden, statt Overpass abzufragen. Das beseitigt die Rate-Limit-Wartezeiten, die große Stapelläufe dominieren — siehe [Vorgefertigte OSM- und DEM-Daten](#vorgefertigte-osm-und-dem-daten) |
-| Höhendaten | Land- und Meeresbodenhöhen werden als getrennte Quellen konfiguriert (`custom_dem_search_dirs` / `custom_bathy_search_dirs`), ein hochauflösender Landdatensatz muss also nicht mehr mit der Bathymetrie in einer Datei zusammengeführt werden |
-| Flughäfen | Die Zoomstufe der Flughafenabdeckung ist abgestuft statt einer einzelnen `cover_zl`-Stufe |
-| XP12-Terrain | Macht die XP12-Materialparameter einschließlich der Terrain-Rauheit in der Kachel-Konfiguration zugänglich |
-
-**Einrichtung unter Linux**
-
-- `OrthoForge_Setup_Linux.sh` führt durch die Einrichtung; `setup_venv.sh` ist die reine Shell-Alternative für Distributionen mit gesperrtem System-pip (PEP 668) und benötigt keine Root-Rechte
-- Erfordert Python 3.10 oder neuer. Der Build läuft in einer virtuellen Umgebung, die mit `--system-site-packages` angelegt wird und damit systemseitig installiertes tkinter sowie die optionalen GDAL-Bindings übernimmt, statt sie neu zu bauen
-- Vorab benötigte Distributionspakete: tkinter und die Tk-Bindings von Pillow. GDAL ist optional — der Höhendatenpfad bevorzugt rasterio
-- Das mitgelieferte `INSTALL_PREREQUISITES.py` deckt Fedora, Debian/Ubuntu, Arch und macOS ab. Auf anderen Distributionen sind die Pakete von Hand zu installieren
+Zwei Weiterentwicklungen haben eigene Seiten: [ORTHO4XP V4 von Ypsos](ortho4xp_ypsos.md) mit grafischem Installer und einfachem Modus sowie [XPTerrainBuilder](xpterrainbuilder.md) mit regelgerechter Anpassung von Flughafenflächen. [OrthoStudio XP](../ortho_streaming/orthostudio_xp.md) ist ein eigenständiges Programm, das ebenfalls statische Kacheln baut.
 
 ### Installationsmethoden
 
@@ -215,14 +192,6 @@ Die meisten der obigen Parameter werden in die Konfiguration jeder einzelnen Kac
 
 Die wichtigste ist `skip_downloads`, die den Bilddaten-Download und damit auch die DDS-Konvertierung unterdrückt. Sie steht vorgabemäßig auf `False`, und sie ist es, die aus Ortho4XP einen Erzeuger von Mesh-only-Paketen macht — siehe [Pakete für Ortho-Streaming bauen](#pakete-fur-ortho-streaming-bauen). Ebenfalls nur global, unter anderem: `verbosity`, `cleaning_level`, `max_download_slots`, `max_convert_slots`, `overpass_server_choice`, `custom_scenery_dir`, `custom_overlay_src`, `custom_overlay_src_alternate`, `check_tms_response`, `http_timeout`, `max_connect_retries`, `max_baddata_retries`, `ovl_exclude_pol` und `ovl_exclude_net`.
 
-!!! note "Diese Parameter in OrthoForge"
-
-    OrthoForge übernimmt die Schlüsselnamen von Ortho4XP unverändert und ergänzt lediglich weitere, und die eigene Konfigurationsreferenz nennt dieselben Vorgabewerte — `default_zl` `16`, `mesh_zl` `19`, `mask_zl` `14`, `cover_zl` `18`. Die obigen Tabellen gelten also unmittelbar.
-
-    Ein Wert weicht ab, und zwar der unter X-Plane 12 entscheidende: `water_tech` steht vorgabemäßig auf `XP12`, und die OrthoForge-Dokumentation erklärt `XP11 + bathy` für nicht mehr unterstützt. Den Hinweiskasten zu `water_tech` weiter oben können OrthoForge-Nutzer also übergehen.
-
-    Die mitgelieferte `OrthoForge.cfg.example` ist nicht die Vorgabe. Sie ist ein Preset mit deutlich aggressiveren Werten (darunter `min_angle=0.5`, `limit_tris=50`, `cover_extent=5.0`) und wird nicht automatisch gelesen — ohne globale Konfigurationsdatei greifen die oben genannten Vorgabewerte.
-
 ### Empfohlene Einstellungen
 
 Die folgenden Profile sind vollständige Konfigurationsabschnitte und lassen sich unverändert in `Ortho4XP.cfg` einfügen. Alle setzen durchgängig `water_tech=XP12`, da die gesamte Seite von X-Plane 12 ausgeht.
@@ -313,11 +282,11 @@ imprint_masks_to_dds=False
 skip_downloads=True
 ```
 
-`default_zl=16` als Basis hält Paketgröße und Kachelzahl beherrschbar; der Streaming-Layer erzeugt die Bilddaten zur Laufzeit ohnehin neu, eine höhere Basis-Zoomstufe bringt zur Bauzeit also nichts. `default_website=BI` ist hier nicht bloß informativ: Der Anbietercode steht in jedem Texturdateinamen, den die Terrain-Definitionen anfordern (`..._BI17.dds`), und muss deshalb zu dem passen, was der Streaming-Layer ausliefert. `water_tech=XP12` ist unter X-Plane 12 unabhängig vom Profil zwingend. `skip_downloads` ist die Einstellung, die aus einem normalen Build einen reinen Mesh- und Terrain-Build macht; sie unterdrückt die DDS-Konvertierung gleich mit — siehe [Pakete für Ortho-Streaming bauen](#pakete-fur-ortho-streaming-bauen).
+`default_zl=16` als Basis hält Paketgröße und Kachelzahl beherrschbar und legt zugleich fest, in welcher Zoomstufe später gestreamt wird. `default_website=BI` ist hier nicht bloß informativ: Der Anbietercode steht in jedem Texturdateinamen, den die Terrain-Definitionen anfordern (`..._BI17.dds`), AutoOrtho muss ihn also erkennen; XEarthLayer und OrthoStudio XP akzeptieren jeden Code. `water_tech=XP12` ist unter X-Plane 12 unabhängig vom Profil zwingend. `skip_downloads` ist die Einstellung, die aus einem normalen Build einen reinen Mesh- und Terrain-Build macht; sie unterdrückt die DDS-Konvertierung gleich mit — siehe [Pakete für Ortho-Streaming bauen](#pakete-fur-ortho-streaming-bauen).
 
 ## Pakete für Ortho-Streaming bauen
 
-Beim [Ortho-Streaming](../ortho_streaming/index.md) entstehen die Bodentexturen zur Laufzeit auf Anforderung — der Streaming-Layer lädt die Bilddaten, kodiert sie nach DDS und reicht sie über ein virtuelles Dateisystem an X-Plane weiter. Ein Paket für ein solches Setup muss deshalb nur liefern, was der Streaming-Layer **nicht** erzeugt: das **Mesh** und die **Terrain-Definitionen** (die DSF-Dateien unter `Earth nav data` und das Verzeichnis `terrain`). Bilddaten-Download und DDS-Konvertierung sind in diesem Ablauf reine Verschwendung.
+Beim [Ortho-Streaming](../ortho_streaming/index.md) entstehen die Bodentexturen zur Laufzeit auf Anforderung — der Streaming-Layer lädt die Bilddaten, kodiert sie nach DDS und reicht sie an X-Plane weiter. Ein Paket für ein solches Setup muss deshalb nur liefern, was der Streaming-Layer **nicht** erzeugt: das **Mesh** und die **Terrain-Definitionen** (die DSF-Dateien unter `Earth nav data` und das Verzeichnis `terrain`). Bilddaten-Download und DDS-Konvertierung sind in diesem Ablauf reine Verschwendung.
 
 Eine Einstellung erledigt das:
 
@@ -337,7 +306,7 @@ imprint_masks_to_dds=False
 
 Das ist bereits die Vorgabe, aber es ausdrücklich festzuhalten lohnt sich: Wassermasken in DDS-Dateien einzubrennen ist sinnlos, wenn die DDS-Dateien anderswo entstehen. Wurde die Einstellung in einer früher genutzten Konfiguration für einen herkömmlichen Build auf `True` gesetzt, ist sie zurückzusetzen.
 
-!!! warning "Diese beiden sind globale Einstellungen, keine Einstellungen pro Kachel"
+!!! warning "`skip_downloads` und `skip_converts` sind globale Einstellungen, keine Einstellungen pro Kachel"
 
     `skip_downloads` und `skip_converts` existieren nur in der globalen `Ortho4XP.cfg`. Sie werden **nicht** in die erzeugten Kachel-Konfigurationen `Tiles/zOrtho4XP_+dd+ddd/Ortho4XP_+dd+ddd.cfg` geschrieben und lassen sich dort nicht überschreiben. Sie in einer Kachel-Konfiguration zu suchen und nicht zu finden bedeutet nicht, dass sie unwirksam wären — die globale Konfiguration prüfen.
 
@@ -365,7 +334,7 @@ NO_SHADOW
 
 Der Pfad hinter `BASE_TEX_NOWRAP` benennt genau die DDS-Datei, die der Streaming-Layer zur Laufzeit liefern muss — Anbietercode und Zoomstufe sind Teil des Dateinamens (`_BI17.dds`). Das Paket schlägt keine Auflösung vor, es fordert je Terrain-Definition eine bestimmte Datei.
 
-Deshalb ist die Wahl der Zoomstufe auch in einem Build ohne Bilddaten nicht beliebig, und deshalb muss `default_website` zu dem passen, was der Streaming-Layer tatsächlich ausliefert. Ein mit `BI` gebautes Paket fragt nach `_BI17.dds`, und ein auf einen anderen Anbieter eingestellter Layer beantwortet diesen Namen nicht.
+Deshalb ist die Wahl der Zoomstufe auch in einem Build ohne Bilddaten nicht beliebig, und deshalb sollte `default_website` ein gängiger Anbieter wie `BI` sein. AutoOrtho muss den Anbietercode im Namen kennen; XEarthLayer und OrthoStudio XP akzeptieren jeden Code und nutzen die im Programm eingestellte Kartenquelle.
 
 Dieselbe Kachel zeigt, was `cover_zl` mit diesem Vertrag macht. Von ihren 752 `.ter`-Dateien verweisen 559 auf `_BI17` und 193 auf `_BI18` — die Basis-Zoomstufe über den größten Teil der Kachel, die höhere Cover-Zoomstufe auf das Flughafenumfeld beschränkt. Das sind Zahlen aus einer einzelnen beobachteten Kachel, eine Veranschaulichung des Mechanismus und kein Zielverhältnis — die Aufteilung hängt vollständig von `cover_extent` ab und davon, wie viele Flughäfen die Kachel enthält.
 
@@ -401,8 +370,9 @@ Es handelt sich um Konfigurationswerte aus der Praxis, nicht um Messergebnisse. 
 
 Wie die fertigen Kacheln neben einem Streaming-Mount abgelegt werden und in welcher Reihenfolge sie in `scenery_packs.ini` erscheinen müssen, ist gesondert beschrieben:
 
-- [Statisch + Streaming](../ortho_streaming/static_plus_streaming.md) — Mesh-only-Kacheln in einem Verzeichnis zusammenführen und die Ladereihenfolge setzen
-- [XEarthLayer](../ortho_streaming/xearthlayer.md) — die regionalen DSF/TER-Pakete, die dieser Bauvorgang erzeugt, und ihre Installation
+- [Statisch + Streaming](../ortho_streaming/static_plus_streaming.md) — für AutoOrtho: Mesh-only-Kacheln in einem Verzeichnis zusammenführen und die Ladereihenfolge setzen
+- [XEarthLayer](../ortho_streaming/xearthlayer.md#eigenes-mesh-mit-gestreamten-bildern) — aus eigenen Kacheln ein Paket bauen
+- [OrthoStudio XP](../ortho_streaming/orthostudio_xp.md#eigenes-mesh) — den Kachelordner in den Einstellungen hinzufügen
 - [Wie Ortho-Streaming funktioniert](../ortho_streaming/how_streaming_works.md) — was der Streaming-Layer zur Laufzeit beisteuert
 
 ## Integration von LiDAR-Daten
@@ -479,26 +449,6 @@ Die LiDAR-basierten Geländemodelle von [sonny.4lima.de](https://sonny.4lima.de)
 
 Die verbesserte Geländedarstellung wird automatisch in den generierten Kacheln übernommen.
 
-### Vorgefertigte OSM- und DEM-Daten
-
-Das OrthoForge-Projekt betreibt zwei begleitende Dienste, die unabhängig davon nützlich sind, welches Bauwerkzeug zum Einsatz kommt. Beide sind kostenfrei und erfordern kein Konto.
-
-**Vorgefertigte OpenStreetMap-Kacheln**
-
-- Fertige OSM-Vektorlayer (Flughäfen, Straßen, Küstenlinie, Gewässer) im Cache-Format von Ortho4XP, mit maximalem Straßendetail, sodass sie sich lokal weiter herunterfiltern lassen
-- Die Abdeckung ist unvollständig und wächst mit der Zeit, Europa zuerst; Kacheln außerhalb des vorgefertigten Bereichs fallen auf eine gewöhnliche Overpass-Abfrage zurück
-- Ausgeliefert als bzip2-komprimiertes OSM-XML unter `OSM_data/<block>/<tile>/`. Für Ortho4XP werden die Dateien unverändert nach `OSM_data` gelegt — nicht umbenannt, nicht entpackt — und das Bauwerkzeug greift darauf zu, statt Overpass aufzurufen
-- Die Daten bleiben © OpenStreetMap-Mitwirkende, ODbL
-- [Vorgefertigte OSM-Kacheln](https://xpconnect.me/orthoforge-data.html)
-
-**Sonny-DTM-Spiegel**
-
-Dieselbe Seite betreibt einen Spiegel der Höhendaten von Sonny, angeboten als übliche `.hgt`-Kacheln im SRTM-Stil in 3″ und 1″, dazu 0,5″-Kacheln — Sonnys eigene für die Alpen, wo er diese Auflösung für Österreich und die Schweiz veröffentlicht, und eigene Aufbereitungen von OrthoForge für Teile der Vereinigten Staaten. Ortho4XP verwendet sie genau wie die Originale: nach `Elevation_data` entpacken, wie oben beschrieben. OrthoForge kann über `custom_dem_search_dirs` darauf verweisen.
-
-Die 0,5″-US-Kacheln stammen nicht von Sonny — sie sind aus USGS 3DEP neu erzeugt und tragen entsprechend diese Zuschreibung.
-
-Für Sonnys eigene Daten ist [sonny.4lima.de](https://sonny.4lima.de) die maßgebliche Quelle mit der vollständigen europäischen Abdeckung und den aktuellen Aktualisierungen; der [Spiegel](https://xpconnect.me/sonny.html) führt davon eine Teilmenge als Bequemlichkeitskopie. Ausnahme sind die 0,5″-US-Kacheln — die gibt es nur auf dem Spiegel. Sonnys Daten stehen an beiden Orten unter CC BY 4.0 und werden Sonny zugeschrieben.
-
 ## Ortho Patches für Szenerien
 
 Seit X-Plane 10.50 folgen Pisten immer der Geländekontur, und das Einebnen wird stattdessen je Flugplatz angefordert: Die `apt.dat`-Metadatenzeile `1302 flatten 1` kennzeichnet einen Flugplatz als einzuebnen. Laminar beschreibt die Wirkung als hartes Einebnen, das den Flugplatz und einen Rand des umliegenden Geländes erfasst und dessen Topografie zerstört. Viele Szenerien — sowohl Standard- als auch Drittanbieter-Szenerien — tragen das Flag, weil sie für eine ebene Fläche gebaut wurden. Das steht im Widerspruch zu dem Ziel, mit Ortho4XP ein möglichst genaues und realistisches Bodenmesh zu erzeugen.
@@ -521,7 +471,7 @@ Der umgekehrte Fall ist ebenfalls wissenswert. Seit X-Plane 11 gibt es die früh
 
 - Die Verarbeitungszeit hängt stark von der gewählten Zoomstufe und der Gebietsgröße ab
 - Zu hohe Zoomstufen können das System überlasten
-- `skip_downloads` und `skip_converts` sind nützlich für die Wiederverarbeitung einzelner Schritte und die Grundlage von Mesh-only-Builds
+- `skip_downloads` und `skip_converts` sind nützlich für die Wiederverarbeitung einzelner Schritte; `skip_downloads` ist die Grundlage von Mesh-only-Builds
 - Die Kachelerzeugung ist I/O-lastig: Sie schreibt sehr viele Texturdateien und liest durchgehend Höhen- und Vektordaten
 
 ### Optimierung der Dateigröße
@@ -561,9 +511,7 @@ Bei Problemen:
 
 | Thema | Seite | Schwerpunkt |
 |---|---|---|
-| AutoOrtho | [AutoOrtho](../ortho_streaming/autoortho.md) | Streaming-Alternative zur statischen Generierung |
-| XEarthLayer | [XEarthLayer](../ortho_streaming/xearthlayer.md) | Rust-basierte Streaming-Alternative |
-| XPME | [XPME](../ortho_streaming/xpme.md) | Closed-Source-Freemium-Streaming, Konflikt mit Ortho4XP-Kacheln |
+| Ortho-Streaming | [Ortho-Streaming unter Linux](../ortho_streaming/index.md) | Die Streamer im Überblick |
 | Funktionsweise Streaming | [Wie Ortho-Streaming funktioniert](../ortho_streaming/how_streaming_works.md) | Was der Streaming-Layer zur Laufzeit beisteuert |
 | Statisch + Streaming | [Statisch + Streaming](../ortho_streaming/static_plus_streaming.md) | Kombination von Ortho4XP mit Streaming-Lösungen |
 | Szenerie-Komponenten | [Wie X-Plane die Welt aufbaut](../aufbau_quellen/scenery_components.md) | scenery_packs.ini-Ladereihenfolge |
@@ -576,7 +524,5 @@ Bei Problemen:
 
 - [Ortho4XP](https://github.com/oscarpilote/Ortho4XP) — Oscar Pilote, Originalprojekt
 - [Ortho4XP-Fork und Wiki](https://github.com/shred86/Ortho4XP/wiki) — shred86, Installations- und Anwendungsdokumentation
-- [OrthoForge](https://xpconnect.me/orthoforge.html) — xbard, eigenständig entwickelter Nachfolger
-- [Vorgefertigte OSM-Kacheln](https://xpconnect.me/orthoforge-data.html) — OrthoForge-Projekt, OpenStreetMap-Vektordaten
 - [Sonnys LiDAR-Geländemodelle](https://sonny.4lima.de) — Sonny, Höhendatensätze für Europa
 - [Ortho4XP-Forum](https://forums.x-plane.org/forums/forum/322-ortho4xp/) — X-Plane.org, Community-Unterstützung

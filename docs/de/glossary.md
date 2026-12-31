@@ -74,7 +74,7 @@ Energiesparzustände moderner CPUs. Höhere C-States (C3, C6) sparen mehr Strom,
 
 ### Custom Scenery
 
-Ein Verzeichnis in X-Plane, in dem zusätzliche Szenerie-Dateien gespeichert werden. Hier werden auch die von AutoOrtho generierten Ortho-Texturen eingebunden.
+Ein Verzeichnis in X-Plane, in dem zusätzliche Szenerie-Dateien gespeichert werden. Hier werden auch die Texturen aus dem Ortho-Streaming eingebunden.
 
 ## D
 
@@ -148,7 +148,7 @@ Die Zeit in Millisekunden, die der Simulator für die Berechnung und Darstellung
 
 ### FUSE (Filesystem in Userspace)
 
-Eine Schnittstelle, die es erlaubt, Dateisysteme im Benutzerraum statt im Kernel zu implementieren. AutoOrtho nutzt FUSE, um gestreamte Orthofotos als virtuelles Dateisystem bereitzustellen, das X-Plane wie ein normales Szenerie-Verzeichnis liest.
+Eine Schnittstelle, die es erlaubt, Dateisysteme im Benutzerraum statt im Kernel zu implementieren. Die meisten Ortho-Streamer nutzen FUSE, um gestreamte Orthofotos als virtuelles Dateisystem bereitzustellen, das X-Plane wie ein normales Szenerie-Verzeichnis liest.
 
 ## G
 
@@ -162,7 +162,7 @@ Der Standard-Bootloader der meisten Linux-Distributionen. Kernel-Parameter für 
 
 ### GUI (Graphical User Interface)
 
-Eine grafische Benutzeroberfläche, die die Interaktion mit einem Programm durch grafische Elemente wie Fenster, Buttons und Menüs ermöglicht. Bei AutoOrtho dient die GUI zur Konfiguration des X-Plane-Verzeichnisses und zum Laden von Ortho-Sets.
+Eine grafische Benutzeroberfläche, die die Interaktion mit einem Programm durch grafische Elemente wie Fenster, Buttons und Menüs ermöglicht. Bei AutoOrtho dient die GUI zur Konfiguration und zur Auswahl von Szenerie-Kacheln auf einer Karte.
 
 ## H
 
@@ -250,6 +250,10 @@ Ein Protokoll für den Zugriff auf SSDs über die PCIe-Schnittstelle. NVMe-SSDs 
 
 Eine plattformübergreifende Grafikschnittstelle, die in X-Plane 12 zugunsten von Vulkan als primäre Render-API abgelöst wurde. OpenGL wird weiterhin von einigen Plugins für ihre Darstellung genutzt. Die Zink-Übersetzungsschicht in Mesa ermöglicht es, diese OpenGL-Aufrufe innerhalb der Vulkan-Pipeline zu verarbeiten.
 
+### Ortho-Streaming
+
+Das Laden von Orthofoto-Texturen für X-Plane von Kartenservern bei Bedarf, statt sie vorab zu erzeugen. Die verfügbaren Streamer vergleicht die Seite [Ortho-Streaming unter Linux](scenery/ortho_streaming/index.md).
+
 ### Ortho4XP
 
 Ein Tool zur Erstellung von fotorealistischen Landschaftstexturen für X-Plane aus verschiedenen Satellitenbildquellen.
@@ -318,7 +322,7 @@ Eine historische Bezeichnung für X-Planes Architektur. Single-Core-Performance 
 
 ### SimHeaven (X-World)
 
-Ein Szenerie-Framework für X-Plane, das 3D-Gebäude, Vegetation und andere Autogen-Objekte auf Basis von OpenStreetMap-Daten generiert. SimHeaven X-World ergänzt Orthofoto-Tools wie AutoOrtho um die 3D-Schicht, die Orthofotos allein nicht bieten können. Bei Verwendung von SimHeaven sind die in AutoOrtho enthaltenen yOrtho-Overlays nicht erforderlich.
+Ein Szenerie-Framework für X-Plane, das 3D-Gebäude, Vegetation und andere Autogen-Objekte auf Basis von OpenStreetMap-Daten generiert. [SimHeaven X-World](scenery/autogen/simheaven_xworld.md) ergänzt Orthofotos um die 3D-Schicht, die Orthofotos allein nicht bieten können. Bringt der Ortho-Streamer eigene Overlays mit, werden sie bei Verwendung von SimHeaven abgeschaltet.
 
 ### SoftIRQ (Software Interrupt)
 

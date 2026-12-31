@@ -40,7 +40,7 @@ Der Modus bestimmt, wie weit das Plugin eingreift. Voreingestellt ist AUTO.
 
 In AUTO, ECHT und MANUELL gilt der Schneewert für die gesamte sichtbare Szene. EINFRIEREN wirkt nur mit X-Planes Real Weather. Der Modus nutzt X-Planes 0,25°-Raster; der Schnee unterscheidet sich also von Region zu Region, nicht aber zwischen einem Tal und dem Gipfel direkt darüber. Lädt X-Plane neues Wetter, stellt das Plugin die gespeicherten Schneehöhen nach etwa einer Sekunde wieder her. Beim Weiterfliegen wächst die Schneekarte, bereits geladene Gebiete bleiben erhalten. Neu laden lässt sich der Schnee per Button oder automatisch alle 1, 3 oder 6 Stunden (standardmäßig aus).
 
-XP SnowState erkennt [WXPlane](../tools/wxplane.md) automatisch. WXPlane verlangt abgeschaltetes Real Weather, EINFRIEREN bleibt deshalb untätig; AUTO setzt einen Schneewert für die gesamte sichtbare Szene. Nasse und trockene Pisten bleiben WXPlane überlassen; Schnee und Eis auf den Pisten setzt XP SnowState.
+XP SnowState erkennt [WXPlane](../tools/wxplane.md) automatisch. WXPlane verlangt abgeschaltetes Real Weather, EINFRIEREN bleibt deshalb untätig; stattdessen AUTO wählen. Nasse und trockene Pisten bleiben WXPlane überlassen; die Schneedecke sowie Schnee und Eis auf den Pisten setzt XP SnowState.
 
 ## Mehrwert in der Flugsimulation
 

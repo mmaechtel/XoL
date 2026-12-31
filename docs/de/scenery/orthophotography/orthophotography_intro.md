@@ -1,9 +1,9 @@
 ---
-description: "Statische Generierung vs. Ortho-Streaming für X-Plane-Bodentexturen. Ortho4XP, AutoOrtho, XEarthLayer, scenery_packs.ini und Spielerprofile."
+description: "Statische Generierung vs. Ortho-Streaming für X-Plane-Bodentexturen. Ortho4XP, scenery_packs.ini und Spielerprofile."
 ---
-# Einführung in die Orthofotographie in der Flugsimulation
+# Einführung in die Orthofotografie in der Flugsimulation
 
-Die Orthofotographie stellt einen zentralen Bestandteil moderner Flugsimulationsumgebungen dar, da sie hochauflösende und realistische Bodentexturen ermöglicht. Dieser Abschnitt erläutert die methodischen Ansätze zur Integration qualitativ hochwertiger Orthofotos in die Flugsimulationssoftware X-Plane.
+Die Orthofotografie stellt einen zentralen Bestandteil moderner Flugsimulationsumgebungen dar, da sie hochauflösende und realistische Bodentexturen ermöglicht. Dieser Abschnitt erläutert die methodischen Ansätze zur Integration qualitativ hochwertiger Orthofotos in die Flugsimulationssoftware X-Plane.
 
 <div class="video-container" markdown>
 <video controls width="100%" preload="metadata" aria-label="Video: Ortho-Streaming für X-Plane" poster="../../../assets/video/de/Ortho-Streaming_für_X-Plane/Ortho-Streaming_für_X-Plane.jpg">
@@ -11,7 +11,7 @@ Die Orthofotographie stellt einen zentralen Bestandteil moderner Flugsimulations
 </video>
 </div>
 
-## Bedeutung der Orthofotographie
+## Bedeutung der Orthofotografie
 
 In der Flugsimulation ist eine präzise Darstellung des Geländes essenziell, um realitätsnahe Lande- und Flugbedingungen zu gewährleisten. X-Plane enthält standardmäßig ein globales Höhenmodell („Mesh"), dessen Auflösung jedoch aufgrund von Speicherbeschränkungen oft begrenzt ist. Dieses Höhenmodell, das im Menü „Komponenten" der Szenerien detailliert beschrieben wird, bildet die Grundlage für die Geländedarstellung. Durch den Einsatz spezifischer Erweiterungen (Add-ons) können sowohl die Präzision des Meshes als auch die Qualität der projizierten Bodentexturen signifikant verbessert werden. Das primäre Ziel besteht in der Erhöhung der topografischen Genauigkeit, wobei die visuelle Optimierung der Szenerie als sekundärer Vorteil resultiert.
 
@@ -27,23 +27,17 @@ Bei diesem Ansatz werden Orthofoto-Kacheln vor dem Flug vollständig heruntergel
 
 ### Ortho-Streaming
 
-Bei diesem Ansatz werden Orthofoto-Texturen erst zur Laufzeit bei Bedarf von Kartenservern heruntergeladen und über ein virtuelles Dateisystem ([FUSE](../ortho_streaming/how_streaming_works.md)) an X-Plane ausgeliefert. Einmal geladene Kacheln werden in einem lokalen Cache gespeichert; wird das konfigurierte Limit erreicht, werden ältere Kacheln automatisch entfernt. Dieser Ansatz erfordert eine stabile Internetverbindung, ermöglicht aber spontanes Fliegen ohne Vorabgenerierung.
-
-- **[AutoOrtho](../ortho_streaming/autoortho.md)**: Die erste und am weitesten verbreitete Streaming-Lösung für X-Plane. Der aktive [ProgrammingDinosaur Fork](https://github.com/ProgrammingDinosaur/autoortho4xplane) (Version 2.0) bietet eine C-Pipeline für schnelleres Laden, eine moderne GUI und unterstützt Windows, Linux und macOS.
-
-- **[XEarthLayer](../ortho_streaming/xearthlayer.md)**: Eine in Rust geschriebene Alternative mit adaptivem Prefetching, das zwischen bodennahem Ring-Prefetch und Reiseflug-Vorhersage umschaltet. Derzeit nur für Linux und X-Plane 12 verfügbar.
-
-- **[X-Plane Map Enhancement](https://github.com/derekhe/xplane-map-enhancement-release)** (XPME): Eine Streaming-Lösung mit eigener Benutzeroberfläche, die Satellitenbilder direkt auf das Terrain projiziert. Verfügbar für Windows, macOS und Linux (.deb und AppImage).
+Bei diesem Ansatz werden Orthofoto-Texturen erst zur Laufzeit bei Bedarf von Kartenservern heruntergeladen und an X-Plane ausgeliefert, meist über ein virtuelles Dateisystem ([FUSE](../ortho_streaming/how_streaming_works.md)). Einmal geladene Kacheln werden in einem lokalen Cache gespeichert; wird das konfigurierte Limit erreicht, werden ältere Kacheln automatisch entfernt. Dafür braucht es eine stabile Internetverbindung, aber keine vorab erzeugten Kacheln. Welche Streamer es gibt und worin sie sich unterscheiden, zeigt die Übersicht [Ortho Streaming](../ortho_streaming/index.md).
 
 ### Einordnung in der scenery_packs.ini
 
-Alle drei Streaming-Lösungen haben eine Gemeinsamkeit: Ihre Einträge gehören in der `scenery_packs.ini` **ganz nach unten**.
+Die Einträge für das Streaming gehören in der `scenery_packs.ini` **ganz nach unten**.
 
-Der Grund liegt in der Prioritätenlogik von X-Plane. Einträge weiter oben in der Datei haben höhere Priorität und werden bevorzugt geladen. Lokale Szenerien — seien es Custom Airports, SimHeaven-Autogen oder lokale Ortho4XP-Kacheln — stehen weiter oben und werden daher immer zuerst verwendet. Nur wenn für einen bestimmten Bereich keine lokale Szenerie existiert, fällt X-Plane auf die weiter unten stehenden Streaming-Einträge zurück und lädt die Satellitenbilder aus dem Internet.
+Der Grund liegt in der Prioritätenlogik von X-Plane. Einträge weiter oben in der Datei haben höhere Priorität und werden bevorzugt geladen. Lokale Szenerien wie Custom Airports, [SimHeaven](../autogen/simheaven_xworld.md) oder eigene Ortho4XP-Kacheln stehen weiter oben und werden deshalb zuerst verwendet. Nur wenn für einen bestimmten Bereich keine lokale Szenerie existiert, fällt X-Plane auf die weiter unten stehenden Streaming-Einträge zurück und lädt die Satellitenbilder aus dem Internet.
 
-Dieses Fallback-Prinzip hat einen entscheidenden Vorteil: Lokale Kacheln, die man aufwendig in hoher Auflösung generiert hat, werden nie von gestreamten Bildern überschrieben. Gleichzeitig erhält man eine weltweite Abdeckung für alle Gebiete, für die keine lokalen Daten vorhanden sind.
+Selbst erzeugte Kacheln werden so nie von gestreamten Bildern verdeckt. Gestreamt wird nur dort, wo lokale Daten fehlen.
 
-Das folgende Beispiel zeigt eine typische `scenery_packs.ini` am Beispiel von AutoOrtho für Europa:
+Das folgende Beispiel zeigt eine typische `scenery_packs.ini` am Beispiel von AutoOrtho:
 
 ```ini
 # Custom Airports und Landmarks
@@ -53,9 +47,9 @@ SCENERY_PACK Custom Scenery/X-Plane Landmarks - Paris/
 # Standard-Flughäfen
 SCENERY_PACK *GLOBAL_AIRPORTS*
 
-# Autogen (SimHeaven X-World)
-SCENERY_PACK Custom Scenery/simHeaven_X-World_Europe-6-scenery/
-SCENERY_PACK Custom Scenery/simHeaven_X-World_Europe-7-forests/
+# Autogen (SimHeaven X-World Pro)
+SCENERY_PACK Custom Scenery/simHeaven_X-WORLD-Pro_Europe-09-scenery/
+SCENERY_PACK Custom Scenery/simHeaven_X-WORLD-Pro_Europe-10-forests/
 
 # Lokale Ortho4XP-Kacheln (optional)
 SCENERY_PACK Custom Scenery/zOrtho4XP_+48+011/
@@ -65,34 +59,34 @@ SCENERY_PACK Custom Scenery/zOrtho4XP_+47+011/
 SCENERY_PACK Custom Scenery/SFD_EDDM_Munich_2_Mesh/
 
 # Ortho-Streaming (ganz unten — Fallback für fehlende lokale Daten)
-SCENERY_PACK Custom Scenery/yAutoOrtho_Overlays/
-SCENERY_PACK Custom Scenery/z_ao_eur/
-SCENERY_PACK Custom Scenery/z_autoortho/
+SCENERY_PACK Custom Scenery/z_ao_stream_xp12/
 ```
 
 Bei **XEarthLayer** werden die regionalen Pakete über die CLI installiert (`xearthlayer packages install eu`). Installierte Ortho-Pakete erscheinen als ein zusammengefasster Eintrag (`zzXEL_ortho`) am Ende der Datei. Die Zeile `yzXEL_overlay` darüber gibt es nur, wenn Overlays installiert und aktiv sind:
 
 ```ini
 # XEarthLayer Ortho-Streaming (ganz unten)
-SCENERY_PACK Custom Scenery/yzXEL_overlay/   # nur mit Overlays
+SCENERY_PACK Custom Scenery/yzXEL_overlay/
 SCENERY_PACK Custom Scenery/zzXEL_ortho/
 ```
 
-**XPME** platziert seine Einträge bei der Installation automatisch in der `scenery_packs.ini`. Das Prinzip ist identisch: Die Streaming-Einträge müssen am Ende stehen, damit lokale Szenerien Vorrang haben.
+**XPME** trägt sich beim Start des Dienstes selbst in die `scenery_packs.ini` ein. Das Prinzip ist identisch: Die Streaming-Einträge müssen am Ende stehen, damit lokale Szenerien Vorrang haben.
+
+**OrthoStudio XP** hat dafür eine eigene Einstellung: Mit *Yours first* (Standard) behalten eigene Kacheln Vorrang, mit *Live everywhere* liegt der Stream darüber.
 
 ### Kombination
 
-Für ausgewählte Regionen können die hochauflösenden Ortho4XP-Kacheln mit der globalen Streaming-Abdeckung von AutoOrtho kombiniert werden. Dieses Verfahren wird im Kapitel [AutoOrtho + Ortho4XP](../ortho_streaming/static_plus_streaming.md) detailliert beschrieben.
+Ortho4XP-Kacheln für einzelne Regionen lassen sich mit Streaming für den Rest der Welt kombinieren. Wie das geht, beschreibt [Statisch + Streaming](../ortho_streaming/static_plus_streaming.md).
 
 ## Welches System passt zu welchem Spielerprofil?
 
 Die Wahl des geeigneten Systems hängt maßgeblich vom individuellen Flugverhalten ab:
 
-- **Stammflieger** (wiederkehrende Stammflughäfen und -routen): **Statische Generierung** bietet hier den größten Vorteil. Nach einmaliger Generierung der Stammregionen liegen alle Texturen lokal vor. Maximale Qualität ohne Internetabhängigkeit und ohne Latenzschwankungen.
+- **Immer dieselben Flughäfen**: Hier passt die **statische Generierung** am besten. Einmal erzeugt, liegen alle Texturen lokal, in maximaler Qualität, ohne Internetabhängigkeit und Latenzschwankungen.
 
-- **Explorativer Spieler** (ständig wechselnde Destinationen): **Streaming-Lösungen** sind die bessere Wahl. Sie eliminieren die zeitintensive Vorab-Generierung und ermöglichen spontanes Anfliegen beliebiger Regionen weltweit. Der Speicherverbrauch bleibt durch automatische Cache-Bereinigung stabil.
+- **Ständig neue Ziele**: Hier passt **Ortho-Streaming** besser. Nichts muss vorab erzeugt werden, und die automatische Cache-Bereinigung hält den Speicherverbrauch stabil.
 
-- **Hybrider Spieler** (Stammflughäfen + gelegentliche Exploration): Die **[Kombination aus statischer Generierung und Streaming](../ortho_streaming/static_plus_streaming.md)** bietet das Beste aus beiden Welten. Lokale Kacheln für die Stammregionen in höchster Qualität, Streaming für die flexible globale Abdeckung.
+- **Beides**: **[Statische Generierung und Streaming kombinieren](../ortho_streaming/static_plus_streaming.md)**. Lokale Kacheln für die Stammregionen in höchster Qualität, Streaming für den Rest der Welt.
 
 ---
 
@@ -101,7 +95,7 @@ Die Wahl des geeigneten Systems hängt maßgeblich vom individuellen Flugverhalt
 | Thema | Seite | Schwerpunkt |
 |---|---|---|
 | Szenerie-Komponenten | [Wie X-Plane die Welt aufbaut](../aufbau_quellen/scenery_components.md) | Mesh, Ortho, Autogen und ihr Zusammenspiel |
-| Szenerie-Quellen | [Szenerien](../aufbau_quellen/scenery_sources.md) | SimHeaven, Freeware und Payware |
+| Szenerie-Quellen | [Szenerien](../aufbau_quellen/scenery_sources.md) | Standard-Szenerien, Freeware und Payware |
 | GPU & VRAM | [GPU & VRAM](../../fundamentals/performance/gpu_vram.md) | VRAM-Auswirkungen von Ortho-Texturen |
 | Dateisystem | [Dateisystem](../../linux/optimizations/filesystem.md) | Speicher und I/O für Ortho-Daten |
 | XOrganizer | [XOrganizer](../../addon/tools/xorganizer.md) | Szenerie-Verwaltung und scenery_packs.ini-Editor |

@@ -40,7 +40,7 @@ The mode decides how far the plugin intervenes. The default is AUTO.
 
 In AUTO, REAL, and MANUAL the snow value applies to the whole visible scene. FROZEN works only with X-Plane's Real Weather. It uses X-Plane's 0.25° grid, so the snow differs from region to region, but not between a valley and the summit right above it. When X-Plane loads new weather, the plugin restores the stored snow depths after about one second. As the flight continues, the snow map grows; areas already loaded are kept. The snow can be reloaded by button or automatically every 1, 3, or 6 hours (off by default).
 
-XP SnowState detects [WXPlane](../tools/wxplane.md) automatically. WXPlane requires Real Weather to be off, so FROZEN stays idle; AUTO sets one snow value for the whole visible scene. Wet and dry runways are left to WXPlane; snow and ice on the runways are set by XP SnowState.
+XP SnowState detects [WXPlane](../tools/wxplane.md) automatically. WXPlane requires Real Weather to be off, so FROZEN stays idle; use AUTO instead. Wet and dry runways are left to WXPlane; snow cover as well as snow and ice on the runways are set by XP SnowState.
 
 ## Value in Flight Simulation
 

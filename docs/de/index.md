@@ -37,7 +37,25 @@ Diese Dokumentation ist ein offenes Projekt. Verbesserungen oder Ergänzungen k�
 
 ### 2026-12-31
 
-- Neue Seite: [LumenGrid](addon/scenery_addons/lumengrid.md) beleuchtet die Straßen jeder Stadt bis zum Horizont — ein Open-Source-Plugin mit Linux-Build, regionalen Lampenfarben, Presets und FPS-Wächter
+- Neue Seite: [LumenGrid](addon/scenery_addons/lumengrid.md) beleuchtet die Straßen jeder Stadt bis zum Horizont — ein Open-Source-Plugin mit Linux-Build, regionalen Lampenfarben, Presets und FPS guard
+
+### 2026-12-29
+
+- Neue Seite: [Bird World](addon/tools/bird_world.md), ein kostenloses FlyWithLua-Skript mit 59 animierten Arten, Schwärmen und Vogelschlag; unter Linux getestet
+- Neue Seiten: [ORTHO4XP V4 (Ypsos)](scenery/orthophotography/ortho4xp_ypsos.md) und [XPTerrainBuilder](scenery/orthophotography/xpterrainbuilder.md), zwei auf Ortho4XP aufbauende Programme für statische Ortho-Kacheln
+- Neue Seite: [SimHeaven X-World](scenery/autogen/simheaven_xworld.md) beschreibt die kostenlosen Pakete, X-World Pro und die Installation unter Linux; das `scenery_packs.ini`-Beispiel in [Komponenten](scenery/aufbau_quellen/scenery_components.md) zeigt jetzt die Pro-Layer
+- Neue Seite: [XPAIS-Traffic](addon/traffic/xpais_traffic.md) zeigt echten Schiffsverkehr; die Seite zu XPAIS Marine Traffic entfällt, weil es das Plugin nicht mehr gibt
+- Neue Seite: [Ortho-Streaming unter Linux](scenery/ortho_streaming/index.md) hilft bei der Wahl des Streamers, mit Schnellauswahl und Vergleichstabelle
+- Neue Seite: [OrthoStudio XP](scenery/ortho_streaming/orthostudio_xp.md) streamt Orthofotos ohne FUSE und kann auch feste Kacheln bauen
+- [AutoOrtho](scenery/ortho_streaming/autoortho.md): für die aktuelle Version neu geschrieben, mit neuer Linux-Installation und Szenerie-Kacheln statt Regionspaketen
+- [XPME](scenery/ortho_streaming/xpme.md): verträgt sich mit Ortho4XP-Kacheln; Lizenz, Cache und Gelände-Modi aktualisiert
+- [XEarthLayer](scenery/ortho_streaming/xearthlayer.md): neuer Abschnitt zu eigenen Ortho4XP-Kacheln und eigenen Meshes
+- [ToLiss Mods](addon/toliss/mods/index.md): Die Downloads von [RealWings](addon/toliss/mods/realwings.md) und dem [Durantula-Mod](addon/toliss/mods/durantula_wing_mod.md) sind nicht mehr verfügbar, [ToLiss Photon](addon/toliss/mods/toliss_photon.md) gibt es nur noch auf GitHub; die [Carda-Triebwerke](addon/toliss/mods/carda_engines.md) sind von ToLiss ausdrücklich genehmigt
+- [ToLiss-Ökosystem](addon/toliss/toliss_ecosystem.md): neuer Eintrag zum offiziellen [Terrain Data Package](addon/toliss/toliss_ecosystem.md#toliss-terrain-data-package); Skripte auf Basis von X-Airbus brauchen seit den ToLiss-Updates vom Dezember Version 1.17 oder neuer
+- [SimLoad Manager](addon/traffic/simloadmanager.md): Bodenstrom wird jetzt im Profil eingerichtet, fertige Profile gibt es in der Community-Ansicht
+- [WXPlane](addon/tools/wxplane.md): setzt Schneedecke und Pistenzustand selbst
+- [FlyWithLua](addon/scripting/flywithlua.md): neuer Script Manager, der Skripte abschaltet, ohne Dateien zu verschieben
+- [NOAA Weather](addon/scenery_addons/noaa_weather.md): Die Version für X-Plane 12.4.4 ist jetzt ein reguläres Release
 
 ### 2026-12-09
 
@@ -47,7 +65,3 @@ Diese Dokumentation ist ein offenes Projekt. Verbesserungen oder Ergänzungen k�
 - [XEarthLayer](scenery/ortho_streaming/xearthlayer.md): nur noch BC1-Texturen, neue Einstellung `network.connections`, Straßenlampen entlang der Hauptstraßen, Bilddaten je Anbieter getrennt im Cache
 - [LiveTraffic](addon/traffic/livetraffic.md): neuer Kanal PlaneTrack, Airplanes.live nur noch für Feeder; [AviTab](addon/cockpit/avitab.md): Karte im Heading-up-Modus, RNP-/GLS-Overlays, Nachtmodus
 - [FlyWithLua](addon/scripting/flywithlua.md): libglut ist optional, Skriptpakete in Unterordnern; [X-ProTurb](addon/flylua_scripts/xproturb.md) schaltet X-Planes Rasterturbulenz stumm und liest die Wolkenkarte
-
-### 2026-11-24
-
-- Neue Seite: [WXPlane](addon/tools/wxplane.md) ersetzt das Wetter von X-Plane 12 durch Live-METARs, GFS-Höhenwinde, Gewitterzellen aus dem Radar und Turbulenzvorhersagen — kostenlos, ohne API-Key, mit nativem Linux-Build
