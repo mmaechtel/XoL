@@ -25,7 +25,7 @@ Das Plugin liest die Straßennetze aus der installierten Szenerie, auch aus der 
 - **Presets:** Einstellungen lassen sich als benannte Presets speichern und als Datei oder als Text weitergeben; der FPS guard und die Flughafenliste gehören nicht zum Preset. Mitgeliefert werden ein VR-Preset sowie je eines nur mit Natriumdampflampen und nur mit LEDs
 - **Commands:** `lumengrid/toggle` (Laternen an/aus), `lumengrid/settings` (Einstellungsfenster), `lumengrid/brightness_up` und `lumengrid/brightness_down`, `lumengrid/next_preset` und `lumengrid/previous_preset` lassen sich auf Tasten oder Buttons legen
 
-LumenGrid zeichnet nur Lichter am Boden. Eine Lichtglocke über den Städten erzeugt es nicht, und die Wolken beleuchtet es nicht.
+LumenGrid zeichnet nur Lichter am Boden. Eine Lichtglocke am Himmel erzeugt es nicht, und die Wolken beleuchtet es nicht.
 
 ## Einstellungen
 
@@ -46,7 +46,7 @@ Die Werte stehen in `LumenGrid_prefs.txt` im Plugin-Ordner. Die Datei lässt sic
 
 Das unveränderte X-Plane 12 zeichnet einzelne Straßenlaternen nur in einem kleinen Umkreis um das Flugzeug. Dahinter liegen nur die Lichttexturen auf dem Boden, und die fehlen auf Ortho-Kacheln in der Regel (siehe [Bay's Lighting Mod](bays_lighting_mod.md#nachtflug-und-orthofotos)). Mit LumenGrid erscheinen die Straßen einer fernen Stadt als Lichterketten mit dunklen Lücken dazwischen, und eine Autobahn durch die Stadt lässt sich verfolgen. Am Tag entfernt das Plugin seine Lichter und braucht dann kaum Leistung.
 
-Die einzigen veröffentlichten Messwerte stammen von der ersten Version. Nachts über Los Angeles, in 2.000 m Höhe bei klarer Luft und mit rund 260.000 sichtbaren Lichtern, hat der Entwickler etwa 0,3 ms pro Frame für das Plugin selbst gemessen, etwa 10 ms zusätzliche CPU-Zeit pro Frame, die X-Plane zum Zeichnen der Lichter braucht, und etwa 300 MB RAM (Core i5-10400F, 1080p). Laut README setzt eine spätere Version über einer Großstadt rund 60 % mehr Lichter und kostet etwas mehr Leistung; die aktuellen Release Notes melden weniger Arbeit pro Frame und weniger Speicher, ohne Zahlen. Der Command `lumengrid/benchmark` misst in 75 Sekunden, was das Plugin auf dem eigenen System kostet, und schreibt das Ergebnis in die `Log.txt`. Auf schwächeren Systemen helfen vor allem die Einstellungen Distance, Quality und FPS guard.
+Die einzigen veröffentlichten Messwerte zu CPU und Speicher stammen von der ersten Version. Nachts über Los Angeles, in 2.000 m Höhe bei klarer Luft und mit rund 260.000 sichtbaren Lichtern, hat der Entwickler etwa 0,3 ms pro Frame für das Plugin selbst gemessen, etwa 10 ms zusätzliche CPU-Zeit pro Frame, die X-Plane zum Zeichnen der Lichter braucht, und etwa 300 MB RAM (Core i5-10400F, 1080p). Laut README setzt eine spätere Version über einer Großstadt rund 60 % mehr Lichter und kostet etwas mehr Leistung; die aktuellen Release Notes melden weniger Arbeit pro Frame und weniger Speicher, ohne Zahlen. Der Command `lumengrid/benchmark` misst, wie viel Leistung das Plugin auf dem eigenen System braucht; er läuft 75 Sekunden lang ohne Eingaben und schreibt das Ergebnis in die `Log.txt`. Auf schwächeren Systemen helfen vor allem die Einstellungen Distance, Quality und FPS guard.
 
 !!! tip "Kombination mit Bay's Lighting Mod"
 
@@ -60,7 +60,7 @@ Die einzigen veröffentlichten Messwerte stammen von der ersten Version. Nachts 
 
 Das Linux-Archiv entpacken und den Ordner `LumenGrid` nach `Resources/plugins/` verschieben. Die Linux-Binary liegt unter `LumenGrid/lin_x64/LumenGrid.xpl`. Bei einem Update wird der neue Ordner über den alten kopiert; Einstellungen und Presets bleiben erhalten. Wird der Ordner gelöscht, ist das Plugin vollständig entfernt.
 
-Beim Start eines Flugs lädt LumenGrid die Laternen im Umkreis von 40 km während X-Planes Ladebildschirm, der dadurch bis zu 25 Sekunden länger dauert. Der Rest folgt im Hintergrund während des Flugs, die nächstgelegenen Gebiete zuerst. Gesetzte Laternen werden in `LumenGrid/cache` gespeichert (bis zu 1,5 GB), ein zweiter Flug über dasselbe Gebiet lädt dadurch schneller. Der Cache baut sich neu auf, wenn sich die Szenerie oder die Laterneneinstellungen ändern. Auch eine neue Plugin-Version kann ihn einmal neu aufbauen, der erste Flug nach einem Update lädt dann langsamer. Der Ordner lässt sich jederzeit löschen.
+Beim Start eines Flugs lädt LumenGrid die Laternen im Umkreis von 40 km während X-Planes Ladebildschirm, der dadurch bis zu 25 Sekunden länger dauert. Der Rest folgt im Hintergrund während des Flugs, die nächstgelegenen Gebiete zuerst. Gesetzte Laternen werden in `LumenGrid/cache` gespeichert (bis zu 1,5 GB), ein zweiter Flug über dasselbe Gebiet lädt dadurch schneller. Der Cache baut sich neu auf, wenn sich die Szenerie oder die Laterneneinstellungen ändern. Auch eine neue Plugin-Version kann ihn einmal neu aufbauen, der erste Flug über jedes Gebiet nach einem Update kann dann langsamer laden. Der Ordner `cache` lässt sich jederzeit löschen.
 
 ### Linux-Hinweise
 
