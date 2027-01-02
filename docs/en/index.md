@@ -35,6 +35,10 @@ This documentation is an open project. Improvements or additions can be contribu
 
 ## Recent Changes
 
+### 2027-01-02
+
+- [XEarthLayer](scenery/ortho_streaming/xearthlayer.md): CPU and GPUs can encode together (`texture.compressor = auto`, new `[gpu]` section), four network levels, and prefetch that slows down by itself when the frame rate drops
+
 ### 2026-12-31
 
 - New page: [LumenGrid](addon/scenery_addons/lumengrid.md) lights the streets of every city out to the horizon — an open-source plugin with a Linux build, regional lamp colors, presets, and an FPS guard
@@ -56,12 +60,3 @@ This documentation is an open project. Improvements or additions can be contribu
 - [WXPlane](addon/tools/wxplane.md): sets snow cover and runway condition itself
 - [FlyWithLua](addon/scripting/flywithlua.md): new Script Manager for switching scripts off without moving files
 - [NOAA Weather](addon/scenery_addons/noaa_weather.md): the version for X-Plane 12.4.4 is now a regular release
-
-### 2026-12-09
-
-- New page: [Navigraph Simlink](addon/tools/navigraph_simlink.md) sends X-Plane's aircraft position to Navigraph Charts — a desktop app with a deb package, how it finds X-Plane, which ports it opens, and troubleshooting
-- New page: [BLU-fx](addon/tools/blu_fx.md) grades the colors of the rendered image — the continuation of the old Blu-FX plugin, with presets, profiles, and a native Linux build
-- [XP SnowState](addon/scenery_addons/xp_snowstate.md) is out of beta: all six modes, including FROZEN, which holds real snow depths while the weather keeps updating; how it works together with [WXPlane](addon/tools/wxplane.md)
-- [XEarthLayer](scenery/ortho_streaming/xearthlayer.md): BC1 textures only, new `network.connections` setting, street lights along main roads, imagery cached per provider
-- [LiveTraffic](addon/traffic/livetraffic.md): new PlaneTrack channel, Airplanes.live for feeders only; [AviTab](addon/cockpit/avitab.md): heading-up map, RNP/GLS overlays, night mode
-- [FlyWithLua](addon/scripting/flywithlua.md): libglut is optional, script packages in subfolders; [X-ProTurb](addon/flylua_scripts/xproturb.md) mutes X-Plane's grid turbulence and reads the cloud map

@@ -35,6 +35,10 @@ Diese Dokumentation ist ein offenes Projekt. Verbesserungen oder Ergänzungen k�
 
 ## Letzte Änderungen
 
+### 2027-01-02
+
+- [XEarthLayer](scenery/ortho_streaming/xearthlayer.md): CPU und GPUs können gemeinsam komprimieren (`texture.compressor = auto`, neue `[gpu]`-Sektion), vier Netzwerkstufen und ein Prefetch, das bei sinkender Framerate von selbst bremst
+
 ### 2026-12-31
 
 - Neue Seite: [LumenGrid](addon/scenery_addons/lumengrid.md) beleuchtet die Straßen jeder Stadt bis zum Horizont — ein Open-Source-Plugin mit Linux-Build, regionalen Lampenfarben, Presets und FPS guard
@@ -56,12 +60,3 @@ Diese Dokumentation ist ein offenes Projekt. Verbesserungen oder Ergänzungen k�
 - [WXPlane](addon/tools/wxplane.md): setzt Schneedecke und Pistenzustand selbst
 - [FlyWithLua](addon/scripting/flywithlua.md): neuer Script Manager, der Skripte abschaltet, ohne Dateien zu verschieben
 - [NOAA Weather](addon/scenery_addons/noaa_weather.md): Die Version für X-Plane 12.4.4 ist jetzt ein reguläres Release
-
-### 2026-12-09
-
-- Neue Seite: [Navigraph Simlink](addon/tools/navigraph_simlink.md) schickt die Flugzeugposition aus X-Plane an Navigraph Charts — Desktop-App mit deb-Paket, Erkennung von X-Plane, geöffnete Ports und Fehlersuche
-- Neue Seite: [BLU-fx](addon/tools/blu_fx.md) korrigiert die Farben des gerenderten Bildes — die Fortführung des alten Plugins Blu-FX, mit Presets, Profilen und nativem Linux-Build
-- [XP SnowState](addon/scenery_addons/xp_snowstate.md) hat die Beta verlassen: alle sechs Modi, darunter EINFRIEREN, das echte Schneehöhen hält, während das Wetter weiterläuft; dazu das Zusammenspiel mit [WXPlane](addon/tools/wxplane.md)
-- [XEarthLayer](scenery/ortho_streaming/xearthlayer.md): nur noch BC1-Texturen, neue Einstellung `network.connections`, Straßenlampen entlang der Hauptstraßen, Bilddaten je Anbieter getrennt im Cache
-- [LiveTraffic](addon/traffic/livetraffic.md): neuer Kanal PlaneTrack, Airplanes.live nur noch für Feeder; [AviTab](addon/cockpit/avitab.md): Karte im Heading-up-Modus, RNP-/GLS-Overlays, Nachtmodus
-- [FlyWithLua](addon/scripting/flywithlua.md): libglut ist optional, Skriptpakete in Unterordnern; [X-ProTurb](addon/flylua_scripts/xproturb.md) schaltet X-Planes Rasterturbulenz stumm und liest die Wolkenkarte
